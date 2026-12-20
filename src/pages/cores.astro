@@ -1,233 +1,61 @@
 ---
 import Base from "../layouts/Base.astro";
+import SystemCard from "../components/SystemCard.astro";
+import { consoles, homeComputers, pcSystems } from "../data/systems";
 ---
 <Base
-  title="Cores · FES"
-  description="FES core lanes: DE25 HDMI+PR personas, pinned MiSTer ports, and native cores including PCP5 and pc386. Standing follows the support matrix."
+  title="Systems & cores · FES"
+  description="Home computers, PCs, and consoles you can play on FES today, plus systems coming soon."
   path="/cores/"
 >
   <div class="wrap">
     <header class="page-hero">
-      <p class="kicker">Cores</p>
-      <h1>Three lanes, with standing kept separate.</h1>
+      <p class="kicker">Systems &amp; cores</p>
+      <h1>Classic machines, ready for the catalog.</h1>
       <p class="lede">
-        A machine that builds, a persona that loads, and a catalog row are
-        three different results. Name a specific machine only with the standing
-        on this page, the core status matrix, and the support matrix.
+        Each system is an FPGA core: the original computer or console rebuilt
+        in hardware. FES includes native cores and ported MiSTer cores.
+        Available now means the system is in the current stable catalog.
       </p>
     </header>
 
     <section class="section">
       <div class="section-head">
-        <p class="kicker">Lane 1</p>
-        <h2>HDMI+PR personas</h2>
-        <p class="muted">
-          The DE25 HDMI+PR shell hot-swaps these personas. Linux runtime and
-          TamaGo both drive the switches. Persona presence is not kit-acceptance
-          or a public release.
-        </p>
+        <p class="kicker">Home computers</p>
+        <h2>Spectrum, Sinclair, Commodore, Atari, Apple</h2>
       </div>
-      <p class="table-hint">Swipe sideways to see every column.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Persona</th>
-              <th>Core ID</th>
-              <th>Standing note</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>idle / MENU</td><td><code>fes.menu</code></td><td>Factory display firmware on the default image</td></tr>
-            <tr><td>ZX81</td><td><code>fes.zx81</code></td><td>ZX81 family also includes ZX80, TS1000 and TS1500 as native packages</td></tr>
-            <tr><td>486SX</td><td><code>fes.pc386</code></td><td>HDMI+PR persona is 486SX; DE25 <code>486dx</code> kit smoke and acceptance remain pending</td></tr>
-            <tr><td>Pong</td><td><code>fes.pong</code></td><td>Held-back demo. HDMI+PR builds this persona; the native support matrix has no DE25 Quartus recipe</td></tr>
-            <tr><td>RISC-V</td><td><code>fes.riscv</code></td><td>Held-back. HDMI+PR builds this persona; the native support matrix has no DE25 Quartus recipe</td></tr>
-            <tr><td>Spectrum</td><td><code>fes.spectrum</code></td><td>DE25 Spectrum producer also builds 128K, +3 and Pentagon packages</td></tr>
-            <tr><td>C64</td><td><code>fes.c64</code></td><td>PAL package sealed on DE25; kit-acceptance still open</td></tr>
-            <tr><td>PC/XT</td><td><code>fes.pcxt-dos</code></td><td>Kit-accepted on DE25 for the recorded package</td></tr>
-            <tr><td>Atari ST</td><td><code>fes.atari-st</code></td><td>Kit-accepted on DE25 for the recorded package</td></tr>
-            <tr><td>Apple II</td><td><code>fes.apple2</code></td><td>Held-back. HDMI+PR builds this persona; the native support matrix has no DE25 Quartus recipe for Apple II</td></tr>
-            <tr><td>PC/286</td><td><code>fes.pc286</code></td><td>Experimental and held back. HDMI+PR builds a PC/286 persona; the native support matrix has no DE25 Quartus recipe</td></tr>
-            <tr><td>SG-1000</td><td><code>fes.sg1000</code></td><td>Outside the first-party catalog. HDMI+PR builds this persona; the native support matrix has no DE25 Quartus recipe</td></tr>
-            <tr><td>Coleco</td><td><code>fes.coleco</code></td><td>Held-back. HDMI+PR builds this persona; the native support matrix has no DE25 Quartus recipe</td></tr>
-            <tr><td>SMS</td><td><code>fes.sms</code></td><td>Outside the first-party catalog. HDMI+PR builds this persona; the native support matrix has no DE25 Quartus recipe</td></tr>
-          </tbody>
-        </table>
+      <div class="system-grid">
+        {homeComputers.map((system) => <SystemCard system={system} />)}
       </div>
-      <p class="faint">
-        Guide:
-        <a href="https://github.com/fes-system/fes/blob/main/docs/de25-pr-shell-personas.md">docs/de25-pr-shell-personas.md</a>.
-      </p>
     </section>
 
     <section class="section">
       <div class="section-head">
-        <p class="kicker">Lane 2</p>
-        <h2>MiSTer ports on the DE25 MiSTer shell</h2>
-        <p class="muted">
-          Ports are pinned forks. The farm is told to build the four pins in
-          <code>config/cores.toml</code>. Runtime and FogCast also launch PSX
-          discs and Neo Geo <code>.neo</code> cartridges on that shell. Neither
-          of those two cores is pinned. The runtime support matrix records no
-          PSX kit run yet.
-        </p>
+        <p class="kicker">PC / x86</p>
+        <h2>DOS PCs, from XT to Pentium-class</h2>
       </div>
-      <p class="table-hint">Swipe sideways to see every column.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Core ID</th>
-              <th>Fork</th>
-              <th>Release scope</th>
-              <th>Pin</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>mister.template</code></td>
-              <td><a href="https://github.com/fes-system/Template_MiSTer">fes-system/Template_MiSTer</a></td>
-              <td><span class="pill pill-hold">held-back</span></td>
-              <td>Pinned in <code>cores.toml</code></td>
-            </tr>
-            <tr>
-              <td><code>mister.nes</code></td>
-              <td><a href="https://github.com/fes-system/NES_MiSTer">fes-system/NES_MiSTer</a></td>
-              <td><span class="pill pill-dev">v2</span></td>
-              <td>Pinned in <code>cores.toml</code></td>
-            </tr>
-            <tr>
-              <td><code>mister.snes</code></td>
-              <td><a href="https://github.com/fes-system/SNES_MiSTer">fes-system/SNES_MiSTer</a></td>
-              <td><span class="pill pill-hold">held-back</span></td>
-              <td>Pinned in <code>cores.toml</code></td>
-            </tr>
-            <tr>
-              <td><code>mister.gba</code></td>
-              <td><a href="https://github.com/fes-system/GBA_MiSTer">fes-system/GBA_MiSTer</a></td>
-              <td><span class="pill pill-hold">held-back</span></td>
-              <td>Pinned in <code>cores.toml</code></td>
-            </tr>
-            <tr>
-              <td><code>mister.psx</code></td>
-              <td>—</td>
-              <td><span class="pill pill-hold">unpinned</span></td>
-              <td>Launch path exists; no pin; no PSX kit run recorded</td>
-            </tr>
-            <tr>
-              <td><code>mister.neogeo</code></td>
-              <td>—</td>
-              <td><span class="pill pill-hold">unpinned</span></td>
-              <td>Launch path exists for <code>.neo</code> cartridges; no pin</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="system-grid">
+        {pcSystems.map((system) => <SystemCard system={system} />)}
       </div>
-      <p class="faint">
-        The 29 November 2026 DE10 Kit A NES record used an unmodified upstream
-        NES RBF. That record is DE10 evidence for that artifact. The current
-        DE25 <code>mister.nes</code> pin is a separate cell. NES, SNES, GBA and
-        PSX are not finished catalog systems.
-        Guides:
-        <a href="https://github.com/fes-system/fes/blob/main/docs/mister-ports.md">docs/mister-ports.md</a>,
-        <a href="https://github.com/fes-system/fes/blob/main/config/cores.toml">config/cores.toml</a>.
-      </p>
     </section>
 
     <section class="section">
       <div class="section-head">
-        <p class="kicker">Lane 3</p>
-        <h2>Native cores, PCP5, and the pc386 x86 family</h2>
-        <p class="muted">
-          Native machines still live mostly in the fes tree. Spectrum already
-          reads recipes from its in-tree family file. ADR 0013 moves each family
-          to <code>fes-system/fes-&lt;family&gt;</code>. No native family
-          repository is pinned in <code>config/cores.toml</code> yet. After the
-          split, ADR 0015 makes fes a leaf and puts the ship list in
-          <code>fes-system/fes-distribution</code>. That distribution repository
-          is the accepted destination; the fes tree still holds the pins,
-          catalog spec and in-tree families.
-        </p>
+        <p class="kicker">Consoles &amp; handhelds</p>
+        <h2>Plug in a pad and play</h2>
       </div>
-      <div class="grid-2">
-        <article class="card">
-          <h3>Registered DE25 Quartus Pro recipes</h3>
-          <p>
-            Current registered DE25 recipes include <code>fes.menu</code>, the
-            ZX81 family (<code>fes.zx81</code>, <code>fes.zx80</code>,
-            <code>fes.ts1000</code>, <code>fes.ts1500</code>),
-            <code>fes.spectrum</code> (the DE25 Spectrum producer also builds
-            <code>fes.spectrum128</code>, <code>fes.spectrum-plus3</code> and
-            <code>fes.pentagon</code>), <code>fes.atari-st</code>,
-            <code>fes.c64</code>, <code>fes.pcxt-dos</code>,
-            <code>fes.ramtest</code>, <code>fes.pc386</code> and
-            <code>fes.pcp5</code>.
-          </p>
-        </article>
-        <article class="card">
-          <h3>DE25 tier 1 progress</h3>
-          <p>
-            Kit-accepted cells today are <code>fes.zx81</code>,
-            <code>fes.zx80</code>, <code>fes.ts1500</code>,
-            <code>fes.atari-st</code>, <code>fes.pcxt-dos</code> and
-            <code>fes.pc386</code>. Sealed cells include
-            <code>fes.ts1000</code>, the Spectrum family, and
-            <code>fes.c64</code>. Update and recovery on DE25 hardware is still
-            open.
-          </p>
-        </article>
+      <div class="system-grid">
+        {consoles.map((system) => <SystemCard system={system} />)}
       </div>
-
-      <h3 style="margin-top:1.4rem">PC family</h3>
-      <p class="table-hint">Swipe sideways to see every column.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Core</th>
-              <th>Boards</th>
-              <th>Standing</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>fes.pcxt-dos</code></td>
-              <td>DE10 Quartus Lite and DE25 Quartus Pro</td>
-              <td>PC/XT FreeDOS. Kit-accepted on DE25 for the recorded package. Catalog v2.</td>
-            </tr>
-            <tr>
-              <td><code>fes.pc286</code></td>
-              <td>Experimental DE10 286; HDMI+PR also builds a PC/286 persona</td>
-              <td>Experimental and held back.</td>
-            </tr>
-            <tr>
-              <td><code>fes.pc386</code></td>
-              <td>DE10 Quartus Lite and DE25 Quartus Pro</td>
-              <td>386 AT machine. Kit-accepted on DE25 for the recorded <code>486sx</code> package. HDMI+PR persona is 486SX. DE25 <code>486dx</code> acceptance is pending. Catalog v2.</td>
-            </tr>
-            <tr>
-              <td><code>fes.pcp5</code></td>
-              <td>DE25-only Pentium-class PC</td>
-              <td>Registered Quartus Pro recipe, development only, with no first-party catalog entry.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="faint">
-        Guides:
-        <a href="https://github.com/fes-system/fes/blob/main/docs/native-core-repos.md">docs/native-core-repos.md</a>,
-        <a href="https://github.com/fes-system/fes/blob/main/docs/support-matrix.md">docs/support-matrix.md</a>,
-        <a href="https://github.com/fes-system/fes/blob/main/docs/adr/0013-native-cores-in-family-repositories.md">ADR 0013</a>.
-      </p>
     </section>
 
     <section class="section">
       <div class="callout">
-        <strong>Default images ship MENU only.</strong>
-        The default image carries the OS, kit software and MENU display
-        firmware. Playable cores install from the catalog. Catalog standing
-        and kit-acceptance are recorded separately from a successful build.
+        <strong>A kit lists packages for its own board.</strong>
+        Most home computers and PCs ship for both DE25-Nano and DE10-Nano.
+        NES currently ships for DE25-Nano. Apple II, ColecoVision, Pong, and
+        the extra Commodore 64 models currently ship for DE10-Nano.
+        Some machines need your own game files or system ROM.
       </div>
     </section>
   </div>

@@ -1,53 +1,60 @@
 ---
 import Base from "../layouts/Base.astro";
+import SystemCard from "../components/SystemCard.astro";
+import { consoles, homeComputers, pcSystems } from "../data/systems";
+
+const featuredHome = homeComputers;
+const featuredPc = pcSystems.filter((system) => system.status === "available");
+const featuredConsoles = consoles.filter((system) => system.status === "available");
+const comingSoon = [
+  ...pcSystems.filter((system) => system.status !== "available"),
+  ...consoles.filter((system) => system.status !== "available"),
+];
 ---
 <Base
-  title="FES: Fogger Expandable System"
-  description="FES is an open FPGA retro-computing platform with a DE25-Nano focus, a signed catalog, and a living-room UI. Honest status of what works today."
+  title="FES: Real FPGA retro computers and consoles"
+  description="FES is an open-source FPGA retro-computing and gaming platform. Boot into a living-room UI, install systems from the catalog, and play on your TV."
   path="/"
 >
   <div class="wrap">
     <section class="hero">
       <div>
-        <p class="kicker">Open FPGA platform · DE25-Nano focus</p>
-        <h1>Classic machines, rebuilt in FPGA logic.</h1>
+        <p class="kicker">Open-source FPGA platform</p>
+        <h1>Real FPGA retro computers and consoles, built for your TV.</h1>
         <p class="lede">
-          FES is an open FPGA retro-computing platform descended from MiSTer.
-          It is meant to be a kit that boots its own living-room UI, installs
-          machines from a catalog, and plays without a second computer.
+          FES recreates classic home computers, PCs, and consoles in FPGA
+          hardware. It boots straight into a living-room interface, installs
+          systems from an online catalog, and plays without a second computer.
         </p>
         <p class="muted">
-          Each machine is an FPGA core: the computer itself rebuilt in logic.
-          FES is unfinished in public. A machine that builds, a persona that
-          loads, and a catalog row are three different results.
+          FES is free software under GPL-3.0-or-later, descended from MiSTer.
+          It runs native FES cores and ported MiSTer cores. On DE25-Nano you
+          can switch between systems on the fly over HDMI without rebooting.
+          The project is in active development.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="/docs/">Read the docs</a>
-          <a class="btn btn-secondary" href="/hardware/">Hardware &amp; OS</a>
-          <a class="btn btn-secondary" href="https://github.com/fes-system/fes">fes-system/fes</a>
+          <a class="btn btn-primary" href="/cores/">See the systems</a>
+          <a class="btn btn-secondary" href="/hardware/">Hardware</a>
+          <a class="btn btn-secondary" href="/docs/">Getting started</a>
         </div>
       </div>
       <aside class="hero-panel">
         <dl>
           <div>
+            <dt>Living-room first</dt>
+            <dd>Turn it on and land in Tenfoot, the TV interface.</dd>
+          </div>
+          <div>
+            <dt>Catalog installs</dt>
+            <dd>Pick systems from the online catalog. No second PC required.</dd>
+          </div>
+          <div>
+            <dt>Play on the sofa</dt>
+            <dd>USB and Bluetooth controllers, HDMI video, and stereo audio.</dd>
+          </div>
+          <div>
             <dt>Primary board</dt>
-            <dd>DE25-Nano (Intel Agilex 5). DE10-Nano remains supported.</dd>
-          </div>
-          <div>
-            <dt>DE25 OS</dt>
-            <dd>Bare-metal TamaGo is the intended primary OS. Linux stays the backup and recovery path.</dd>
-          </div>
-          <div>
-            <dt>Kit UI</dt>
-            <dd>Tenfoot on the kit is the sole interactive UI. FogCast is the host, library, and target agent.</dd>
-          </div>
-          <div>
-            <dt>Catalog</dt>
-            <dd>
-              Signed catalog v2 at
-              <a href="https://catalog.fes-system.org/v2/stable/index.json">catalog.fes-system.org</a>.
-              Default images ship MENU; playable cores install from the catalog.
-            </dd>
+            <dd>Terasic DE25-Nano. DE10-Nano is also supported.</dd>
           </div>
         </dl>
       </aside>
@@ -55,145 +62,102 @@ import Base from "../layouts/Base.astro";
 
     <section class="section">
       <div class="section-head">
-        <p class="kicker">Pillars</p>
-        <h2>What the live tree is built around</h2>
+        <p class="kicker">Why FES</p>
+        <h2>Made for the living room</h2>
       </div>
-      <div class="grid-3">
+      <div class="feature-grid">
         <article class="card">
-          <div class="label">Hardware &amp; OS</div>
-          <h3>DE25-Nano + TamaGo</h3>
-          <p>
-            DE25-Nano is the primary board. Bare-metal TamaGo is the intended
-            primary DE25 OS. DE25 Linux remains the backup path for recovery
-            and hardware validation until TamaGo passes the OS-contract exit gate.
-          </p>
-          <p><a href="/hardware/">Hardware &amp; OS →</a></p>
+          <div class="label">Tenfoot</div>
+          <h3>Boots into the TV UI</h3>
+          <p>Power on and use a controller or keyboard to browse systems, games, and settings from the sofa.</p>
         </article>
         <article class="card">
-          <div class="label">Living-room software</div>
-          <h3>FogCast and Tenfoot</h3>
-          <p>
-            FogCast provides the host, game library, host services, and
-            network-facing target agent. Tenfoot on the kit is the sole
-            interactive UI, including first-run setup.
-          </p>
-          <p><a href="/software/">Software &amp; first run →</a></p>
+          <div class="label">Catalog</div>
+          <h3>Install systems online</h3>
+          <p>Download cores from the signed catalog and keep them updated independently of the operating system.</p>
         </article>
         <article class="card">
-          <div class="label">Machines</div>
-          <h3>Three core lanes</h3>
-          <p>
-            DE25 HDMI+PR personas, pinned MiSTer ports on the DE25 MiSTer
-            shell, and native cores including the PCP5 and pc386 x86 machines.
-          </p>
-          <p><a href="/cores/">Cores →</a></p>
+          <div class="label">Controllers</div>
+          <h3>USB and Bluetooth</h3>
+          <p>Plug in a USB pad or keyboard, or pair a Bluetooth controller during setup and later in Settings.</p>
+        </article>
+        <article class="card">
+          <div class="label">HDMI</div>
+          <h3>Video and stereo audio</h3>
+          <p>Connect a TV or monitor over HDMI for picture and stereo sound.</p>
+        </article>
+        <article class="card">
+          <div class="label">DE25-Nano</div>
+          <h3>Switch systems instantly</h3>
+          <p>On DE25-Nano, change machines over HDMI without a full reboot.</p>
+        </article>
+        <article class="card">
+          <div class="label">FogCast</div>
+          <h3>Library and network view</h3>
+          <p>Manage your game library, launch disc and cartridge games, and view the display over your local network.</p>
         </article>
       </div>
     </section>
 
     <section class="section">
       <div class="section-head">
-        <p class="kicker">Honest standing</p>
-        <h2>What works today vs. in active development</h2>
+        <p class="kicker">Play today</p>
+        <h2>Systems in the catalog</h2>
         <p class="muted">
-          Use the left column for public copy. Treat the right column as in
-          progress, even when a demo, persona, or host path already exists.
+          These machines are in the current stable catalog. Some need your own
+          game files or system ROM. A kit lists the packages for its own board.
         </p>
       </div>
-      <p class="table-hint">Swipe sideways to see both columns.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Works now</th>
-              <th>Still in active development</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Two-board tree: DE25-Nano primary, DE10-Nano still built and kit-tested in nightly gates</td>
-              <td>DE25-Nano remains board tier 2; DE25 update and recovery on hardware is still open</td>
-            </tr>
-            <tr>
-              <td>DE25 Linux images, dual-boot cards, and TamaGo as the intended primary DE25 OS</td>
-              <td>TamaGo has not passed the ADR 0004 exit gate; image builds still need <code>FES_EXPERIMENTAL_DE25_EMBEDDED=1</code>; DE25 Linux is still required for recovery and HIL</td>
-            </tr>
-            <tr>
-              <td>HDMI+PR shell builds idle/MENU, ZX81, 486SX/<code>fes.pc386</code>, Pong, RISC-V, Spectrum, C64, PC/XT, Atari ST, Apple II, PC/286, SG-1000, Coleco and SMS; Linux and TamaGo can switch them</td>
-              <td>Persona presence is not kit-acceptance or a public release</td>
-            </tr>
-            <tr>
-              <td>Native cores registered for DE10 and, where listed, DE25; default images ship MENU only</td>
-              <td>Most native families are still in this tree; no <code>fes-&lt;family&gt;</code> repository is pinned; <code>fes-distribution</code> is decided and not yet the live ship list</td>
-            </tr>
-            <tr>
-              <td>MiSTer port pins for Template, NES, SNES and GBA on DE25</td>
-              <td>SNES, GBA and Template are held-back; NES is v2 scope; PSX and Neo Geo launch paths exist without pins; PSX has no kit run recorded</td>
-            </tr>
-            <tr>
-              <td>Tenfoot first-run, Home, Systems, catalog install, and kit software updates</td>
-              <td>Catalog firmware and starter-game readers exist; the official spec still publishes neither; bundled firmware still ships in kit software</td>
-            </tr>
-            <tr>
-              <td>PCP5 and pc386 recipes exist; pc386 is kit-accepted on DE25 for the recorded <code>486sx</code> package</td>
-              <td>PCP5 is development-only and absent from the catalog; DE25 <code>486dx</code> acceptance is pending; <code>fes.pc286</code> is experimental and held back</td>
-            </tr>
-            <tr>
-              <td>Signed catalog v2, channels, and Tenfoot as the kit UI</td>
-              <td>A tagged public release is still tracked on current <code>fes-system/fes</code> issues and milestones</td>
-            </tr>
-          </tbody>
-        </table>
+      <h3>Home computers</h3>
+      <div class="system-grid">
+        {featuredHome.map((system) => <SystemCard system={system} />)}
       </div>
-      <p class="faint" style="margin-top:0.8rem">
-        Source:
-        <a href="https://github.com/fes-system/fes/blob/main/docs/what-fes-is-today.md">docs/what-fes-is-today.md</a>.
-        Public posts should not say that TamaGo has replaced Linux, that every
-        HDMI+PR persona is a released product, that NES/SNES/GBA/PSX are
-        finished catalog systems, or that firmware already comes from the
-        published catalog.
-      </p>
+      <h3 style="margin-top:1.4rem">PC / x86</h3>
+      <div class="system-grid">
+        {featuredPc.map((system) => <SystemCard system={system} />)}
+      </div>
+      <h3 style="margin-top:1.4rem">Consoles</h3>
+      <div class="system-grid">
+        {featuredConsoles.map((system) => <SystemCard system={system} />)}
+      </div>
     </section>
 
     <section class="section">
       <div class="section-head">
-        <p class="kicker">Media</p>
-        <h2>Hardware photos and gameplay capture</h2>
+        <p class="kicker">Next</p>
+        <h2>Coming soon and in development</h2>
+      </div>
+      <div class="system-grid">
+        {comingSoon.map((system) => <SystemCard system={system} />)}
+      </div>
+      <p style="margin-top:1rem"><a href="/cores/">Full systems list →</a></p>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <p class="kicker">Photos</p>
+        <h2>Hardware and gameplay</h2>
         <p class="muted">
-          Real DE25-Nano photos and capture videos belong here. These slots
-          stay empty until those files exist. No stock or placeholder
-          screenshots are used.
+          Real DE25-Nano photos and gameplay videos will go here. These slots
+          stay empty until those captures exist.
         </p>
       </div>
       <div class="grid-3">
         <figure class="media-slot">
-          <div class="slot-kicker">Photo slot</div>
-          <h3>DE25-Nano board</h3>
-          <p class="muted">Drop a real kit photo here: Agilex 5 board, HDMI, and the running Tenfoot UI.</p>
+          <div class="slot-kicker">Photo</div>
+          <h3>DE25-Nano on a TV</h3>
+          <p class="muted">A real kit photo belongs here.</p>
         </figure>
         <figure class="media-slot">
-          <div class="slot-kicker">Capture slot</div>
-          <h3>HDMI+PR persona switch</h3>
-          <p class="muted">Drop a real capture of a persona load on the persistent HDMI shell.</p>
+          <div class="slot-kicker">Capture</div>
+          <h3>Switching systems</h3>
+          <p class="muted">A real HDMI capture of a system change belongs here.</p>
         </figure>
         <figure class="media-slot">
-          <div class="slot-kicker">Video slot</div>
-          <h3>Gameplay on a kit</h3>
-          <p class="muted">Drop a real gameplay capture from a named machine and recorded package.</p>
+          <div class="slot-kicker">Video</div>
+          <h3>Playing a game</h3>
+          <p class="muted">A real gameplay clip belongs here.</p>
         </figure>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="callout">
-        <strong>Build and run from the repository.</strong>
-        FES is under active development. Start with the
-        <a href="https://github.com/fes-system/fes">fes-system/fes README</a>
-        and
-        <a href="https://github.com/fes-system/fes/blob/main/docs/getting-started.md">getting started</a>.
-        Cores are built with Yosys and nextpnr where that route closes timing,
-        and with Quartus where the accepted policy records Quartus as the
-        product lane. On DE25-Nano, registered recipes select Quartus Pro 26.3.
       </div>
     </section>
   </div>

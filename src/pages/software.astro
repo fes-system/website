@@ -2,41 +2,38 @@
 import Base from "../layouts/Base.astro";
 ---
 <Base
-  title="Software & first run · FES"
-  description="FogCast host, Tenfoot living-room UI, first-run setup, Bluetooth pairing, static IP, catalog v2, and firmware-from-catalog architecture."
+  title="Experience · FES"
+  description="What FES feels like in the living room: Tenfoot on the TV, catalog installs, Bluetooth and USB controllers, networking, and FogCast library tools."
   path="/software/"
 >
   <div class="wrap">
     <header class="page-hero">
-      <p class="kicker">Software &amp; first run</p>
-      <h1>Tenfoot on the kit is the living-room UI.</h1>
+      <p class="kicker">Experience</p>
+      <h1>Turn it on and play from the sofa.</h1>
       <p class="lede">
-        FogCast is the host, game library, host services and network-facing
-        target agent. Tenfoot on the kit is the sole interactive UI. The host
-        still serves a versioned JSON API and a minimal zero-JS status page.
-        The old browser SPA is retired.
+        FES boots into Tenfoot, a TV interface made for a controller or
+        keyboard. Pick systems, launch games, and keep the kit updated
+        without sitting at a second computer.
       </p>
     </header>
 
     <section class="section">
       <div class="grid-2">
         <article class="card">
-          <div class="label">Host</div>
-          <h2>FogCast</h2>
+          <div class="label">On the TV</div>
+          <h2>Tenfoot</h2>
           <p>
-            FogCast covers the browser and Tenfoot UI, game library, host
-            services and the network-facing target agent. The kit runs its own
-            host and uses its local agent. A paired launcher serves FogCast's
-            target HTTP API.
+            Tenfoot is the living-room interface. Browse Home and Systems,
+            start a machine, and open Settings. Optional menu sounds can be
+            turned on in Settings › Display.
           </p>
         </article>
         <article class="card">
-          <div class="label">Kit UI</div>
-          <h2>Tenfoot</h2>
+          <div class="label">On your network</div>
+          <h2>FogCast</h2>
           <p>
-            ADR 0003 makes Tenfoot on the kit the sole interactive UI. Home,
-            Systems, catalog install, first-run setup and kit software updates
-            are the shipped living-room path.
+            FogCast manages the game library, launches disc and cartridge
+            games, and can show the kit display over your local network.
           </p>
         </article>
       </div>
@@ -44,113 +41,69 @@ import Base from "../layouts/Base.astro";
 
     <section class="section">
       <div class="section-head">
-        <p class="kicker">First boot</p>
-        <h2>First-run setup as shipped</h2>
+        <p class="kicker">First run</p>
+        <h2>A short setup, then Home</h2>
         <p class="muted">
-          A new kit with no first-run marker opens Tenfoot setup. Skip setup
-          goes to Home, which then offers to finish the skipped steps. An
-          unfinished first run reopens at the saved step after a restart.
+          A new kit walks through controllers, network if needed, updates,
+          and picking systems. You can skip setup and finish later.
         </p>
       </div>
       <ol class="steps">
         <li>
           <div>
             <h3>Controllers</h3>
-            <p class="muted">
-              Find the player's pad, try its buttons, swap A and B if needed.
-              A keyboard works everywhere. A Bluetooth pad pairs when its
-              pairing button is held. Skip setup is available here.
-            </p>
+            <p class="muted">Find a pad, try the buttons, and swap A and B if you want. Hold the pairing button on a Bluetooth pad to connect it. A keyboard works everywhere.</p>
           </div>
         </li>
         <li>
           <div>
             <h3>Network</h3>
-            <p class="muted">
-              Shown only when the kit has no wired address. Continue appears
-              once DHCP gives an address. Continue offline skips Update. When
-              the host can set a static address, the step also offers
-              <strong>Set a static address</strong>.
-            </p>
+            <p class="muted">If the kit has no address yet, wait for DHCP or continue offline. When available, you can set a static IP.</p>
           </div>
         </li>
         <li>
           <div>
-            <h3>Update</h3>
-            <p class="muted">
-              Shown only when setup is not offline. Setup grows the data
-              partition to fill the card, then updates kit software, the
-              system image, and installed cores. The lane button on this step
-              switches Stable or Nightly. Experimental stays in Settings.
-            </p>
-          </div>
-        </li>
-        <li>
-          <div>
-            <h3>Start</h3>
-            <p class="muted">
-              <strong>Get me playing</strong> walks the guided steps.
-              <strong>Set up myself</strong> goes straight to Ready.
-            </p>
+            <h3>Updates</h3>
+            <p class="muted">Online setup can update kit software, the system image, and installed cores.</p>
           </div>
         </li>
         <li>
           <div>
             <h3>Pick your systems</h3>
-            <p class="muted">
-              Guided path, and only with a network. Lists catalog machines a
-              family at a time. Each row says what it needs: nothing, a free
-              system file the catalog brings, or the owner's own ROM files.
-              Ticked rows install together with their starter games when the
-              catalog lists those games.
-            </p>
+            <p class="muted">With a network, choose machines from the catalog. Each row says whether it needs nothing extra, a free system file, or your own ROM files.</p>
           </div>
         </li>
         <li>
           <div>
             <h3>Games folders</h3>
-            <p class="muted">
-              Guided path. Choose or confirm a games folder for each computer
-              family, then scan. FES only reads chosen folders; it never moves,
-              renames or creates files.
-            </p>
-          </div>
-        </li>
-        <li>
-          <div>
-            <h3>Ready</h3>
-            <p class="muted">
-              Summary of games, machines ready to start, machines that still
-              need firmware files, and games per machine. Finish writes the
-              first-run marker and opens Home.
-            </p>
+            <p class="muted">Point FES at the folders that already hold your games. It reads those folders and does not move or rename your files.</p>
           </div>
         </li>
       </ol>
     </section>
 
     <section class="section">
-      <div class="grid-2">
+      <div class="grid-3">
         <article class="card">
-          <h3>Bluetooth pairing</h3>
+          <h3>Catalog updates</h3>
           <p>
-            While a setup room shows, setup keeps a Bluetooth pairing window
-            open (2 minutes, renewed below 1 minute remaining). A pad,
-            keyboard or mouse in pairing mode appears without a separate
-            pairing step. Settings over setup owns Bluetooth: its Pair and
-            Stop stay as the person left them. Mapping a pad button by button
-            is Settings › Controllers.
+            Install and update systems from the online catalog. Cores and kit
+            software can update independently of the operating system.
           </p>
         </article>
         <article class="card">
-          <h3>Static IP</h3>
+          <h3>Bluetooth and USB</h3>
           <p>
-            Settings › Network sets a static address as a trial the kit host
-            undoes unless Keep comes in time. The first-run Network step
-            offers the same action when the host can set a static address, and
-            hides it when the host cannot. Network is optional for play:
-            Continue offline keeps Home working with what is on the card.
-            Catalog systems need a network.
+            Pair a Bluetooth pad, keyboard, or mouse, or plug in USB. After
+            setup, manage controllers in Settings.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Networking</h3>
+          <p>
+            Use DHCP, or set a static IP in Settings › Network. Catalog
+            installs need a network; play can continue offline with what is
+            already on the card.
           </p>
         </article>
       </div>
@@ -158,69 +111,19 @@ import Base from "../layouts/Base.astro";
 
     <section class="section">
       <div class="section-head">
-        <p class="kicker">Catalog v2</p>
-        <h2>Signed catalog, with firmware still catching up</h2>
-        <p class="muted">
-          The official catalog is publisher <code>org.fes.official</code>,
-          served at
-          <a href="https://catalog.fes-system.org/v2/stable/index.json">https://catalog.fes-system.org/v2/{"{channel}"}</a>.
-          Channels are <code>stable</code>, <code>experimental</code> and
-          <code>nightly</code>. ADR 0007 makes a release a signed catalog
-          entry.
-        </p>
-      </div>
-      <div class="grid-2">
-        <article class="card">
-          <div class="label">Shipped in code</div>
-          <h3>Readers and installers exist</h3>
-          <ul>
-            <li>Kits decode catalog v2, including <code>firmware</code> and <code>starter_games</code>.</li>
-            <li>On a Linux kit, Tenfoot's catalog manager can install a core's firmware entries with the core.</li>
-            <li>Tenfoot can install a starter game when the catalog lists one and the kit can store it.</li>
-            <li>A catalog object wins over a bundled one for the same core and ROM.</li>
-            <li>TamaGo runs an in-process Catalog v2 client against the official source.</li>
-          </ul>
-        </article>
-        <article class="card">
-          <div class="label">Still being populated</div>
-          <h3>Official spec lists native cores only</h3>
-          <ul>
-            <li><code>config/catalog-v2/official.toml</code> currently lists native <code>fes.*</code> cores only.</li>
-            <li>It has no <code>[[firmware]]</code>, <code>[[starter_games]]</code> or <code>[[os_images]]</code> entries.</li>
-            <li>Kit software still stages the current bundled set: Amstrad Spectrum ROMs, EmuTOS, and the PC/XT FreeDOS disk.</li>
-            <li>ADR 0014 moves free firmware and disks onto catalog entries. Publishing the first entries needs Deano's OK.</li>
-            <li>TamaGo still has no catalog firmware store and keeps bundled files until it does.</li>
-            <li>MiSTer ports are absent from <code>official.toml</code>. A qualified port's catalog row comes from the fork's <code>fes/port.toml</code> at the pin, after the farm builds it.</li>
-          </ul>
-        </article>
-      </div>
-      <p class="faint">
-        Until the official spec grows the missing tables, a kit that follows
-        <code>official.toml</code> can list and install the native cores in
-        that file for its own platform. It does not receive catalog firmware
-        objects or starter games from that spec. Firmware does not already
-        come from the published catalog.
-        Guide:
-        <a href="https://github.com/fes-system/fes/blob/main/docs/catalog-and-first-run.md">docs/catalog-and-first-run.md</a>,
-        <a href="https://github.com/fes-system/fes/blob/main/docs/adr/0014-firmware-from-the-catalog.md">ADR 0014</a>.
-      </p>
-    </section>
-
-    <section class="section">
-      <div class="section-head">
-        <p class="kicker">Media</p>
-        <h2>Tenfoot capture belongs here next</h2>
+        <p class="kicker">Capture</p>
+        <h2>Living-room screenshots coming next</h2>
       </div>
       <div class="grid-2">
         <figure class="media-slot">
-          <div class="slot-kicker">Capture slot</div>
-          <h3>First-run on HDMI</h3>
-          <p class="muted">A real Tenfoot setup capture from a kit, not a mock UI.</p>
+          <div class="slot-kicker">Capture</div>
+          <h3>Tenfoot on HDMI</h3>
+          <p class="muted">A real TV capture belongs here.</p>
         </figure>
         <figure class="media-slot">
-          <div class="slot-kicker">Capture slot</div>
-          <h3>Home and Systems</h3>
-          <p class="muted">A real living-room UI capture after Ready.</p>
+          <div class="slot-kicker">Capture</div>
+          <h3>Playing from the library</h3>
+          <p class="muted">A real gameplay capture belongs here.</p>
         </figure>
       </div>
     </section>

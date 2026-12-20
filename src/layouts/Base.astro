@@ -12,9 +12,9 @@ const canonical = new URL(path, Astro.site);
 const ogImage = new URL("/og.png", Astro.site);
 const nav = [
   { href: "/", label: "Home" },
-  { href: "/hardware/", label: "Hardware & OS" },
-  { href: "/cores/", label: "Cores" },
-  { href: "/software/", label: "Software" },
+  { href: "/hardware/", label: "Hardware" },
+  { href: "/cores/", label: "Systems" },
+  { href: "/software/", label: "Experience" },
   { href: "/docs/", label: "Docs" },
 ];
 ---
@@ -72,9 +72,7 @@ const nav = [
         <p>
           FES is free software, licensed under the
           <a href="https://github.com/fes-system/fes/blob/main/LICENSE">GNU GPL v3.0 or later</a>.
-          Status on this site follows
-          <a href="https://github.com/fes-system/fes/blob/main/docs/what-fes-is-today.md">what FES is today</a>
-          as of 20 December 2026.
+          Open source, descended from MiSTer, and in active development.
         </p>
         <p>
           <a href="https://github.com/fes-system/fes">Source</a>

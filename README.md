@@ -4,9 +4,10 @@ Public static site for [FES (Fogger Expandable System)](https://fes-system.org).
 The production build is a pure static `dist/` directory: HTML, CSS, JS, and
 assets only. No server-side runtime is required.
 
-Public copy follows
-[`docs/what-fes-is-today.md`](https://github.com/fes-system/fes/blob/main/docs/what-fes-is-today.md)
-in [fes-system/fes](https://github.com/fes-system/fes).
+Public copy is written for players and retro-computer fans. System lists
+follow the stable catalog at
+[catalog.fes-system.org](https://catalog.fes-system.org/v2/stable/index.json)
+and [fes-system/fes](https://github.com/fes-system/fes) `main`.
 
 ## Local preview
 

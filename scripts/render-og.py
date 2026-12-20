@@ -15,17 +15,17 @@ draw.rounded_rectangle((72, 72, 148, 148), radius=16, fill="#0d1a22", outline="#
 draw.text((96, 88), "F", font=ImageFont.truetype(FONT_BOLD, 42), fill="#3ee0c4")
 draw.text((168, 88), "FES", font=ImageFont.truetype(FONT_BOLD, 36), fill="#e8eef6")
 draw.text((168, 128), "FOGGER EXPANDABLE SYSTEM", font=ImageFont.truetype(FONT_REG, 16), fill="#93a3b5")
-draw.text((72, 230), "Classic machines,", font=ImageFont.truetype(FONT_BOLD, 64), fill="#e8eef6")
-draw.text((72, 310), "rebuilt in FPGA logic.", font=ImageFont.truetype(FONT_BOLD, 64), fill="#e8eef6")
+draw.text((72, 220), "Real FPGA retro computers", font=ImageFont.truetype(FONT_BOLD, 52), fill="#e8eef6")
+draw.text((72, 286), "and consoles, built for your TV.", font=ImageFont.truetype(FONT_BOLD, 52), fill="#e8eef6")
 draw.text(
-    (72, 420),
-    "Open FPGA platform  ·  DE25-Nano focus  ·  catalog  ·  living-room UI",
+    (72, 400),
+    "Open source  ·  living-room UI  ·  catalog installs  ·  HDMI play",
     font=ImageFont.truetype(FONT_REG, 26),
     fill="#3ee0c4",
 )
 draw.text(
     (72, 530),
-    "fes-system.org   ·   status as of 20 December 2026",
+    "fes-system.org",
     font=ImageFont.truetype(FONT_REG, 22),
     fill="#93a3b5",
 )
