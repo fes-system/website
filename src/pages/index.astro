@@ -1,0 +1,198 @@
+---
+import Base from "../layouts/Base.astro";
+import SystemCard from "../components/SystemCard.astro";
+import { consoles, homeComputers, pcSystems } from "../data/systems";
+
+const featuredHome = homeComputers;
+const featuredPc = pcSystems.filter((system) => system.status === "available");
+const featuredConsoles = consoles.filter((system) => system.status === "available");
+const comingSoon = [
+  ...pcSystems.filter((system) => system.status !== "available"),
+  ...consoles.filter((system) => system.status !== "available"),
+];
+---
+<Base
+  title="FES: Real FPGA retro computers and consoles"
+  description="FES is an open-source FPGA retro-computing and gaming platform with dedicated FES cores and MiSTer compatibility. Boot into a living-room UI and play on your TV."
+  path="/"
+>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <p class="kicker">Open-source FPGA platform</p>
+        <h1>Real FPGA retro computers and consoles, built for your TV.</h1>
+        <p class="lede">
+          FES recreates classic home computers, PCs, and consoles in FPGA
+          hardware. It boots straight into a living-room interface, installs
+          systems from an online catalog, and plays without a second computer.
+        </p>
+        <p class="muted">
+          FES is free software under GPL-3.0-or-later, descended from MiSTer.
+          You get dedicated FES cores plus MiSTer compatibility. On DE25-Nano
+          you can switch between systems on the fly over HDMI without rebooting.
+          The project is in active development.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/cores/">See the systems</a>
+          <a class="btn btn-secondary" href="/hardware/">Hardware</a>
+          <a class="btn btn-secondary" href="/docs/">Getting started</a>
+        </div>
+      </div>
+      <aside class="hero-panel">
+        <dl>
+          <div>
+            <dt>Living-room first</dt>
+            <dd>Turn it on and land in Tenfoot, the TV interface.</dd>
+          </div>
+          <div>
+            <dt>Catalog installs</dt>
+            <dd>Pick systems from the online catalog. No second PC required.</dd>
+          </div>
+          <div>
+            <dt>Play on the sofa</dt>
+            <dd>USB and Bluetooth controllers, HDMI video, and stereo audio.</dd>
+          </div>
+          <div>
+            <dt>Primary board</dt>
+            <dd>Terasic DE25-Nano. DE10-Nano is also supported.</dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="section">
+      <div class="compat-banner">
+        <div>
+          <p class="kicker">Why people pick FES</p>
+          <h2>Dedicated FES cores + MiSTer compatibility</h2>
+          <p class="lede">
+            FES ships cores built specifically for FES, and it can also
+            run MiSTer cores.
+          </p>
+          <p class="muted">
+            Dedicated FES cores cover the home computers, x86 PCs,
+            ColecoVision, Master System, and SG-1000. MiSTer compatibility
+            brings the wider MiSTer library onto FES hardware.
+          </p>
+          <p><a href="/cores/">How the two core sources work →</a></p>
+        </div>
+        <div class="compat-points">
+          <article>
+            <h3>On DE10-Nano</h3>
+            <p>FES can run some existing binary <code>.rbf</code> cores straight from MiSTer.</p>
+          </article>
+          <article>
+            <h3>On DE25-Nano</h3>
+            <p>
+              FES includes a source-level MiSTer compatibility layer. It
+              recreates the MiSTer framework so cores can be rebuilt for
+              DE25. That is where the NES, SNES, Game Boy Advance, Neo Geo,
+              and PlayStation cores come from.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <p class="kicker">Why FES</p>
+        <h2>Made for the living room</h2>
+      </div>
+      <div class="feature-grid">
+        <article class="card">
+          <div class="label">Tenfoot</div>
+          <h3>Boots into the TV UI</h3>
+          <p>Power on and use a controller or keyboard to browse systems, games, and settings from the sofa.</p>
+        </article>
+        <article class="card">
+          <div class="label">Catalog</div>
+          <h3>Install systems online</h3>
+          <p>Download cores from the signed catalog and keep them updated independently of the operating system.</p>
+        </article>
+        <article class="card">
+          <div class="label">Controllers</div>
+          <h3>USB and Bluetooth</h3>
+          <p>Plug in a USB pad or keyboard, or pair a Bluetooth controller during setup and later in Settings.</p>
+        </article>
+        <article class="card">
+          <div class="label">HDMI</div>
+          <h3>Video and stereo audio</h3>
+          <p>Connect a TV or monitor over HDMI for picture and stereo sound.</p>
+        </article>
+        <article class="card">
+          <div class="label">DE25-Nano</div>
+          <h3>Switch systems instantly</h3>
+          <p>On DE25-Nano, change machines over HDMI without a full reboot.</p>
+        </article>
+        <article class="card">
+          <div class="label">FogCast</div>
+          <h3>Library and network view</h3>
+          <p>Manage your game library, launch disc and cartridge games, and view the display over your local network.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <p class="kicker">Play today</p>
+        <h2>Systems in the catalog</h2>
+        <p class="muted">
+          These machines are in the current stable catalog. Some need your own
+          game files or system ROM. A kit lists the packages for its own board.
+        </p>
+      </div>
+      <h3>Home computers</h3>
+      <div class="system-grid">
+        {featuredHome.map((system) => <SystemCard system={system} />)}
+      </div>
+      <h3 style="margin-top:1.4rem">PC / x86</h3>
+      <div class="system-grid">
+        {featuredPc.map((system) => <SystemCard system={system} />)}
+      </div>
+      <h3 style="margin-top:1.4rem">Consoles</h3>
+      <div class="system-grid">
+        {featuredConsoles.map((system) => <SystemCard system={system} />)}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <p class="kicker">Next</p>
+        <h2>Coming soon and in development</h2>
+      </div>
+      <div class="system-grid">
+        {comingSoon.map((system) => <SystemCard system={system} />)}
+      </div>
+      <p style="margin-top:1rem"><a href="/cores/">Full systems list →</a></p>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <p class="kicker">Photos</p>
+        <h2>Hardware and gameplay</h2>
+        <p class="muted">
+          Real DE25-Nano photos and gameplay videos will go here. These slots
+          stay empty until those captures exist.
+        </p>
+      </div>
+      <div class="grid-3">
+        <figure class="media-slot">
+          <div class="slot-kicker">Photo</div>
+          <h3>DE25-Nano on a TV</h3>
+          <p class="muted">A real kit photo belongs here.</p>
+        </figure>
+        <figure class="media-slot">
+          <div class="slot-kicker">Capture</div>
+          <h3>Switching systems</h3>
+          <p class="muted">A real HDMI capture of a system change belongs here.</p>
+        </figure>
+        <figure class="media-slot">
+          <div class="slot-kicker">Video</div>
+          <h3>Playing a game</h3>
+          <p class="muted">A real gameplay clip belongs here.</p>
+        </figure>
+      </div>
+    </section>
+  </div>
+</Base>

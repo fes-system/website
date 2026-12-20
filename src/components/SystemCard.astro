@@ -1,0 +1,18 @@
+---
+import { statusLabel, type SystemEntry } from "../data/systems";
+
+interface Props {
+  system: SystemEntry;
+}
+
+const { system } = Astro.props;
+const badgeClass =
+  system.status === "available" ? "pill pill-ok" : "pill pill-dev";
+---
+<article class="system-card">
+  <div class="system-card-top">
+    <h3>{system.name}</h3>
+    <span class={badgeClass}>{statusLabel(system.status)}</span>
+  </div>
+  <p>{system.detail}</p>
+</article>

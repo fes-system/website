@@ -1,0 +1,133 @@
+---
+import Base from "../layouts/Base.astro";
+
+const userDocs = [
+  {
+    href: "https://github.com/fes-system/fes/blob/main/docs/getting-started.md",
+    title: "Getting started",
+    blurb: "Set up a checkout, choose a board, and run the host.",
+  },
+  {
+    href: "https://github.com/fes-system/fes/blob/main/docs/catalog-and-first-run.md",
+    title: "Catalog and first run",
+    blurb: "Install systems from the catalog and walk through first-boot setup.",
+  },
+  {
+    href: "https://github.com/fes-system/fes/blob/main/docs/what-fes-is-today.md",
+    title: "What FES is today",
+    blurb: "Current public overview of boards, systems, catalog, and living-room software.",
+  },
+];
+
+const developerDocs = [
+  {
+    href: "https://github.com/fes-system/fes",
+    title: "fes-system/fes",
+    blurb: "Source code, documentation, and issue tracker.",
+  },
+  {
+    href: "https://github.com/fes-system/fes/blob/main/docs/tamago-guide.md",
+    title: "TamaGo guide",
+    blurb: "Bare-metal TamaGo on DE25-Nano: build, boot, and catalog client.",
+  },
+  {
+    href: "https://github.com/fes-system/fes/blob/main/docs/mister-ports.md",
+    title: "MiSTer ports",
+    blurb: "How MiSTer cores are ported and run on DE25-Nano.",
+  },
+  {
+    href: "https://github.com/fes-system/fes/blob/main/docs/native-core-repos.md",
+    title: "Native core repositories",
+    blurb: "How native core families move into their own repositories.",
+  },
+  {
+    href: "https://github.com/fes-system/fes/blob/main/docs/de25-pr-shell-personas.md",
+    title: "PR-shell architecture",
+    blurb: "DE25 HDMI shell, system switching, video capture, and audio.",
+  },
+  {
+    href: "https://github.com/fes-system/fes/blob/main/docs/support-matrix.md",
+    title: "Core support matrix",
+    blurb: "Boards, toolchains, and support standing for each core.",
+  },
+];
+---
+<Base
+  title="Docs & community · FES"
+  description="User guides and developer documentation for FES, plus how to get involved."
+  path="/docs/"
+>
+  <div class="wrap">
+    <header class="page-hero">
+      <p class="kicker">Docs &amp; community</p>
+      <h1>Guides for players and contributors.</h1>
+      <p class="lede">
+        Start with the user guides if you want to run a kit. Developers and
+        contributors can go straight to the FES repository.
+      </p>
+    </header>
+
+    <section class="section">
+      <div class="section-head">
+        <p class="kicker">For users</p>
+        <h2>Getting started</h2>
+      </div>
+      <div class="doc-list">
+        {userDocs.map((doc) => (
+          <a href={doc.href}>
+            <strong>{doc.title}</strong>
+            <span>{doc.blurb}</span>
+          </a>
+        ))}
+        <a href="https://catalog.fes-system.org/v2/stable/index.json">
+          <strong>Online catalog</strong>
+          <span>The signed catalog of systems FES kits install from.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <p class="kicker">For developers &amp; contributors</p>
+        <h2>Build, port, and contribute</h2>
+      </div>
+      <div class="doc-list">
+        {developerDocs.map((doc) => (
+          <a href={doc.href}>
+            <strong>{doc.title}</strong>
+            <span>{doc.blurb}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="grid-2">
+        <article class="card">
+          <h2>Also useful</h2>
+          <ul>
+            <li><a href="https://github.com/fes-system/fes/blob/main/README.md">Product README</a></li>
+            <li><a href="https://github.com/fes-system/fes/blob/main/docs/core-status.md">Core status</a></li>
+            <li><a href="https://github.com/fes-system/fes/blob/main/docs/de25-dualboot.md">DE25 dual-boot</a></li>
+            <li><a href="https://github.com/fes-system/fes/blob/main/docs/plans/forward-plan.md">Forward plan</a></li>
+            <li><a href="https://github.com/fes-system/fes/blob/main/config/cores.toml">Core pins</a></li>
+            <li><a href="https://github.com/fes-system/fes/issues">Issues</a></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h2>Get involved</h2>
+          <p>
+            FES is open source under GPL-3.0-or-later and in active
+            development. Bug reports, cores, and documentation all live on
+            <a href="https://github.com/fes-system/fes">GitHub</a>.
+          </p>
+          <p>
+            If you want to build from source, start with Getting started.
+            New MiSTer ports and native core repositories are coordinated
+            with the project maintainers.
+          </p>
+        </article>
+      </div>
+    </section>
+  </div>
+</Base>

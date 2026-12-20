@@ -1,0 +1,113 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base
+  title="Hardware · FES"
+  description="What you need to run FES: Terasic DE25-Nano or DE10-Nano, microSD, HDMI TV, USB or Bluetooth controllers, power, and network."
+  path="/hardware/"
+>
+  <div class="wrap">
+    <header class="page-hero">
+      <p class="kicker">Hardware</p>
+      <h1>What you need</h1>
+      <p class="lede">
+        FES runs on Terasic FPGA boards. DE25-Nano is the primary board.
+        DE10-Nano is supported. Add a microSD card, an HDMI TV or monitor,
+        a controller, power, and a network connection.
+      </p>
+    </header>
+
+    <section class="section">
+      <div class="grid-2">
+        <article class="card">
+          <div class="label">Primary board</div>
+          <h2>Terasic DE25-Nano</h2>
+          <p>
+            Fast boot, instant system switching, HDMI video, and stereo audio.
+            This is the board FES is built around for living-room play.
+          </p>
+          <p>
+            <strong>MiSTer compatibility.</strong>
+            FES includes a source-level MiSTer compatibility layer:
+            it recreates the MiSTer framework so cores can be rebuilt for
+            DE25. That is how NES, SNES, Game Boy Advance, Neo Geo, and
+            PlayStation come to this board.
+          </p>
+        </article>
+        <article class="card">
+          <div class="label">Supported</div>
+          <h2>Terasic DE10-Nano</h2>
+          <p>
+            DE10-Nano remains a supported FES board. Use it if that is the
+            kit you already have. New living-room features land on DE25-Nano
+            first.
+          </p>
+          <p>
+            <strong>MiSTer compatibility.</strong>
+            On DE10-Nano, FES can run some existing binary <code>.rbf</code>
+            cores straight from MiSTer. Dedicated FES cores run here too.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <p class="kicker">On the shelf</p>
+        <h2>Everyday accessories</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>microSD card</h3>
+          <p>Holds the FES system, installed machines, and your game library.</p>
+        </article>
+        <article class="card">
+          <h3>HDMI TV or monitor</h3>
+          <p>Picture and stereo audio go out over HDMI.</p>
+        </article>
+        <article class="card">
+          <h3>Gamepad or keyboard</h3>
+          <p>USB or Bluetooth. A keyboard works everywhere; computers need one for typing.</p>
+        </article>
+        <article class="card">
+          <h3>Power</h3>
+          <p>Use the board’s recommended power supply.</p>
+        </article>
+        <article class="card">
+          <h3>Network</h3>
+          <p>Ethernet is the usual path for catalog installs and updates. You can also play offline with what is already on the card.</p>
+        </article>
+        <article class="card">
+          <h3>Game files</h3>
+          <p>Bring your own disks, tapes, cartridges, and any system ROM a machine asks for.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="callout">
+        <strong>Operating system.</strong>
+        DE25-Nano uses a fast-booting bare-metal operating system called TamaGo, with a Linux option.
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <p class="kicker">Photos</p>
+        <h2>Board photos coming next</h2>
+      </div>
+      <div class="grid-2">
+        <figure class="media-slot">
+          <div class="slot-kicker">Photo</div>
+          <h3>DE25-Nano</h3>
+          <p class="muted">A real board photo belongs here.</p>
+        </figure>
+        <figure class="media-slot">
+          <div class="slot-kicker">Photo</div>
+          <h3>DE10-Nano</h3>
+          <p class="muted">A real board photo belongs here.</p>
+        </figure>
+      </div>
+    </section>
+  </div>
+</Base>
