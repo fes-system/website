@@ -13,7 +13,7 @@ const comingSoon = [
 ---
 <Base
   title="FES: Real FPGA retro computers and consoles"
-  description="FES is an open-source FPGA retro-computing and gaming platform. Boot into a living-room UI, install systems from the catalog, and play on your TV."
+  description="FES is an open-source FPGA retro-computing and gaming platform with dedicated FES cores and MiSTer compatibility. Boot into a living-room UI and play on your TV."
   path="/"
 >
   <div class="wrap">
@@ -28,8 +28,8 @@ const comingSoon = [
         </p>
         <p class="muted">
           FES is free software under GPL-3.0-or-later, descended from MiSTer.
-          It runs native FES cores and ported MiSTer cores. On DE25-Nano you
-          can switch between systems on the fly over HDMI without rebooting.
+          You get dedicated FES cores plus MiSTer compatibility. On DE25-Nano
+          you can switch between systems on the fly over HDMI without rebooting.
           The project is in active development.
         </p>
         <div class="cta-row">
@@ -58,6 +58,40 @@ const comingSoon = [
           </div>
         </dl>
       </aside>
+    </section>
+
+    <section class="section">
+      <div class="compat-banner">
+        <div>
+          <p class="kicker">Why people pick FES</p>
+          <h2>Dedicated FES cores + MiSTer compatibility</h2>
+          <p class="lede">
+            FES ships cores built specifically for FES, and it can also
+            run MiSTer cores.
+          </p>
+          <p class="muted">
+            Dedicated FES cores cover the home computers, x86 PCs,
+            ColecoVision, Master System, and SG-1000. MiSTer compatibility
+            brings the wider MiSTer library onto FES hardware.
+          </p>
+          <p><a href="/cores/">How the two core sources work →</a></p>
+        </div>
+        <div class="compat-points">
+          <article>
+            <h3>On DE10-Nano</h3>
+            <p>FES can run some existing binary <code>.rbf</code> cores straight from MiSTer.</p>
+          </article>
+          <article>
+            <h3>On DE25-Nano</h3>
+            <p>
+              FES includes a source-level MiSTer compatibility layer. It
+              recreates the MiSTer framework so cores can be rebuilt for
+              DE25. That is where the NES, SNES, Game Boy Advance, Neo Geo,
+              and PlayStation cores come from.
+            </p>
+          </article>
+        </div>
+      </div>
     </section>
 
     <section class="section">

@@ -5,7 +5,7 @@ import { consoles, homeComputers, pcSystems } from "../data/systems";
 ---
 <Base
   title="Systems & cores · FES"
-  description="Home computers, PCs, and consoles you can play on FES today, plus systems coming soon."
+  description="Dedicated FES cores and MiSTer-compatible cores: home computers, PCs, and consoles you can play on FES, plus systems coming soon."
   path="/cores/"
 >
   <div class="wrap">
@@ -14,10 +14,45 @@ import { consoles, homeComputers, pcSystems } from "../data/systems";
       <h1>Classic machines, ready for the catalog.</h1>
       <p class="lede">
         Each system is an FPGA core: the original computer or console rebuilt
-        in hardware. FES includes native cores and ported MiSTer cores.
-        Available now means the system is in the current stable catalog.
+        in hardware. FES gives you dedicated FES cores and MiSTer-compatible
+        cores. Available now means the system is in the current stable catalog.
       </p>
     </header>
+
+    <section class="section">
+      <div class="section-head">
+        <p class="kicker">Two core sources</p>
+        <h2>Dedicated FES cores + MiSTer-compatible cores</h2>
+        <p class="muted">
+          Having both is a big reason to pick FES. Dedicated cores are built
+          for FES. MiSTer-compatible cores bring machines from the MiSTer
+          world onto FES hardware.
+        </p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <div class="label">Dedicated FES cores</div>
+          <h3>Built specifically for FES</h3>
+          <p>
+            These native cores include the home computers, the x86 PCs,
+            ColecoVision, Sega Master System, and SG-1000. They are written
+            and packaged for FES, then installed from the catalog when a
+            package is available for your board.
+          </p>
+        </article>
+        <article class="card">
+          <div class="label">MiSTer-compatible cores</div>
+          <h3>MiSTer cores, rebuilt or loaded for FES</h3>
+          <p>
+            On DE10-Nano, FES can run some existing binary <code>.rbf</code>
+            cores straight from MiSTer. On DE25-Nano, a source-level
+            compatibility layer recreates the MiSTer framework so cores can
+            be rebuilt for that board. NES, SNES, Game Boy Advance, Neo Geo,
+            and PlayStation come from that DE25 layer.
+          </p>
+        </article>
+      </div>
+    </section>
 
     <section class="section">
       <div class="section-head">
