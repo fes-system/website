@@ -1,0 +1,112 @@
+---
+import Base from "../layouts/Base.astro";
+
+const docs = [
+  {
+    href: "https://github.com/fes-system/fes/blob/main/docs/what-fes-is-today.md",
+    title: "What FES is today",
+    blurb: "Public overview of the live tree: boards, OS, personas, ports, catalog, and what not to overclaim.",
+  },
+  {
+    href: "https://github.com/fes-system/fes/blob/main/docs/getting-started.md",
+    title: "Getting started",
+    blurb: "Checkout, build choices, host run, bootable media, and common failures.",
+  },
+  {
+    href: "https://github.com/fes-system/fes/blob/main/docs/tamago-guide.md",
+    title: "TamaGo on DE25-Nano",
+    blurb: "Bare-metal TamaGo build interlock, SD launcher, dual-boot, System Shell, and catalog client.",
+  },
+  {
+    href: "https://github.com/fes-system/fes/blob/main/docs/de25-pr-shell-personas.md",
+    title: "DE25 HDMI PR-shell personas",
+    blurb: "Personas that build today, switching, FPGA mux, CPU-HDMI capture, and I2S audio.",
+  },
+  {
+    href: "https://github.com/fes-system/fes/blob/main/docs/mister-ports.md",
+    title: "MiSTer ports",
+    blurb: "Pinned forks, DE25 MiSTer shell, SDRAM tables, and launch paths.",
+  },
+  {
+    href: "https://github.com/fes-system/fes/blob/main/docs/native-core-repos.md",
+    title: "Native core repositories",
+    blurb: "ADR 0013 family repository model, Spectrum in-tree pilot, and pinning rules.",
+  },
+  {
+    href: "https://github.com/fes-system/fes/blob/main/docs/catalog-and-first-run.md",
+    title: "Catalog and first-run",
+    blurb: "Catalog v2, starter games, firmware from the catalog, and Tenfoot first-run.",
+  },
+  {
+    href: "https://github.com/fes-system/fes/blob/main/docs/support-matrix.md",
+    title: "Core support matrix",
+    blurb: "Boards, toolchains, tiers, DE25 progress, and release scope.",
+  },
+];
+---
+<Base
+  title="Docs & contribute · FES"
+  description="Curated FES documentation on GitHub, plus how to get involved with fes-system/fes."
+  path="/docs/"
+>
+  <div class="wrap">
+    <header class="page-hero">
+      <p class="kicker">Docs &amp; contribute</p>
+      <h1>Start with the live repository guides.</h1>
+      <p class="lede">
+        The source of truth is
+        <a href="https://github.com/fes-system/fes">github.com/fes-system/fes</a>.
+        These pages are the refreshed public guides. Building and running FES
+        currently means working from that repository.
+      </p>
+    </header>
+
+    <section class="section">
+      <div class="doc-list">
+        {docs.map((doc) => (
+          <a href={doc.href}>
+            <strong>{doc.title}</strong>
+            <span>{doc.blurb}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="grid-2">
+        <article class="card">
+          <h2>Also useful</h2>
+          <ul>
+            <li><a href="https://github.com/fes-system/fes">fes-system/fes</a> — source, documentation and issue tracker</li>
+            <li><a href="https://github.com/fes-system/fes/blob/main/README.md">Product README</a></li>
+            <li><a href="https://github.com/fes-system/fes/blob/main/docs/core-status.md">Core status</a> — ABI, interfaces and standing</li>
+            <li><a href="https://github.com/fes-system/fes/blob/main/docs/de25-dualboot.md">DE25 dual-boot</a></li>
+            <li><a href="https://github.com/fes-system/fes/blob/main/docs/plans/forward-plan.md">Forward plan</a></li>
+            <li><a href="https://github.com/fes-system/fes/blob/main/config/cores.toml">config/cores.toml</a> — MiSTer port pins</li>
+            <li><a href="https://catalog.fes-system.org/v2/stable/index.json">Signed catalog v2 (stable)</a></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h2>Get involved</h2>
+          <p>
+            FES is under active development. Issues and milestones live on
+            <a href="https://github.com/fes-system/fes/issues">fes-system/fes</a>.
+            First-party source is GPL-3.0-or-later.
+          </p>
+          <p>
+            Parent builds currently run on Linux amd64 with Git, GNU Make,
+            Python 3.11+, Go, and Docker for image builds. Start with
+            <code>make check</code> and <code>make host</code>. DE25 TamaGo
+            image builds still require
+            <code>FES_EXPERIMENTAL_DE25_EMBEDDED=1</code>.
+          </p>
+          <p>
+            Creating a MiSTer port fork or a native
+            <code>fes-system/fes-&lt;family&gt;</code> repository needs Deano's
+            word. Do not treat a successful local build as a catalog release.
+          </p>
+        </article>
+      </div>
+    </section>
+  </div>
+</Base>

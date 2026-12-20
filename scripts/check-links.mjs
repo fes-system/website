@@ -1,0 +1,141 @@
+#!/usr/bin/env node
+import { readdir, readFile, stat } from "node:fs/promises";
+import path from "node:path";
+
+const dist = path.resolve("dist");
+const siteOrigin = "https://fes-system.org";
+const fesBlobPrefix = "https://github.com/fes-system/fes/blob/main/";
+const fesRawPrefix = "https://raw.githubusercontent.com/fes-system/fes/main/";
+
+async function walk(dir) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) files.push(...(await walk(full)));
+    else files.push(full);
+  }
+  return files;
+}
+
+function extractHrefs(html) {
+  const hrefs = [];
+  const re = /\b(?:href|src)=["']([^"']+)["']/gi;
+  let match;
+  while ((match = re.exec(html))) hrefs.push(match[1]);
+  return hrefs;
+}
+
+function fileForUrlPath(urlPath) {
+  const clean = decodeURIComponent(urlPath.split("#")[0].split("?")[0]);
+  if (clean.endsWith("/")) return path.join(dist, clean, "index.html");
+  const asFile = path.join(dist, clean);
+  const asIndex = path.join(dist, clean, "index.html");
+  return { asFile, asIndex, clean };
+}
+
+async function exists(file) {
+  try {
+    const info = await stat(file);
+    return info.isFile();
+  } catch {
+    return false;
+  }
+}
+
+async function resolveInternal(fromFile, href) {
+  if (href.startsWith("mailto:") || href.startsWith("tel:")) return { ok: true };
+  if (href.startsWith("#")) return { ok: true };
+
+  let url;
+  try {
+    url = new URL(href, `${siteOrigin}${toUrlPath(fromFile)}`);
+  } catch {
+    return { ok: false, reason: `invalid URL ${href}` };
+  }
+
+  if (url.origin !== siteOrigin && !href.startsWith("/") && !href.startsWith(".")) {
+    return { ok: true, external: url.href };
+  }
+  if (url.origin !== siteOrigin) {
+    return { ok: true, external: url.href };
+  }
+
+  const target = fileForUrlPath(url.pathname);
+  if (typeof target === "string") {
+    return (await exists(target))
+      ? { ok: true }
+      : { ok: false, reason: `missing ${url.pathname}` };
+  }
+  if ((await exists(target.asFile)) || (await exists(target.asIndex))) {
+    return { ok: true };
+  }
+  return { ok: false, reason: `missing ${url.pathname}` };
+}
+
+function toUrlPath(file) {
+  const rel = path.relative(dist, file).replaceAll("\\", "/");
+  if (rel === "index.html") return "/";
+  if (rel.endsWith("/index.html")) return `/${rel.slice(0, -"index.html".length)}`;
+  return `/${rel}`;
+}
+
+async function checkFesDoc(url) {
+  let repoPath = null;
+  if (url.startsWith(fesBlobPrefix)) repoPath = url.slice(fesBlobPrefix.length).split("#")[0];
+  if (url.startsWith(fesRawPrefix)) repoPath = url.slice(fesRawPrefix.length).split("#")[0];
+  if (url === "https://github.com/fes-system/fes" || url === "https://github.com/fes-system/fes/") {
+    return { ok: true };
+  }
+  if (url.startsWith("https://github.com/fes-system/fes/issues")) return { ok: true };
+  if (!repoPath) return { ok: true, skipped: true };
+
+  const raw = `https://raw.githubusercontent.com/fes-system/fes/main/${repoPath}`;
+  const response = await fetch(raw, { method: "HEAD", redirect: "follow" });
+  if (response.status === 200) return { ok: true };
+  const getResponse = await fetch(raw, { method: "GET", redirect: "follow" });
+  if (getResponse.status === 200) return { ok: true };
+  return { ok: false, reason: `fes main missing ${repoPath} (${getResponse.status})` };
+}
+
+const files = (await walk(dist)).filter((file) => file.endsWith(".html"));
+if (files.length === 0) {
+  console.error("No HTML files found in dist/");
+  process.exit(1);
+}
+
+const failures = [];
+const fesUrls = new Set();
+
+for (const file of files) {
+  const html = await readFile(file, "utf8");
+  for (const href of extractHrefs(html)) {
+    const result = await resolveInternal(file, href);
+    if (!result.ok) {
+      failures.push(`${toUrlPath(file)} -> ${href}: ${result.reason}`);
+      continue;
+    }
+    if (result.external?.includes("github.com/fes-system/fes")) {
+      fesUrls.add(result.external.split("#")[0]);
+    }
+  }
+}
+
+for (const required of ["robots.txt", "sitemap.xml", "favicon.svg", "og.png"]) {
+  if (!(await exists(path.join(dist, required)))) {
+    failures.push(`missing dist/${required}`);
+  }
+}
+
+for (const url of [...fesUrls].sort()) {
+  const result = await checkFesDoc(url);
+  if (!result.ok) failures.push(`${url}: ${result.reason}`);
+}
+
+if (failures.length) {
+  console.error(`Link check failed (${failures.length}):`);
+  for (const failure of failures) console.error(`- ${failure}`);
+  process.exit(1);
+}
+
+console.log(`Checked ${files.length} HTML files, internal links, and ${fesUrls.size} fes-system/fes URLs.`);
