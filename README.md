@@ -1,6 +1,6 @@
 # FES website
 
-Public static site for [FES (Fogger Expandable System)](https://fes-system.org).
+Public static site for [FES (FPGA Emulation System)](https://fes-system.org).
 The production build is a pure static `dist/` directory: HTML, CSS, JS, and
 assets only. No server-side runtime is required.
 
