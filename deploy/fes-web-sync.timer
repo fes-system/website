@@ -1,0 +1,10 @@
+[Unit]
+Description=Keep fes-system.org in step with the website repo main branch
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=2min
+RandomizedDelaySec=15s
+
+[Install]
+WantedBy=timers.target

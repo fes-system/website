@@ -8,4 +8,11 @@ export default defineConfig({
     format: "directory",
   },
   compressHTML: true,
+  // Emit scripts as files so the site CSP can use script-src 'self'
+  // instead of allowing inline scripts.
+  vite: {
+    build: {
+      assetsInlineLimit: 0,
+    },
+  },
 });

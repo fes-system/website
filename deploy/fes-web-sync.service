@@ -1,0 +1,15 @@
+[Unit]
+Description=Sync fes-system.org from the website repo deploy branch
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=fes-web
+Group=fes-web
+ExecStart=/usr/local/bin/fes-web-sync
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/srv/fes-system.org

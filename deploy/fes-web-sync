@@ -1,0 +1,28 @@
+#!/bin/sh
+# Pull the built site from the `deploy` branch of fes-system/website and
+# mirror it into the Caddy document root. Run by fes-web-sync.timer as the
+# unprivileged fes-web user. Safe to run any time; it also undoes drift.
+set -eu
+
+URL="https://codeload.github.com/fes-system/website/tar.gz/refs/heads/deploy"
+DEST="/srv/fes-system.org"
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+curl -fsSL --max-time 60 "$URL" | tar -xz -C "$tmp" --strip-components=1
+
+# Refuse to publish an incomplete tree.
+[ -s "$tmp/index.html" ] && [ -s "$tmp/build.txt" ] || {
+  echo "fes-web-sync: download is missing index.html or build.txt" >&2
+  exit 1
+}
+
+old=$(cat "$DEST/build.txt" 2>/dev/null || echo none)
+new=$(cat "$tmp/build.txt")
+
+rsync -rlt --checksum --delete --delay-updates --chmod=D755,F644 "$tmp/" "$DEST/"
+
+if [ "$old" != "$new" ]; then
+  echo "fes-web-sync: deployed $new (was $old)"
+fi

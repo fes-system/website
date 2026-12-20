@@ -36,42 +36,11 @@ Preview the production output locally:
 npm run preview
 ```
 
-## Deploy `dist/` to an existing static host
+## Deployment
 
-Build first, then copy `dist/` to the host. Examples:
-
-```sh
-rsync -av --delete dist/ user@host:/var/www/fes-system.org/
-```
-
-nginx:
-
-```nginx
-server {
-  listen 80;
-  server_name fes-system.org;
-  root /var/www/fes-system.org;
-  index index.html;
-
-  location / {
-    try_files $uri $uri/ $uri/index.html =404;
-  }
-}
-```
-
-Caddy:
-
-```caddy
-fes-system.org {
-  root * /var/www/fes-system.org
-  encode gzip
-  file_server
-  try_files {path} {path}/ {path}/index.html
-}
-```
-
-Point the host document root at the contents of `dist/`, not at the repository
-root. After each content change, rebuild and replace the deployed files.
+Merging to `main` deploys to https://fes-system.org automatically within a few
+minutes. See [deploy/README.md](deploy/README.md) for how, and for the server
+setup.
 
 ## Media slots
 
