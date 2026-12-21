@@ -3,14 +3,19 @@ import Base from "../layouts/Base.astro";
 
 const userDocs = [
   {
-    href: "https://github.com/fes-system/fes/blob/main/docs/getting-started.md",
-    title: "Getting started",
-    blurb: "Set up a checkout, choose a board, and run the host.",
+    href: "/install/",
+    title: "Install & update",
+    blurb: "Create a card, walk through first run, keep the kit updated, and recover if an update fails.",
   },
   {
-    href: "https://github.com/fes-system/fes/blob/main/docs/catalog-and-first-run.md",
-    title: "Catalog and first run",
-    blurb: "Install systems from the catalog and walk through first-boot setup.",
+    href: "/hardware/",
+    title: "Hardware",
+    blurb: "Boards, microSD, HDMI, controllers, power, and network.",
+  },
+  {
+    href: "/software/",
+    title: "Experience",
+    blurb: "Tenfoot on the TV, catalog installs, controllers, and first-run setup.",
   },
   {
     href: "https://github.com/fes-system/fes/blob/main/docs/what-fes-is-today.md",
@@ -26,9 +31,24 @@ const developerDocs = [
     blurb: "Source code, documentation, and issue tracker.",
   },
   {
-    href: "https://github.com/fes-system/fes/blob/main/docs/tamago-guide.md",
-    title: "TamaGo guide",
-    blurb: "Bare-metal TamaGo on DE25-Nano: build, boot, and catalog client.",
+    href: "https://github.com/fes-system/fes/blob/main/docs/getting-started.md",
+    title: "Getting started",
+    blurb: "Set up a checkout, choose a board, build from source, and run the host.",
+  },
+  {
+    href: "https://github.com/fes-system/fes/blob/main/docs/bootable-media.md",
+    title: "Bootable media",
+    blurb: "Build, provision, and verify a flashable SD card image.",
+  },
+  {
+    href: "https://github.com/fes-system/fes/blob/main/docs/catalog-and-first-run.md",
+    title: "Catalog and first run",
+    blurb: "Catalog installs, starter games, firmware, and the first-boot setup flow.",
+  },
+  {
+    href: "https://github.com/fes-system/fes/blob/main/docs/fesos-guide.md",
+    title: "FesOS guide",
+    blurb: "FesOS on DE25-Nano: build, boot, dual-boot with Linux, and catalog client.",
   },
   {
     href: "https://github.com/fes-system/fes/blob/main/docs/mister-ports.md",
@@ -62,15 +82,15 @@ const developerDocs = [
       <p class="kicker">Docs &amp; community</p>
       <h1>Guides for players and contributors.</h1>
       <p class="lede">
-        Start with the user guides if you want to run a kit. Developers and
-        contributors can go straight to the FES repository.
+        Start with Install &amp; update if you want to run a kit. Developers
+        and contributors can go straight to the FES repository.
       </p>
     </header>
 
     <section class="section">
       <div class="section-head">
         <p class="kicker">For users</p>
-        <h2>Getting started</h2>
+        <h2>Run a kit</h2>
       </div>
       <div class="doc-list">
         {userDocs.map((doc) => (
@@ -122,7 +142,10 @@ const developerDocs = [
             <a href="https://github.com/fes-system/fes">GitHub</a>.
           </p>
           <p>
-            If you want to build from source, start with Getting started.
+            If you want to build from source, start with
+            <a href="https://github.com/fes-system/fes/blob/main/docs/getting-started.md">Getting started</a>
+            and
+            <a href="https://github.com/fes-system/fes/blob/main/docs/bootable-media.md">bootable media</a>.
             New MiSTer ports and native core repositories are coordinated
             with the project maintainers.
           </p>

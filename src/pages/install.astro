@@ -1,0 +1,268 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base
+  title="Install & update · FES"
+  description="How to put FES on a microSD card, what first run does, how later updates work, and what happens if an update goes wrong."
+  path="/install/"
+>
+  <div class="wrap">
+    <header class="page-hero">
+      <p class="kicker">Install &amp; update</p>
+      <h1>Get a card ready, then keep the kit current.</h1>
+      <p class="lede">
+        FES lives on a microSD card. Once the card is in the board, first
+        run walks you through controllers, network, and the first online
+        update. After that, cores, kit software, and the operating system
+        can update on their own.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#fresh-install">Fresh install</a>
+        <a class="btn btn-secondary" href="#first-run">First run</a>
+        <a class="btn btn-secondary" href="#updating">Updating later</a>
+        <a class="btn btn-secondary" href="#recovery">If an update fails</a>
+      </div>
+    </header>
+
+    <section class="section" id="what-you-need">
+      <div class="section-head">
+        <p class="kicker">Before you start</p>
+        <h2>What you need</h2>
+        <p class="muted">
+          The same kit list as the
+          <a href="/hardware/">hardware page</a>, plus a card you can write.
+        </p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>DE25-Nano or DE10-Nano</h3>
+          <p>DE25-Nano is the primary board. DE10-Nano is supported if that is the kit you already have.</p>
+        </article>
+        <article class="card">
+          <h3>microSD card</h3>
+          <p>Holds the FES system, installed machines, and your game library. Use a card large enough for the system and the games you want on it.</p>
+        </article>
+        <article class="card">
+          <h3>HDMI TV or monitor</h3>
+          <p>Picture and stereo audio go out over HDMI.</p>
+        </article>
+        <article class="card">
+          <h3>Ethernet</h3>
+          <p>The usual path for catalog installs and updates. You can still play offline with what is already on the card.</p>
+        </article>
+        <article class="card">
+          <h3>USB or Bluetooth controller</h3>
+          <p>A pad is enough for the sofa. A keyboard works everywhere, and computers need one for typing.</p>
+        </article>
+        <article class="card">
+          <h3>Power</h3>
+          <p>Use the board’s recommended power supply.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <p class="kicker">Which board</p>
+        <h2>The practical difference</h2>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <div class="label">Primary board</div>
+          <h3>DE25-Nano</h3>
+          <p>
+            Runs FesOS, with Linux kept as a backup. You get dedicated FES
+            cores, plus MiSTer cores rebuilt from source for this board.
+            New living-room features land here first, including switching
+            systems over HDMI without a full reboot.
+          </p>
+        </article>
+        <article class="card">
+          <div class="label">Supported</div>
+          <h3>DE10-Nano</h3>
+          <p>
+            Runs FES Linux. Dedicated FES cores run here too, and FES can
+            load some compatible binary MiSTer <code>.rbf</code> cores
+            straight from MiSTer.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="fresh-install">
+      <div class="section-head">
+        <p class="kicker">Fresh install</p>
+        <h2>Creating a card today</h2>
+      </div>
+      <div class="callout">
+        <strong>Prebuilt SD card images are not published yet.</strong>
+        There is no downloadable FES image to flash from this site. Right
+        now, creating a card means building an image from source. Direct
+        image downloads and the flashing steps will live on this page once
+        those images are published.
+      </div>
+      <div class="grid-2" style="margin-top:1rem">
+        <article class="card">
+          <h3>Build from source</h3>
+          <p>
+            The current path is in the FES repository. Start with
+            <a href="https://github.com/fes-system/fes/blob/main/docs/getting-started.md">Getting started</a>
+            for the checkout and board choice, then
+            <a href="https://github.com/fes-system/fes/blob/main/docs/bootable-media.md">bootable media</a>
+            for the flashable card image.
+          </p>
+          <p>
+            Those guides are written for people building FES. They are the
+            honest install path until ready-made images exist.
+          </p>
+        </article>
+        <article class="card">
+          <h3>When images are published</h3>
+          <p>
+            This page will list the download for each board, how to write
+            the image to a microSD card, and how to put that card in the
+            kit. Until then, skip any unofficial image that is not from
+            the FES project.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="first-run">
+      <div class="section-head">
+        <p class="kicker">First run</p>
+        <h2>Power on and follow the TV</h2>
+        <p class="muted">
+          Insert the card, connect HDMI, Ethernet, and power, then turn
+          the kit on. A new card opens setup on the TV. You can skip setup
+          and finish later from Settings.
+        </p>
+      </div>
+      <ol class="steps">
+        <li>
+          <div>
+            <h3>Controllers</h3>
+            <p class="muted">Find a pad, try the buttons, and swap A and B if you want. Hold the pairing button on a Bluetooth pad to connect it. A keyboard works everywhere.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Network</h3>
+            <p class="muted">If the kit has no address yet, wait for the wired network or continue offline. When available, you can set a static IP. Catalog installs and the first update need a network.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>First online update</h3>
+            <p class="muted">With a network, setup grows the data space to fill the card, then pulls the latest kit software, operating system, and installed cores. This is the pass that brings a freshly written card up to date.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Pick your systems</h3>
+            <p class="muted">Choose machines from the catalog. Each row says whether it needs nothing extra, a free system file, or your own ROM files. When the catalog lists starter games for a machine, setup can install those too.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Firmware and games folders</h3>
+            <p class="muted">Some machines already have a free system file. Others need a ROM you supply. Point FES at the folders that already hold your games. It reads those folders and does not move or rename your files.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="muted" style="margin-top:1rem">
+        After setup, Home is the sofa menu. More about Tenfoot and the
+        living-room flow is on the
+        <a href="/software/">Experience</a> page.
+      </p>
+    </section>
+
+    <section class="section" id="updating">
+      <div class="section-head">
+        <p class="kicker">Updating later</p>
+        <h2>Cores, kit software, and the OS update on their own</h2>
+        <p class="muted">
+          You do not rewrite the card for ordinary updates. Open the
+          catalog or the update menu on the TV, and FES fetches what is
+          newer for that kit.
+        </p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="label">Systems</div>
+          <h3>Cores</h3>
+          <p>
+            Each machine is a core. Install or update one from the catalog
+            without replacing the operating system. A core update waits
+            until you next start that machine.
+          </p>
+        </article>
+        <article class="card">
+          <div class="label">Living-room software</div>
+          <h3>Kit software</h3>
+          <p>
+            Tenfoot, the library tools, and the kit services can update
+            without a new system image. The kit waits until play has
+            stopped, then switches to the new software.
+          </p>
+        </article>
+        <article class="card">
+          <div class="label">The system itself</div>
+          <h3>Operating system</h3>
+          <p>
+            The OS updates less often. FES downloads the new system image,
+            reboots into it, and keeps the previous working image in case
+            the new one does not come up cleanly.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="recovery">
+      <div class="section-head">
+        <p class="kicker">Rollback &amp; recovery</p>
+        <h2>If an update goes wrong</h2>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Automatic fallback</h3>
+          <p>
+            If a new operating system does not start cleanly, FES goes
+            back to the last working version on its own. If new kit
+            software fails to come up, the kit can return to the previous
+            working copy. A core that fails to install leaves the last
+            working machine in place.
+          </p>
+          <p>
+            Saves, settings, and your game folders stay on the card’s data
+            space. An ordinary update does not wipe them.
+          </p>
+        </article>
+        <article class="card">
+          <h3>When to re-flash a card</h3>
+          <p>
+            Re-flash when the kit will not boot at all, even after that
+            fallback: a blank screen, no Tenfoot, or a card that another
+            computer cannot read. Writing a fresh image replaces the
+            system on the card.
+          </p>
+          <p>
+            Copy off any games or saves you care about first if the card
+            still mounts. Until published images exist, a re-flash uses
+            the same source-built image as a fresh install.
+          </p>
+        </article>
+      </div>
+      <div class="callout" style="margin-top:1rem">
+        <strong>Need a hand?</strong>
+        Hardware questions belong on
+        <a href="/hardware/">Hardware</a>.
+        Build and recovery notes for people working from source live in
+        the
+        <a href="/docs/">docs</a>
+        and on
+        <a href="https://github.com/fes-system/fes/issues">GitHub</a>.
+      </div>
+    </section>
+  </div>
+</Base>
