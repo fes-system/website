@@ -1,0 +1,87 @@
+# SEED DATA for the FES website.
+# A tested.toml in the core's own repository overrides this file.
+# Move this file to: fes-system/fes sources/misteross/cores/fes-pcxt/fes/tested.toml
+version = 1
+seed = true
+source = "fes-pcxt"
+cores = ["fes.pcxt-dos"]
+
+[[tested]]
+title = "Paratrooper"
+kind = "game"
+core_id = "fes.pcxt-dos"
+board = "de10-nano"
+result = "playable"
+notes = "Two 10-minute games with game overs and restarts."
+date = "2026-11-10"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-08-pcxt-qualification-reruns/summary.md"
+
+[[tested]]
+title = "Alley Cat"
+kind = "game"
+core_id = "fes.pcxt-dos"
+board = "de10-nano"
+result = "playable"
+notes = "Played, including entering a room through a window."
+date = "2026-11-10"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-08-pcxt-qualification-reruns/summary.md"
+
+[[tested]]
+title = "Rogue"
+kind = "game"
+core_id = "fes.pcxt-dos"
+board = "de10-nano"
+result = "playable"
+notes = "The map drew, the player moved, and the stairs reached level 2. A save survived relaunch."
+date = "2026-11-10"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-08-pcxt-qualification-reruns/summary.md"
+
+[[tested]]
+title = "FreeDOS"
+kind = "os"
+core_id = "fes.pcxt-dos"
+board = "de10-nano"
+result = "playable"
+notes = "FreeDOS booted to the prompt. A saved file read back after relaunch."
+date = "2026-11-10"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-08-pcxt-qualification-reruns/summary.md"
+
+[[tested]]
+title = "Paratrooper"
+kind = "game"
+core_id = "fes.pcxt-dos"
+board = "de25-nano"
+result = "playable"
+notes = "Two 10-minute games. The gun moved and fired, and new games started."
+date = "2026-11-30"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-30-de25-pcxt-closure/summary.md"
+
+[[tested]]
+title = "Alley Cat"
+kind = "game"
+core_id = "fes.pcxt-dos"
+board = "de25-nano"
+result = "has-problems"
+notes = "The cat ran, jumped, and lost lives. No run entered a window, so that part of the test stayed open."
+date = "2026-11-30"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-30-de25-pcxt-closure/summary.md"
+
+[[tested]]
+title = "Rogue"
+kind = "game"
+core_id = "fes.pcxt-dos"
+board = "de25-nano"
+result = "has-problems"
+notes = "The map drew and the player moved. None of the tries reached the stairs on this package."
+date = "2026-11-30"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-30-de25-pcxt-closure/summary.md"
+
+[[tested]]
+title = "FreeDOS"
+kind = "os"
+core_id = "fes.pcxt-dos"
+board = "de25-nano"
+result = "playable"
+notes = "FreeDOS booted and a saved file read back after relaunch."
+date = "2026-11-30"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-30-de25-pcxt-closure/summary.md"

@@ -1,0 +1,77 @@
+# SEED DATA for the FES website.
+# A tested.toml in the core's own repository overrides this file.
+# Move this file to: fes-system/fes sources/misteross/cores/fes-zx81/fes/tested.toml
+version = 1
+seed = true
+source = "fes-zx81"
+cores = ["fes.zx81", "fes.zx80", "fes.ts1000", "fes.ts1500"]
+
+[[tested]]
+title = "1K Tetris"
+kind = "game"
+core_id = "fes.zx81"
+model = "ZX81"
+board = "de25-nano"
+result = "playable"
+notes = "Two runs on DE25-Nano. Pieces moved, lines cleared, and the game restarted after a loss. Sound stayed silent."
+date = "2026-12-05"
+commit = "b041c4adf311c1fbbb55a17eae010eceb5270845"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-12-05-de25-zx81-family-k12/acceptance-receipt-zx81.json"
+
+[[tested]]
+title = "Slicer"
+kind = "game"
+core_id = "fes.zx81"
+model = "ZX81"
+board = "de25-nano"
+result = "playable"
+notes = "Crossed the moving bars and also died on a bar, as the test asked. Sound stayed silent."
+date = "2026-12-05"
+commit = "b041c4adf311c1fbbb55a17eae010eceb5270845"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-12-05-de25-zx81-family-k12/acceptance-receipt-zx81.json"
+
+[[tested]]
+title = "Complex Maths… WITH DRAGONS!"
+kind = "game"
+core_id = "fes.zx80"
+model = "ZX80"
+board = "de25-nano"
+result = "playable"
+notes = "Loaded and run. Right and wrong answers both produced the program's own responses."
+date = "2026-12-05"
+commit = "b041c4adf311c1fbbb55a17eae010eceb5270845"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-12-05-de25-zx81-family-k12/acceptance-receipt-zx80.json"
+
+[[tested]]
+title = "Quack!"
+kind = "game"
+core_id = "fes.ts1500"
+model = "TS1500"
+board = "de25-nano"
+result = "playable"
+notes = "Two long runs. Games were scored, lost, and returned to the front end. Sound stayed silent."
+date = "2026-12-05"
+commit = "b041c4adf311c1fbbb55a17eae010eceb5270845"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-12-05-de25-zx81-family-k12/acceptance-receipt-ts1500.json"
+
+[[tested]]
+title = "1K Tetris"
+kind = "game"
+core_id = "fes.ts1000"
+model = "TS1000"
+board = "de25-nano"
+result = "has-problems"
+notes = "One run passed. A second run restarted after each loss but cleared no line. The machine also dropped typed keys."
+date = "2026-12-05"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/support-matrix.md"
+
+[[tested]]
+title = "Slicer"
+kind = "game"
+core_id = "fes.ts1000"
+model = "TS1000"
+board = "de25-nano"
+result = "has-problems"
+notes = "Only 1 of 3 runs crossed the bars. The TS1000 dropped typed keys."
+date = "2026-12-05"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/support-matrix.md"

@@ -1,3 +1,6 @@
+// System pages now read catalog data and src/data/systems.json.
+// This file remains only so older imports keep a typed shape if needed.
+
 export type SystemStatus = "available" | "development" | "soon";
 
 export interface SystemEntry {

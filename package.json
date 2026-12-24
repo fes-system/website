@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "node scripts/prepare-data.mjs && astro dev",
+    "build": "node scripts/prepare-data.mjs && astro build",
     "preview": "astro preview",
     "check:links": "node scripts/check-links.mjs"
   },

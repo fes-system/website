@@ -1,0 +1,139 @@
+# SEED DATA for the FES website.
+# A tested.toml in the core's own repository overrides this file.
+# Move this file to: fes-system/fes sources/misteross/cores/fes-pc386/fes/tested.toml
+version = 1
+seed = true
+source = "fes-pc386"
+cores = ["fes.pc386"]
+
+[[tested]]
+title = "Wolfenstein 3D"
+kind = "game"
+core_id = "fes.pc386"
+board = "de10-nano"
+result = "playable"
+notes = "E1L1 was played through to the elevator, then floor 2 started."
+date = "2026-11-06"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-06-pc386-game-acceptance/summary.md"
+
+[[tested]]
+title = "DOOM"
+kind = "game"
+core_id = "fes.pc386"
+board = "de10-nano"
+result = "playable"
+notes = "E1M1 was played to its exit, then E1M2 started."
+date = "2026-11-06"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-06-pc386-game-acceptance/summary.md"
+
+[[tested]]
+title = "Ultima VI"
+kind = "game"
+core_id = "fes.pc386"
+board = "de10-nano"
+result = "playable"
+notes = "Menu, character creation, and play. A save reloaded after relaunch."
+date = "2026-11-10"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-10-pc386-game-acceptance-rerun/summary.md"
+
+[[tested]]
+title = "Ultima VII: The Black Gate"
+kind = "game"
+core_id = "fes.pc386"
+board = "de10-nano"
+result = "playable"
+notes = "A new game was saved and loaded after relaunch, back at the same place."
+date = "2026-11-10"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-10-pc386-game-acceptance-rerun/summary.md"
+
+[[tested]]
+title = "Ultima VII: Serpent Isle"
+kind = "game"
+core_id = "fes.pc386"
+board = "de10-nano"
+result = "has-problems"
+notes = "Save and load worked in 7 of 8 launches. One launch showed a black picture for the whole session."
+date = "2026-11-10"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-10-pc386-game-acceptance-rerun/summary.md"
+
+[[tested]]
+title = "Ultima VII: The Black Gate"
+kind = "game"
+core_id = "fes.pc386"
+board = "de25-nano"
+result = "playable"
+notes = "Save and reload on the DE25 486SX package, then the character walked on."
+date = "2026-11-30"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-30-de25-pc386-reacceptance/summary.md"
+
+[[tested]]
+title = "Ultima VII: Serpent Isle"
+kind = "game"
+core_id = "fes.pc386"
+board = "de25-nano"
+result = "playable"
+notes = "Save and reload on the DE25 486SX package."
+date = "2026-11-30"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-30-de25-pc386-reacceptance/summary.md"
+
+[[tested]]
+title = "Ultima VI"
+kind = "game"
+core_id = "fes.pc386"
+board = "de25-nano"
+result = "playable"
+notes = "Save and relaunch on the DE25 486SX package."
+date = "2026-11-30"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-30-de25-pc386-reacceptance/summary.md"
+
+[[tested]]
+title = "DOOM"
+kind = "game"
+core_id = "fes.pc386"
+board = "de25-nano"
+result = "playable"
+notes = "E1M1 played through to the tally, then E1M2. A save reloaded."
+date = "2026-11-30"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-30-de25-pc386-reacceptance/summary.md"
+
+[[tested]]
+title = "Wolfenstein 3D"
+kind = "game"
+core_id = "fes.pc386"
+board = "de25-nano"
+result = "playable"
+notes = "E1L1 played to the elevator, then floor 2. A save reloaded."
+date = "2026-11-30"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-30-de25-pc386-reacceptance/summary.md"
+
+[[tested]]
+title = "Windows for Workgroups 3.11"
+kind = "os"
+core_id = "fes.pc386"
+board = "de25-nano"
+result = "playable"
+notes = "Mouse, DOS box, and Notepad saves were part of the DE25 acceptance run."
+date = "2026-11-30"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-30-de25-pc386-reacceptance/summary.md"
+
+[[tested]]
+title = "Windows 95"
+kind = "os"
+core_id = "fes.pc386"
+model = "486SX"
+board = "de25-nano"
+result = "starts"
+notes = "Reached the desktop and the Start menu opened. This record is a boot and desktop check."
+date = "2026-12-03"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-12-03-de25-pc386-win95-kit/summary.md"
+
+[[tested]]
+title = "Quake"
+kind = "game"
+core_id = "fes.pc386"
+model = "486DX"
+board = "de25-nano"
+result = "starts"
+notes = "The demo1 timedemo finished all 969 frames, with and without sound. This is a measurement run."
+date = "2026-12-21"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-12-21-pc-cores-benchmark-scoreboard/summary.md"

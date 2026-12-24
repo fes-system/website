@@ -1,0 +1,57 @@
+# SEED DATA for the FES website.
+# A tested.toml in the core's own repository overrides this file.
+# Move this file to: fes-system/GBA_MiSTer fes/tested.toml
+version = 1
+seed = true
+source = "GBA_MiSTer"
+cores = ["mister.gba"]
+
+[[tested]]
+title = "Classic NES Series: Metroid"
+kind = "game"
+core_id = "mister.gba"
+board = "de25-nano"
+result = "has-problems"
+notes = "Launched on DE25-Nano. One start stayed on a white screen; launching again recovered it."
+date = "2026-12-20"
+evidence = "https://github.com/fes-system/fes/issues/697"
+
+[[tested]]
+title = "Pokémon Emerald"
+kind = "game"
+core_id = "mister.gba"
+board = "de25-nano"
+result = "has-problems"
+notes = "Launched on DE25-Nano. On one later launch the picture flickered to black again and again for about 10 seconds, while the game kept running."
+date = "2026-12-20"
+evidence = "https://github.com/fes-system/fes/issues/722"
+
+[[tested]]
+title = "Metroid Fusion"
+kind = "game"
+core_id = "mister.gba"
+board = "de25-nano"
+result = "has-problems"
+notes = "Launched on DE25-Nano. One start stayed on a white screen."
+date = "2026-12-20"
+evidence = "https://github.com/fes-system/fes/issues/697"
+
+[[tested]]
+title = "Spider-Man"
+kind = "game"
+core_id = "mister.gba"
+board = "de25-nano"
+result = "starts"
+notes = "The 2-in-1 cartridge reached its game picker after a longer wait."
+date = "2026-12-20"
+evidence = "https://github.com/fes-system/fes/issues/697"
+
+[[tested]]
+title = "Mario Kart: Super Circuit"
+kind = "game"
+core_id = "mister.gba"
+board = "de25-nano"
+result = "starts"
+notes = "Launched on DE25-Nano. The flicker report says both Mario Kart launches in that session were clean."
+date = "2026-12-20"
+evidence = "https://github.com/fes-system/fes/issues/722"

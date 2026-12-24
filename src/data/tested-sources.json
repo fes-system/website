@@ -1,0 +1,369 @@
+{
+  "sources": [
+    {
+      "id": "fes-spectrum",
+      "kind": "in-tree-family",
+      "repo": "fes-system/fes",
+      "branch": "main",
+      "path": "sources/misteross/cores/fes-spectrum/fes/tested.toml",
+      "familyRepo": "fes-system/fes-spectrum",
+      "familyPath": "fes/tested.toml",
+      "assemblySafePath": "cores/fes-spectrum/fes/tested.toml",
+      "cores": [
+        "fes.spectrum",
+        "fes.spectrum128",
+        "fes.spectrum-plus3",
+        "fes.pentagon"
+      ]
+    },
+    {
+      "id": "fes-zx81",
+      "kind": "in-tree-family",
+      "repo": "fes-system/fes",
+      "branch": "main",
+      "path": "sources/misteross/cores/fes-zx81/fes/tested.toml",
+      "familyRepo": "fes-system/fes-zx81",
+      "familyPath": "fes/tested.toml",
+      "assemblySafePath": "cores/fes-zx81/fes/tested.toml",
+      "cores": [
+        "fes.zx81",
+        "fes.zx80",
+        "fes.ts1000",
+        "fes.ts1500"
+      ]
+    },
+    {
+      "id": "fes-c64",
+      "kind": "in-tree-family",
+      "repo": "fes-system/fes",
+      "branch": "main",
+      "path": "sources/misteross/cores/fes-c64/fes/tested.toml",
+      "familyRepo": "fes-system/fes-c64",
+      "familyPath": "fes/tested.toml",
+      "assemblySafePath": "cores/fes-c64/fes/tested.toml",
+      "cores": [
+        "fes.c64",
+        "fes.c64-early-ntsc",
+        "fes.c64-ntsc",
+        "fes.c64-pal-n",
+        "fes.c64c",
+        "fes.c64c-ntsc"
+      ]
+    },
+    {
+      "id": "fes-atari-st",
+      "kind": "in-tree-family",
+      "repo": "fes-system/fes",
+      "branch": "main",
+      "path": "sources/misteross/cores/fes-atari-st/fes/tested.toml",
+      "familyRepo": "fes-system/fes-atari-st",
+      "familyPath": "fes/tested.toml",
+      "assemblySafePath": "cores/fes-atari-st/fes/tested.toml",
+      "cores": [
+        "fes.atari-st"
+      ]
+    },
+    {
+      "id": "fes-apple2",
+      "kind": "in-tree-family",
+      "repo": "fes-system/fes",
+      "branch": "main",
+      "path": "sources/misteross/cores/fes-apple2/fes/tested.toml",
+      "familyRepo": "fes-system/fes-apple2",
+      "familyPath": "fes/tested.toml",
+      "assemblySafePath": "cores/fes-apple2/fes/tested.toml",
+      "cores": [
+        "fes.apple2"
+      ]
+    },
+    {
+      "id": "fes-coleco",
+      "kind": "in-tree-family",
+      "repo": "fes-system/fes",
+      "branch": "main",
+      "path": "sources/misteross/cores/fes-coleco/fes/tested.toml",
+      "familyRepo": "fes-system/fes-coleco",
+      "familyPath": "fes/tested.toml",
+      "assemblySafePath": "cores/fes-coleco/fes/tested.toml",
+      "cores": [
+        "fes.coleco"
+      ]
+    },
+    {
+      "id": "fes-pong",
+      "kind": "in-tree-family",
+      "repo": "fes-system/fes",
+      "branch": "main",
+      "path": "sources/misteross/cores/fes-pong/fes/tested.toml",
+      "familyRepo": "fes-system/fes-pong",
+      "familyPath": "fes/tested.toml",
+      "assemblySafePath": "cores/fes-pong/fes/tested.toml",
+      "cores": [
+        "fes.pong"
+      ]
+    },
+    {
+      "id": "fes-pcxt",
+      "kind": "in-tree-family",
+      "repo": "fes-system/fes",
+      "branch": "main",
+      "path": "sources/misteross/cores/fes-pcxt/fes/tested.toml",
+      "familyRepo": "fes-system/fes-pcxt",
+      "familyPath": "fes/tested.toml",
+      "assemblySafePath": "cores/fes-pcxt/fes/tested.toml",
+      "cores": [
+        "fes.pcxt-dos"
+      ]
+    },
+    {
+      "id": "fes-pc286",
+      "kind": "in-tree-family",
+      "repo": "fes-system/fes",
+      "branch": "main",
+      "path": "sources/misteross/cores/fes-pc286/fes/tested.toml",
+      "familyRepo": "fes-system/fes-pc286",
+      "familyPath": "fes/tested.toml",
+      "assemblySafePath": "cores/fes-pc286/fes/tested.toml",
+      "cores": [
+        "fes.pc286"
+      ]
+    },
+    {
+      "id": "fes-pc386",
+      "kind": "in-tree-family",
+      "repo": "fes-system/fes",
+      "branch": "main",
+      "path": "sources/misteross/cores/fes-pc386/fes/tested.toml",
+      "familyRepo": "fes-system/fes-pc386",
+      "familyPath": "fes/tested.toml",
+      "assemblySafePath": "cores/fes-pc386/fes/tested.toml",
+      "cores": [
+        "fes.pc386"
+      ]
+    },
+    {
+      "id": "fes-pcp5",
+      "kind": "in-tree-family",
+      "repo": "fes-system/fes",
+      "branch": "main",
+      "path": "sources/misteross/cores/fes-pcp5/fes/tested.toml",
+      "familyRepo": "fes-system/fes-pcp5",
+      "familyPath": "fes/tested.toml",
+      "assemblySafePath": "cores/fes-pcp5/fes/tested.toml",
+      "cores": [
+        "fes.pcp5"
+      ]
+    },
+    {
+      "id": "fes-sms",
+      "kind": "in-tree-family",
+      "repo": "fes-system/fes",
+      "branch": "main",
+      "path": "sources/misteross/cores/fes-sms/fes/tested.toml",
+      "familyRepo": "fes-system/fes-sms",
+      "familyPath": "fes/tested.toml",
+      "assemblySafePath": "cores/fes-sms/fes/tested.toml",
+      "cores": [
+        "fes.sms"
+      ]
+    },
+    {
+      "id": "fes-sg1000",
+      "kind": "in-tree-family",
+      "repo": "fes-system/fes",
+      "branch": "main",
+      "path": "sources/misteross/cores/fes-sg1000/fes/tested.toml",
+      "familyRepo": "fes-system/fes-sg1000",
+      "familyPath": "fes/tested.toml",
+      "assemblySafePath": "cores/fes-sg1000/fes/tested.toml",
+      "cores": [
+        "fes.sg1000"
+      ]
+    },
+    {
+      "id": "NES_MiSTer",
+      "kind": "mister-fork",
+      "repo": "fes-system/NES_MiSTer",
+      "branch": "fes",
+      "path": "fes/tested.toml",
+      "cores": [
+        "mister.nes"
+      ]
+    },
+    {
+      "id": "SNES_MiSTer",
+      "kind": "mister-fork",
+      "repo": "fes-system/SNES_MiSTer",
+      "branch": "fes",
+      "path": "fes/tested.toml",
+      "cores": [
+        "mister.snes"
+      ]
+    },
+    {
+      "id": "GBA_MiSTer",
+      "kind": "mister-fork",
+      "repo": "fes-system/GBA_MiSTer",
+      "branch": "fes",
+      "path": "fes/tested.toml",
+      "cores": [
+        "mister.gba"
+      ]
+    },
+    {
+      "id": "Gameboy_MiSTer",
+      "kind": "mister-fork",
+      "repo": "fes-system/Gameboy_MiSTer",
+      "branch": "fes",
+      "path": "fes/tested.toml",
+      "cores": [
+        "mister.gameboy"
+      ]
+    },
+    {
+      "id": "NeoGeo_MiSTer",
+      "kind": "mister-fork",
+      "repo": "fes-system/NeoGeo_MiSTer",
+      "branch": "fes",
+      "path": "fes/tested.toml",
+      "cores": [
+        "mister.neogeo"
+      ]
+    },
+    {
+      "id": "PSX_MiSTer",
+      "kind": "mister-fork",
+      "repo": "fes-system/PSX_MiSTer",
+      "branch": "fes",
+      "path": "fes/tested.toml",
+      "cores": [
+        "mister.psx"
+      ]
+    },
+    {
+      "id": "N64_MiSTer",
+      "kind": "mister-fork",
+      "repo": "fes-system/N64_MiSTer",
+      "branch": "fes",
+      "path": "fes/tested.toml",
+      "cores": [
+        "mister.n64"
+      ]
+    },
+    {
+      "id": "Arcade-Arkanoid_MiSTer",
+      "kind": "mister-fork",
+      "repo": "fes-system/Arcade-Arkanoid_MiSTer",
+      "branch": "fes",
+      "path": "fes/tested.toml",
+      "cores": [
+        "mister.arkanoid"
+      ]
+    },
+    {
+      "id": "Arcade-LadyBug_MiSTer",
+      "kind": "mister-fork",
+      "repo": "fes-system/Arcade-LadyBug_MiSTer",
+      "branch": "fes",
+      "path": "fes/tested.toml",
+      "cores": [
+        "mister.ladybug"
+      ]
+    },
+    {
+      "id": "Arcade-Pengo_MiSTer",
+      "kind": "mister-fork",
+      "repo": "fes-system/Arcade-Pengo_MiSTer",
+      "branch": "fes",
+      "path": "fes/tested.toml",
+      "cores": [
+        "mister.pengo"
+      ]
+    },
+    {
+      "id": "Arcade-TimePilot_MiSTer",
+      "kind": "mister-fork",
+      "repo": "fes-system/Arcade-TimePilot_MiSTer",
+      "branch": "fes",
+      "path": "fes/tested.toml",
+      "cores": [
+        "mister.timepilot"
+      ]
+    },
+    {
+      "id": "Arcade-Pacman_MiSTer",
+      "kind": "mister-fork",
+      "repo": "fes-system/Arcade-Pacman_MiSTer",
+      "branch": "fes",
+      "path": "fes/tested.toml",
+      "cores": [
+        "mister.pacman"
+      ]
+    },
+    {
+      "id": "Arcade-TaitoSystemSJ_MiSTer",
+      "kind": "mister-fork",
+      "repo": "fes-system/Arcade-TaitoSystemSJ_MiSTer",
+      "branch": "fes",
+      "path": "fes/tested.toml",
+      "cores": [
+        "mister.taitosj"
+      ]
+    },
+    {
+      "id": "SVI328_MiSTer",
+      "kind": "mister-fork",
+      "repo": "fes-system/SVI328_MiSTer",
+      "branch": "fes",
+      "path": "fes/tested.toml",
+      "cores": [
+        "mister.svi328"
+      ]
+    },
+    {
+      "id": "MegaDrive_MiSTer",
+      "kind": "mister-fork",
+      "repo": "fes-system/MegaDrive_MiSTer",
+      "branch": "fes",
+      "path": "fes/tested.toml",
+      "cores": [
+        "mister.megadrive"
+      ]
+    },
+    {
+      "id": "fes-amiga",
+      "kind": "native-family-repo",
+      "repo": "fes-system/fes-amiga",
+      "branch": "main",
+      "path": "fes/tested.toml",
+      "assemblySafePath": "cores/fes-amiga/fes/tested.toml",
+      "cores": [
+        "fes.amiga"
+      ]
+    },
+    {
+      "id": "fes-dreamcast",
+      "kind": "website-seed",
+      "cores": [
+        "fes.dreamcast"
+      ],
+      "note": "No fes-system Dreamcast repository and no sources/misteross/cores/fes-dreamcast folder yet. Seed stays on the website until a core home exists."
+    },
+    {
+      "id": "fes-megacd",
+      "kind": "website-seed",
+      "cores": [
+        "mister.megacd"
+      ],
+      "note": "No fes-system Mega CD repository. Seed stays on the website until a core home exists."
+    },
+    {
+      "id": "fes-pce",
+      "kind": "website-seed",
+      "cores": [
+        "mister.pce"
+      ],
+      "note": "No fes-system PC Engine repository. Seed stays on the website until a core home exists."
+    }
+  ]
+}

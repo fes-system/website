@@ -1,0 +1,95 @@
+# SEED DATA for the FES website.
+# A tested.toml in the core's own repository overrides this file.
+# Move this file to: fes-system/fes sources/misteross/cores/fes-atari-st/fes/tested.toml
+version = 1
+seed = true
+source = "fes-atari-st"
+cores = ["fes.atari-st"]
+
+[[tested]]
+title = "Xenon"
+kind = "game"
+core_id = "fes.atari-st"
+model = "520ST"
+board = "de10-nano"
+result = "playable"
+notes = "Joystick play. The stage scrolled and the score moved."
+date = "2026-11-08"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-08-atari-st-main-package/summary.md"
+
+[[tested]]
+title = "Gomoku and Renju"
+kind = "game"
+core_id = "fes.atari-st"
+model = "520ST"
+board = "de10-nano"
+result = "playable"
+notes = "Mouse play. Complete games were finished."
+date = "2026-11-08"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-08-atari-st-main-package/summary.md"
+
+[[tested]]
+title = "The Lurking Horror"
+kind = "game"
+core_id = "fes.atari-st"
+model = "520ST"
+board = "de10-nano"
+result = "playable"
+notes = "Keyboard play. A disk save survived Stop and relaunch."
+date = "2026-11-08"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-08-atari-st-main-package/summary.md"
+
+[[tested]]
+title = "Terramex"
+kind = "game"
+core_id = "fes.atari-st"
+model = "520ST"
+board = "de10-nano"
+result = "playable"
+notes = "Disk 2 was swapped in during the running session, then play continued."
+date = "2026-11-08"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-08-atari-st-main-package/summary.md"
+
+[[tested]]
+title = "Xenon"
+kind = "game"
+core_id = "fes.atari-st"
+model = "520ST"
+board = "de25-nano"
+result = "playable"
+notes = "Joystick play. The stage scrolled and the score moved."
+date = "2026-11-29"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-29-de25-atari-st-game-acceptance/summary.md"
+
+[[tested]]
+title = "Gomoku and Renju"
+kind = "game"
+core_id = "fes.atari-st"
+model = "520ST"
+board = "de25-nano"
+result = "playable"
+notes = "Mouse play. Complete games were finished."
+date = "2026-11-29"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-29-de25-atari-st-game-acceptance/summary.md"
+
+[[tested]]
+title = "The Lurking Horror"
+kind = "game"
+core_id = "fes.atari-st"
+model = "520ST"
+board = "de25-nano"
+result = "playable"
+notes = "Keyboard play. A disk save survived Stop and relaunch."
+date = "2026-11-29"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-29-de25-atari-st-game-acceptance/summary.md"
+
+[[tested]]
+title = "Terramex"
+kind = "game"
+core_id = "fes.atari-st"
+model = "520ST"
+board = "de25-nano"
+result = "playable"
+notes = "Disk 2 was swapped in during the running session, then play continued."
+date = "2026-11-29"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-29-de25-atari-st-game-acceptance/summary.md"

@@ -1,0 +1,27 @@
+# SEED DATA for the FES website.
+# A tested.toml in the core's own repository overrides this file.
+# Move this file to: a future Dreamcast core repository fes/tested.toml
+version = 1
+seed = true
+source = "fes-dreamcast"
+cores = ["fes.dreamcast"]
+
+[[tested]]
+title = "Soulcalibur"
+kind = "game"
+core_id = "fes.dreamcast"
+board = "de25-nano"
+result = "has-problems"
+notes = "Combat ran on DE25-Nano, but a measured stretch took five or six video fields for each new picture."
+date = "2026-12-24"
+evidence = "https://github.com/fes-system/fes/issues/1030"
+
+[[tested]]
+title = "Marvel vs. Capcom"
+kind = "game"
+core_id = "fes.dreamcast"
+board = "de25-nano"
+result = "has-problems"
+notes = "On the 23 December DE25 run, the opening movie stalled. The issue was closed the same day. This record does not show a later play-through."
+date = "2026-12-23"
+evidence = "https://github.com/fes-system/fes/issues/1002"

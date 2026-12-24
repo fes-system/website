@@ -379,7 +379,62 @@ td { color: #d7e0eb; }
   align-items: flex-start;
 }
 .system-card h3 { margin: 0; }
+.system-card h3 a { color: var(--text); text-decoration: none; }
+.system-card h3 a:hover { color: var(--accent); }
 .system-card p { margin: 0.4rem 0 0; color: var(--muted); }
+.status-list { list-style: none; padding: 0; margin: 0.7rem 0 0; display: grid; gap: 0.35rem; }
+.status-list li { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; color: var(--muted); font-size: 0.92rem; }
+.plain-list { padding-left: 1.2rem; }
+.plain-list li { margin: 0.35rem 0; }
+.filters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+.filters[hidden] { display: none; }
+td.nowrap, th.nowrap { white-space: nowrap; }
+.filters label { display: grid; gap: 0.3rem; color: var(--muted); font-size: 0.92rem; }
+.filters input, .filters select {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+}
+.filters input:focus, .filters select:focus, .system-card a:focus, .nav a:focus, .btn:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (max-width: 900px) {
+  .filters { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .stack-table { overflow: visible; border: 0; background: transparent; }
+  .stack-table table, .stack-table thead, .stack-table tbody, .stack-table tr, .stack-table th, .stack-table td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  .stack-table thead { display: none; }
+  .stack-table tr {
+    margin: 0 0 0.7rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg-elev);
+  }
+  .stack-table td { border: 0; padding: 0.2rem 0; white-space: normal; }
+  .stack-table td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--faint);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+}
 .feature-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

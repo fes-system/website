@@ -1,0 +1,27 @@
+# SEED DATA for the FES website.
+# A tested.toml in the core's own repository overrides this file.
+# Move this file to: fes-system/PSX_MiSTer fes/tested.toml
+version = 1
+seed = true
+source = "PSX_MiSTer"
+cores = ["mister.psx"]
+
+[[tested]]
+title = "Tekken"
+kind = "game"
+core_id = "mister.psx"
+board = "de25-nano"
+result = "has-problems"
+notes = "On about half the launches the intro movie froze on one frame and did not recover."
+date = "2026-12-23"
+evidence = "https://github.com/fes-system/fes/issues/925"
+
+[[tested]]
+title = "Crash Bandicoot"
+kind = "game"
+core_id = "mister.psx"
+board = "de25-nano"
+result = "starts"
+notes = "Ran for 176 seconds without freezing. The record does not describe a full play session."
+date = "2026-12-23"
+evidence = "https://github.com/fes-system/fes/issues/925"

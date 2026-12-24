@@ -1,97 +1,91 @@
 ---
 import Base from "../layouts/Base.astro";
 import SystemCard from "../components/SystemCard.astro";
-import { consoles, homeComputers, pcSystems } from "../data/systems";
+import { buildSystems, catalogNote, STATUS_HELP } from "../lib/site-data.mjs";
+
+const systems = buildSystems();
+const note = catalogNote();
 ---
 <Base
   title="Systems & cores · FES"
-  description="Dedicated FES cores and MiSTer-compatible cores: home computers, PCs, and consoles you can play on FES, plus systems coming soon."
+  description="Browse FES systems by board, status, and type. See what is stable, nightly, or experimental, and which games have been tried."
   path="/cores/"
 >
   <div class="wrap">
     <header class="page-hero">
       <p class="kicker">Systems &amp; cores</p>
-      <h1>Classic machines, ready for the catalog.</h1>
+      <h1>Classic machines, and where each one stands.</h1>
       <p class="lede">
         Each system is an FPGA core: the original computer or console rebuilt
-        in hardware. FES gives you dedicated FES cores and MiSTer-compatible
-        cores. Available now means the system is in the current stable catalog.
+        in hardware. Status is listed for each board, because a machine on
+        DE10-Nano is not automatically on DE25-Nano.
       </p>
+      <p class="muted">{note} <a href="/cores/recent/">Recently changed</a></p>
     </header>
 
     <section class="section">
       <div class="section-head">
+        <p class="kicker">Status</p>
+        <h2>What the labels mean</h2>
+      </div>
+      <ul class="plain-list">
+        <li><strong>Stable.</strong> {STATUS_HELP.Stable}</li>
+        <li><strong>Nightly.</strong> {STATUS_HELP.Nightly}</li>
+        <li><strong>Experimental.</strong> {STATUS_HELP.Experimental}</li>
+      </ul>
+      <p class="muted">A catalog entry can still be marked as an early version. That note is separate from Stable, Nightly, and Experimental.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
         <p class="kicker">Two core sources</p>
-        <h2>Dedicated FES cores + MiSTer-compatible cores</h2>
+        <h2>Dedicated FES cores and MiSTer-compatible cores</h2>
         <p class="muted">
-          Having both is a big reason to pick FES. Dedicated cores are built
-          for FES. MiSTer-compatible cores bring machines from the MiSTer
-          world onto FES hardware.
+          Dedicated cores are built for FES. MiSTer-compatible cores bring
+          machines from the MiSTer world onto FES hardware.
         </p>
       </div>
-      <div class="grid-2">
-        <article class="card">
-          <div class="label">Dedicated FES cores</div>
-          <h3>Built specifically for FES</h3>
-          <p>
-            These native cores include the home computers, the x86 PCs,
-            ColecoVision, Sega Master System, and SG-1000. They are written
-            and packaged for FES, then installed from the catalog when a
-            package is available for your board.
-          </p>
-        </article>
-        <article class="card">
-          <div class="label">MiSTer-compatible cores</div>
-          <h3>MiSTer cores, rebuilt or loaded for FES</h3>
-          <p>
-            On DE10-Nano, FES can run some existing binary <code>.rbf</code>
-            cores straight from MiSTer. On DE25-Nano, a source-level
-            compatibility layer recreates the MiSTer framework so cores can
-            be rebuilt for that board. NES, SNES, Game Boy Advance, Neo Geo,
-            and PlayStation come from that DE25 layer.
-          </p>
-        </article>
-      </div>
     </section>
 
     <section class="section">
-      <div class="section-head">
-        <p class="kicker">Home computers</p>
-        <h2>Spectrum, Sinclair, Commodore, Atari, Apple</h2>
-      </div>
-      <div class="system-grid">
-        {homeComputers.map((system) => <SystemCard system={system} />)}
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-head">
-        <p class="kicker">PC / x86</p>
-        <h2>DOS PCs, from XT to Pentium-class</h2>
-      </div>
-      <div class="system-grid">
-        {pcSystems.map((system) => <SystemCard system={system} />)}
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-head">
-        <p class="kicker">Consoles &amp; handhelds</p>
-        <h2>Plug in a pad and play</h2>
-      </div>
-      <div class="system-grid">
-        {consoles.map((system) => <SystemCard system={system} />)}
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="callout">
-        <strong>A kit lists packages for its own board.</strong>
-        Most home computers and PCs ship for both DE25-Nano and DE10-Nano.
-        NES currently ships for DE25-Nano. Apple II, ColecoVision, Pong, and
-        the extra Commodore 64 models currently ship for DE10-Nano.
-        Some machines need your own game files or system ROM.
+      <form class="filters" id="system-filters" hidden>
+        <label>
+          Search
+          <input type="search" name="q" placeholder="Name" />
+        </label>
+        <label>
+          Board
+          <select name="board">
+            <option value="">Any board</option>
+            <option value="DE25-Nano">DE25-Nano</option>
+            <option value="DE10-Nano">DE10-Nano</option>
+          </select>
+        </label>
+        <label>
+          Status
+          <select name="status">
+            <option value="">Any status</option>
+            <option value="Stable">Stable</option>
+            <option value="Nightly">Nightly</option>
+            <option value="Experimental">Experimental</option>
+          </select>
+        </label>
+        <label>
+          Type
+          <select name="type">
+            <option value="">Any type</option>
+            <option value="home computer">Home computer</option>
+            <option value="PC">PC</option>
+            <option value="console">Console</option>
+            <option value="arcade">Arcade</option>
+          </select>
+        </label>
+      </form>
+      <p class="muted" id="filter-count">{systems.length} systems</p>
+      <div class="system-grid" id="system-list">
+        {systems.map((system) => <SystemCard system={system} />)}
       </div>
     </section>
   </div>
+  <script src="/systems-filter.js" defer></script>
 </Base>
