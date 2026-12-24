@@ -28,6 +28,15 @@ if (form) {
       const any = [...group.querySelectorAll("[data-system]")].some((card) => !card.hidden);
       group.hidden = !any;
     }
+    for (const link of document.querySelectorAll("[data-jump]")) {
+      const target = document.getElementById(link.dataset.jump);
+      link.hidden = !target || target.hidden;
+    }
+    for (const row of document.querySelectorAll("[data-jump-group]")) {
+      const typeHref = row.querySelector("a:not([data-jump])")?.getAttribute("href") || "";
+      const typeSection = document.getElementById(typeHref.slice(1));
+      row.hidden = !typeSection || typeSection.hidden;
+    }
     if (count) {
       count.textContent = shown === 0
         ? "No systems match these filters."

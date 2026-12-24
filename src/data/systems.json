@@ -105,10 +105,7 @@
       ],
       "supply": "You supply the ZX80, ZX81, TS1000, and TS1500 ROMs, plus your own cassette images.",
       "media": "Cassette images.",
-      "problems": [
-        "On DE25-Nano, games have been silent.",
-        "On DE25-Nano, the TS1000 drops typed keys."
-      ],
+      "problems": [],
       "hardware": [],
       "familyId": "zx81",
       "familyLabel": "Sinclair ZX81"
@@ -1039,12 +1036,8 @@
       "familyId": "arcade",
       "familyLabel": "Arcade",
       "origin": "MiSTer-compatible core",
-      "intro": "Taito introduced the SJ arcade board in 1981. Games on it include Elevator Action, Jungle Hunt, and Front Line.",
+      "intro": "Elevator Action, released by Taito in 1983, runs on the Taito SJ System arcade board.",
       "sources": [
-        {
-          "label": "Wikipedia, Taito System SJ",
-          "href": "https://es.wikipedia.org/wiki/Taito_System_SJ"
-        },
         {
           "label": "Wikipedia, Elevator Action",
           "href": "https://en.wikipedia.org/wiki/Elevator_Action"

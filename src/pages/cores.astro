@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { buildBrowse, buildSystems, catalogNote, STATUS_HELP } from "../lib/site-data.mjs";
+import { buildBrowse, buildSystems, catalogNote, modelStatusRows, sharedModelStatus, STATUS_HELP } from "../lib/site-data.mjs";
 
 const systems = buildSystems();
 const browse = buildBrowse(systems);
@@ -14,31 +14,27 @@ const tone = (status) =>
   path="/cores/"
 >
   <div class="wrap">
-    <header class="page-hero">
+    <header class="page-hero page-hero-compact">
       <p class="kicker">Systems &amp; cores</p>
       <h1>Classic machines, grouped by family.</h1>
       <p class="lede">
-        Each system is an FPGA core: the original computer or console rebuilt
-        in hardware. Status is listed for each board, because a machine on
-        DE10-Nano is not automatically on DE25-Nano.
+        Each system is an FPGA core. Status is listed for each board.
       </p>
       <p class="muted">{note} <a href="/cores/recent/">Recently changed</a></p>
     </header>
 
-    <section class="section">
-      <div class="section-head">
-        <p class="kicker">Status</p>
-        <h2>What the labels mean</h2>
-      </div>
-      <ul class="plain-list">
-        <li><strong>Stable.</strong> {STATUS_HELP.Stable}</li>
-        <li><strong>Nightly.</strong> {STATUS_HELP.Nightly}</li>
-        <li><strong>Experimental.</strong> {STATUS_HELP.Experimental}</li>
-      </ul>
-      <p class="muted">A catalog entry can still be marked as an early version. That note is separate from Stable, Nightly, and Experimental.</p>
-    </section>
+    <nav class="jump-list" aria-label="Families">
+      {browse.map((group) => (
+        <p data-jump-group>
+          <a href={`#${group.anchor}`}>{group.label}</a>
+          {group.lines.filter((line) => line.name !== group.label).map((line) => (
+            <a href={`#${line.anchor}`} data-jump={line.anchor}>{line.name}</a>
+          ))}
+        </p>
+      ))}
+    </nav>
 
-    <section class="section">
+    <section class="section section-tight">
       <form class="filters" id="system-filters" hidden>
         <label>
           Search
@@ -76,51 +72,67 @@ const tone = (status) =>
 
       <div class="browse" id="system-list">
         {browse.map((group) => (
-          <section class="browse-type" data-browse-group>
+          <section class="browse-type" data-browse-group id={group.anchor}>
             <h2>{group.label}</h2>
             {group.lines.map((line) => (
-              <section class="browse-line" data-browse-group id={`line-${line.id}`}>
-                {line.showHeading && <h3>{line.name}</h3>}
-                {line.families.map((family) => {
-                  const only = family.systems.length === 1 ? family.systems[0] : null;
-                  const showFamily = family.showHeading && family.label !== group.label && !(only && only.name === family.label);
-                  return (
-                  <section class="browse-family" data-browse-group id={family.anchor}>
-                    {showFamily && <h4>{family.label}</h4>}
-                    {family.systems.map((system) => (
+              <section class="browse-family" data-browse-group id={line.anchor}>
+                {line.name !== group.label && <h3>{line.name}</h3>}
+                <div class="browse-cards">
+                  {line.systems.map((system) => {
+                    const rows = modelStatusRows(system);
+                    const shared = sharedModelStatus(rows);
+                    return (
                       <article
                         class="browse-system"
                         data-system
-                        data-name={`${system.name} ${system.familyLabel} ${system.models.map((model) => model.name).join(" ")}`.toLowerCase()}
+                        data-name={`${system.name} ${system.models.map((model) => model.name).join(" ")}`.toLowerCase()}
                         data-type={system.type}
                         data-pairs={system.boards.map((item) => `${item.boardLabel}:${item.status}`).join("|")}
                       >
-                        <p class="browse-system-title"><a href={`/cores/${system.slug}/`}>{system.name}</a></p>
-                        {(system.models.length > 1 || system.models[0]?.name !== system.name) && (
-                          <ul class="model-list">
-                            {system.models.map((model) => (
-                              <li>{model.name}</li>
-                            ))}
-                          </ul>
+                        <h4 class="browse-system-title"><a href={`/cores/${system.slug}/`}>{system.name}</a></h4>
+                        {shared && rows.length > 1 && (
+                          <p class="model-names">{rows.map((row) => row.name).join(" · ")}</p>
                         )}
-                        <ul class="status-list">
-                          {system.boards.map((item) => (
-                            <li>
-                              <span class={tone(item.status)}>{item.status}</span>
-                              <span>{item.boardLabel}{item.model !== system.name ? ` · ${item.model}` : ""}</span>
-                            </li>
-                          ))}
-                        </ul>
+                        {shared ? (
+                          <p class="status-shared">
+                            {shared.de25 && <span><span class={tone(shared.de25)}>{shared.de25}</span> DE25-Nano</span>}
+                            {shared.de10 && <span><span class={tone(shared.de10)}>{shared.de10}</span> DE10-Nano</span>}
+                          </p>
+                        ) : (
+                          <table class="model-status">
+                            <thead>
+                              <tr>
+                                <th>Model</th>
+                                <th>DE25-Nano</th>
+                                <th>DE10-Nano</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {rows.map((row) => (
+                                <tr>
+                                  <td>{row.name}</td>
+                                  <td>{row.de25 ? <span class={tone(row.de25)}>{row.de25}</span> : "—"}</td>
+                                  <td>{row.de10 ? <span class={tone(row.de10)}>{row.de10}</span> : "—"}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        )}
                       </article>
-                    ))}
-                  </section>
-                  );
-                })}
+                    );
+                  })}
+                </div>
               </section>
             ))}
           </section>
         ))}
       </div>
+    </section>
+
+    <section class="section labels-help">
+      <h2>What the labels mean</h2>
+      <p><strong>Stable.</strong> {STATUS_HELP.Stable} <strong>Nightly.</strong> {STATUS_HELP.Nightly} <strong>Experimental.</strong> {STATUS_HELP.Experimental}</p>
+      <p class="muted">A catalog entry can still be marked as an early version. That note is separate from these labels.</p>
     </section>
   </div>
   <script src="/systems-filter.js" defer></script>

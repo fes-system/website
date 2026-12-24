@@ -132,6 +132,24 @@ export function familyAnchor(familyId) {
   return `family-${String(familyId || "other").replaceAll(".", "-")}`;
 }
 
+export function modelStatusRows(system) {
+  return system.models.map((model) => {
+    const de25 = system.boards.find((item) => item.core === model.core && item.board === "de25-nano");
+    const de10 = system.boards.find((item) => item.core === model.core && item.board === "de10-nano");
+    return {
+      name: model.name,
+      de25: de25?.status || null,
+      de10: de10?.status || null,
+    };
+  }).filter((row) => row.de25 || row.de10);
+}
+
+export function sharedModelStatus(rows) {
+  if (!rows.length) return null;
+  const first = rows[0];
+  return rows.every((row) => row.de25 === first.de25 && row.de10 === first.de10) ? first : null;
+}
+
 export function buildBrowse(systems = buildSystems(), editorial = loadEditorial()) {
   const lines = editorial.lines || [];
   const groups = [];
@@ -141,59 +159,40 @@ export function buildBrowse(systems = buildSystems(), editorial = loadEditorial(
     const used = new Set();
     const lineBlocks = [];
     for (const line of lines.filter((item) => item.type === group.type)) {
-      const families = [];
+      const members = [];
       for (const familyId of line.families) {
-        const members = typeSystems.filter((system) => system.familyId === familyId);
-        if (!members.length) continue;
-        members.forEach((system) => used.add(system.slug));
-        families.push(familyBlock(familyId, members));
+        for (const system of typeSystems.filter((item) => item.familyId === familyId)) {
+          if (used.has(system.slug)) continue;
+          used.add(system.slug);
+          members.push(system);
+        }
       }
-      if (!families.length) continue;
-      const singleSystem = families.length === 1 && families[0].systems.length === 1;
+      if (!members.length) continue;
       lineBlocks.push({
         id: line.id,
         name: line.name,
-        showHeading: line.name !== group.label,
-        families: families.map((family) => ({
-          ...family,
-          showHeading: !singleSystem && (families.length > 1 || family.systems.length > 1),
-        })),
+        anchor: `line-${line.id}`,
+        systems: members,
       });
     }
     const leftover = typeSystems.filter((system) => !used.has(system.slug));
     if (leftover.length) {
-      const byFamily = new Map();
-      for (const system of leftover) {
-        const key = system.familyId || "other";
-        if (!byFamily.has(key)) byFamily.set(key, []);
-        byFamily.get(key).push(system);
-      }
       lineBlocks.push({
         id: `other-${group.type.replaceAll(" ", "-")}`,
         name: "Other",
-        showHeading: true,
-        families: [...byFamily.entries()].map(([familyId, members]) => ({
-          ...familyBlock(familyId, members),
-          showHeading: members.length > 1,
-        })),
+        anchor: `line-other-${group.type.replaceAll(" ", "-")}`,
+        systems: leftover,
       });
     }
-    groups.push({ ...group, lines: lineBlocks });
+    groups.push({ ...group, anchor: `type-${group.type.replaceAll(" ", "-")}`, lines: lineBlocks });
   }
   return groups;
 }
 
-function familyBlock(familyId, members) {
-  return {
-    id: familyId,
-    label: members[0].familyLabel || members[0].name,
-    anchor: familyAnchor(familyId),
-    systems: members,
-  };
-}
-
-export function familySiblings(system, systems = buildSystems()) {
-  return systems.filter((item) => item.familyId === system.familyId && item.slug !== system.slug);
+export function familySiblings(system, systems = buildSystems(), editorial = loadEditorial()) {
+  const line = lineFor(system, editorial);
+  if (!line) return [];
+  return systems.filter((item) => item.slug !== system.slug && line.families.includes(item.familyId) && item.type === system.type);
 }
 
 export function lineFor(system, editorial = loadEditorial()) {

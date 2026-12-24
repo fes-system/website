@@ -4,7 +4,6 @@ import {
   boardLabel,
   buildSystems,
   catalogNote,
-  familyAnchor,
   familySiblings,
   kindLabel,
   lineFor,
@@ -29,16 +28,10 @@ const tone = (status) =>
   <div class="wrap">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/cores/">Systems</a>
-      {line && line.name !== system.name && (
+      {line && (
         <>
           <span aria-hidden="true">/</span>
           <a href={`/cores/#line-${line.id}`}>{line.name}</a>
-        </>
-      )}
-      {system.familyLabel !== system.name && (
-        <>
-          <span aria-hidden="true">/</span>
-          <a href={`/cores/#${familyAnchor(system.familyId)}`}>{system.familyLabel}</a>
         </>
       )}
       <span aria-hidden="true">/</span>
@@ -54,7 +47,7 @@ const tone = (status) =>
 
     {siblings.length > 0 && (
       <p class="family-links">
-        Also in {system.familyLabel}:
+        Also in {line?.name || "this family"}:
         {siblings.map((item, index) => (
           <>
             {index > 0 ? ", " : " "}
@@ -128,7 +121,6 @@ const tone = (status) =>
                   </td>
                   <td data-label="Result">
                     {resultLabel(entry.result)}
-                    {entry.known_issues ? <div class="faint">{entry.known_issues}</div> : null}
                     <div><a href={entry.evidence}>Record</a></div>
                   </td>
                   <td class="nowrap" data-label="Board">{boardLabel(entry.board)}</td>

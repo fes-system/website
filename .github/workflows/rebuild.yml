@@ -30,6 +30,8 @@ jobs:
       - run: npm run check:tested
       - run: npm run build
       - run: npm run check:links
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Stamp build
         if: github.ref == 'refs/heads/main'
         run: echo "${GITHUB_SHA}" > dist/build.txt
