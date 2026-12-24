@@ -107,6 +107,9 @@ export function validateTestedFile(parsed, { sourceId, allowedCores } = {}) {
         errors.push(`${where}: known_issues must be a non-empty string when present`);
       }
     }
+    if ((entry.result === "has-problems" || entry.result === "does-not-work") && !(typeof entry.known_issues === "string" && entry.known_issues.trim())) {
+      errors.push(`${where}: ${entry.result} needs known_issues`);
+    }
     if (entry.core_id && cores && !cores.includes(entry.core_id)) {
       errors.push(`${where}: core_id ${entry.core_id} is not in cores`);
     }

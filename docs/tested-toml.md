@@ -61,12 +61,16 @@ known_issues = "The 8 November measurement run finished 969 frames. The issue wa
 One repository can serve several models. List them in `cores`, and set
 `core_id` on each entry.
 
-`starts` means the software launched or reached a screen. `playable` means
-the record shows real play. Do not mark a boot check as playable.
+- `starts`: the software launched or reached a screen.
+- `playable`: the record shows the title being played.
+- `has-problems`: the title runs, and a player would notice a fault named in `known_issues`.
+- `does-not-work`: the title does not run, and `known_issues` says what happens.
 
-The website checks the field names, the allowed results, and that each
-entry has an evidence link. It does not try to judge the wording of
-`known_issues`.
+`has-problems` and `does-not-work` must include `known_issues`. Do not mark a boot check as playable.
+
+The website checks the field names, the allowed results, that each entry
+has an evidence link, and that `has-problems` and `does-not-work` include
+`known_issues`. It does not try to judge the wording of `known_issues`.
 
 ## Worked example
 
