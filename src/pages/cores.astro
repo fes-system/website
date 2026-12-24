@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { buildBrowse, buildSystems, catalogNote, modelStatusRows, sharedModelStatus, STATUS_HELP } from "../lib/site-data.mjs";
+import { buildBrowse, buildSystems, catalogNote, isMisterCore, modelStatusRows, sharedModelStatus, STATUS_HELP } from "../lib/site-data.mjs";
 
 const systems = buildSystems();
 const browse = buildBrowse(systems);
@@ -20,6 +20,7 @@ const tone = (status) =>
       <p class="lede">
         Each system is an FPGA core. Status is listed for each board.
       </p>
+      <p class="muted">Systems marked MiSTer core use a core forked from the MiSTer project and built for FES. Unmarked cores are FES's own.</p>
       <p class="muted">{note} <a href="/cores/recent/">Recently changed</a></p>
     </header>
 
@@ -80,16 +81,20 @@ const tone = (status) =>
                 <div class="browse-cards">
                   {line.systems.map((system) => {
                     const rows = modelStatusRows(system);
-                    const shared = sharedModelStatus(rows);
+                    const mixed = rows.some((row) => row.mister) && rows.some((row) => !row.mister);
+                    const shared = mixed ? null : sharedModelStatus(rows);
                     return (
                       <article
                         class="browse-system"
                         data-system
-                        data-name={`${system.name} ${system.models.map((model) => model.name).join(" ")}`.toLowerCase()}
+                        data-name={`${system.name} ${system.models.map((model) => model.name).join(" ")}${system.cores.some(isMisterCore) ? " mister" : ""}`.toLowerCase()}
                         data-type={system.type}
                         data-pairs={system.boards.map((item) => `${item.boardLabel}:${item.status}`).join("|")}
                       >
-                        <h4 class="browse-system-title"><a href={`/cores/${system.slug}/`}>{system.name}</a></h4>
+                        <h4 class="browse-system-title">
+                          <a href={`/cores/${system.slug}/`}>{system.name}</a>
+                          {system.misterOnly && <span class="pill pill-mister">MiSTer core</span>}
+                        </h4>
                         {shared && rows.length > 1 && (
                           <p class="model-names">{rows.map((row) => row.name).join(" · ")}</p>
                         )}
@@ -110,9 +115,12 @@ const tone = (status) =>
                             <tbody>
                               {rows.map((row) => (
                                 <tr>
-                                  <td>{row.name}</td>
-                                  <td>{row.de25 ? <span class={tone(row.de25)}>{row.de25}</span> : "—"}</td>
-                                  <td>{row.de10 ? <span class={tone(row.de10)}>{row.de10}</span> : "—"}</td>
+                                  <td data-label="Model">
+                                    {row.name}
+                                    {mixed && row.mister && <span class="pill pill-mister">MiSTer core</span>}
+                                  </td>
+                                  <td data-label="DE25-Nano">{row.de25 ? <span class={tone(row.de25)}>{row.de25}</span> : "—"}</td>
+                                  <td data-label="DE10-Nano">{row.de10 ? <span class={tone(row.de10)}>{row.de10}</span> : "—"}</td>
                                 </tr>
                               ))}
                             </tbody>

@@ -25,7 +25,13 @@ const changes = recentChanges(site);
         <p>The stable and nightly catalogs currently list the same systems and versions.</p>
       ) : (
         <ul class="plain-list">
-          {changes.map((change) => <li>{change}</li>)}
+          {changes.map((change) => (
+            <li>
+              {change.name}
+              {change.mister && <> <span class="pill pill-mister">MiSTer core</span></>}
+              {" "}{change.text}
+            </li>
+          ))}
         </ul>
       )}
       <p><a href="/cores/">Back to systems</a></p>

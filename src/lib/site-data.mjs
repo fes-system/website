@@ -39,6 +39,24 @@ export function kindLabel(kind) {
   return kind.charAt(0).toUpperCase() + kind.slice(1);
 }
 
+export function isMisterCore(coreId) {
+  return String(coreId || "").startsWith("mister.");
+}
+
+export function originFor(cores) {
+  const ids = cores || [];
+  const mister = ids.some(isMisterCore);
+  const own = ids.some((coreId) => !isMisterCore(coreId));
+  if (mister && own) return "Dedicated FES core and MiSTer-compatible core";
+  if (mister) return "MiSTer-compatible core";
+  return "Dedicated FES core";
+}
+
+export function misterOnly(cores) {
+  const ids = cores || [];
+  return ids.length > 0 && ids.every(isMisterCore);
+}
+
 function coreRows(site, coreId) {
   return site.cores.filter((row) => row.coreId === coreId);
 }
@@ -65,7 +83,7 @@ export function buildSystems(site = loadSite(), editorial = loadEditorial()) {
       type: row.coreClass === "arcade" ? "arcade" : row.coreClass === "console" ? "console" : "home computer",
       summary: row.description || "Listed from the catalog.",
       cores: [row.coreId],
-      origin: row.origin === "mister-port" ? "MiSTer-compatible core" : "Dedicated FES core",
+      origin: originFor([row.coreId]),
       intro: "This system is in the catalog. A longer description has not been written yet.",
       sources: [],
       models: [{ core: row.coreId, name: row.label || row.coreId, detail: row.description || "" }],
@@ -103,7 +121,17 @@ function decorate(site, system) {
   const statuses = [...new Set(boards.map((item) => item.status))];
   const boardIds = [...new Set(boards.map((item) => item.board))];
   const family = catalogFamily(site, system);
-  return { ...system, ...family, boards, tested, statuses, boardIds, knownIssues: knownIssuesFor(tested, system.problems) };
+  return {
+    ...system,
+    ...family,
+    boards,
+    tested,
+    statuses,
+    boardIds,
+    origin: originFor(system.cores),
+    misterOnly: misterOnly(system.cores),
+    knownIssues: knownIssuesFor(tested, system.problems),
+  };
 }
 
 export function knownIssuesFor(tested, systemProblems = []) {
@@ -163,6 +191,8 @@ export function modelStatusRows(system) {
     const de10 = system.boards.find((item) => item.core === model.core && item.board === "de10-nano");
     return {
       name: model.name,
+      core: model.core,
+      mister: isMisterCore(model.core),
       de25: de25?.status || null,
       de10: de10?.status || null,
     };
@@ -230,14 +260,15 @@ export function recentChanges(site = loadSite()) {
     if (row.coreClass === "utility") continue;
     const name = row.label || row.coreId;
     const board = boardLabel(row.board);
+    const mister = isMisterCore(row.coreId);
     if (row.nightly && !row.stable) {
-      changes.push(`${name} is in the nightly catalog for ${board}. It is not in the stable catalog.`);
+      changes.push({ name, mister, text: `is in the nightly catalog for ${board}. It is not in the stable catalog.` });
     }
     if (row.stable && !row.nightly) {
-      changes.push(`${name} is in the stable catalog for ${board}. The latest nightly catalog does not list it for that board. The system page still shows Stable, because that status comes from the stable catalog.`);
+      changes.push({ name, mister, text: `is in the stable catalog for ${board}. The latest nightly catalog does not list it for that board. The system page still shows Stable, because that status comes from the stable catalog.` });
     }
     if (row.stable && row.nightly && row.stable.version !== row.nightly.version) {
-      changes.push(`${name} on ${board} has a different build in the nightly catalog than in the stable catalog.`);
+      changes.push({ name, mister, text: `on ${board} has a different build in the nightly catalog than in the stable catalog.` });
     }
   }
   return changes;

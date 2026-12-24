@@ -8,7 +8,8 @@
     "preview": "astro preview",
     "check:links": "node scripts/check-links.mjs",
     "check:tested": "node scripts/check-tested.mjs",
-    "check:known-issues": "node scripts/check-known-issues.mjs"
+    "check:known-issues": "node scripts/check-known-issues.mjs",
+    "check:mister-cores": "node scripts/check-mister-cores.mjs"
   },
   "dependencies": {
     "astro": "^5.18.2"
