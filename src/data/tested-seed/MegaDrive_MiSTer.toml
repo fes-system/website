@@ -1,0 +1,16 @@
+# SEED DATA for the FES website.
+# A tested.toml in the core's own repository overrides this file.
+# Move this file to: fes-system/MegaDrive_MiSTer fes/tested.toml
+version = 1
+seed = true
+source = "MegaDrive_MiSTer"
+cores = ["mister.megadrive"]
+
+[[tested]]
+title = "Duke Nukem 3D"
+kind = "game"
+core_id = "mister.megadrive"
+board = "de10-nano"
+result = "starts"
+date = "2026-11-28"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/megadrive-sram-kit-a-2026-11-28/receipt.json"

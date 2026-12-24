@@ -4,10 +4,10 @@ Public static site for [FES (FPGA Emulation System)](https://fes-system.org).
 The production build is a pure static `dist/` directory: HTML, CSS, JS, and
 assets only. No server-side runtime is required.
 
-Public copy is written for players and retro-computer fans. System lists
-follow the stable catalog at
-[catalog.fes-system.org](https://catalog.fes-system.org/v2/stable/index.json)
-and [fes-system/fes](https://github.com/fes-system/fes) `main`.
+Public copy is written for players and retro-computer fans. System status
+comes from the stable and nightly catalogs at build time. Tested software
+comes from each core's `fes/tested.toml`, with seed copies in this
+repository until those files exist. See [docs/tested-toml.md](docs/tested-toml.md).
 
 ## Local preview
 

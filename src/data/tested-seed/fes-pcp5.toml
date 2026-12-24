@@ -1,0 +1,45 @@
+# SEED DATA for the FES website.
+# A tested.toml in the core's own repository overrides this file.
+# Move this file to: fes-system/fes sources/misteross/cores/fes-pcp5/fes/tested.toml
+version = 1
+seed = true
+source = "fes-pcp5"
+cores = ["fes.pcp5"]
+
+[[tested]]
+title = "Quake"
+kind = "game"
+core_id = "fes.pcp5"
+board = "de25-nano"
+result = "starts"
+date = "2026-12-21"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-12-21-pc-cores-benchmark-scoreboard/summary.md"
+
+[[tested]]
+title = "DOOM"
+kind = "game"
+core_id = "fes.pcp5"
+board = "de25-nano"
+result = "starts"
+date = "2026-12-21"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-12-21-pc-cores-benchmark-scoreboard/summary.md"
+
+[[tested]]
+title = "PC Player Benchmark"
+kind = "app"
+core_id = "fes.pcp5"
+board = "de25-nano"
+result = "does-not-work"
+known_issues = "On DE25-Nano, the program hangs just after startup."
+date = "2026-12-21"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-12-21-pc-cores-benchmark-scoreboard/summary.md"
+
+[[tested]]
+title = "Duke Nukem 3D"
+kind = "game"
+core_id = "fes.pcp5"
+board = "de25-nano"
+result = "does-not-work"
+known_issues = "On DE25-Nano, the game hangs just after startup."
+date = "2026-12-21"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-12-21-pc-cores-benchmark-scoreboard/summary.md"

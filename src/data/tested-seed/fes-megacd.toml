@@ -1,0 +1,16 @@
+# SEED DATA for the FES website.
+# A tested.toml in the core's own repository overrides this file.
+# Move this file to: a future Mega CD core repository fes/tested.toml, once that core has a home
+version = 1
+seed = true
+source = "fes-megacd"
+cores = ["mister.megacd"]
+
+[[tested]]
+title = "Lunar: The Silver Star"
+kind = "game"
+core_id = "mister.megacd"
+board = "de10-nano"
+result = "playable"
+date = "2026-12-02"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/mister-megacd-kit-a-2026-12-02/README.md"

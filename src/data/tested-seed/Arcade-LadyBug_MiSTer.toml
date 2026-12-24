@@ -1,0 +1,7 @@
+# SEED DATA for the FES website.
+# A tested.toml in the core's own repository overrides this file.
+# Move this file to: fes-system/Arcade-LadyBug_MiSTer fes/tested.toml
+version = 1
+seed = true
+source = "Arcade-LadyBug_MiSTer"
+cores = ["mister.ladybug"]

@@ -1,0 +1,84 @@
+# SEED DATA for the FES website.
+# A tested.toml in the core's own repository overrides this file.
+# Move this file to: fes-system/fes sources/misteross/cores/fes-spectrum/fes/tested.toml (later fes-system/fes-spectrum fes/tested.toml)
+version = 1
+seed = true
+source = "fes-spectrum"
+cores = ["fes.spectrum", "fes.spectrum128", "fes.spectrum-plus3", "fes.pentagon"]
+
+[[tested]]
+title = "Bubble Bobble"
+kind = "game"
+core_id = "fes.spectrum"
+model = "48K"
+board = "de10-nano"
+result = "playable"
+date = "2026-11-08"
+core_version = "0.6.0"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-08-spectrum-game-acceptance/summary.md"
+
+[[tested]]
+title = "Manic Miner"
+kind = "game"
+core_id = "fes.spectrum"
+model = "48K"
+board = "de10-nano"
+result = "starts"
+date = "2026-11-08"
+core_version = "0.6.0"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-08-spectrum-game-acceptance/summary.md"
+
+[[tested]]
+title = "Bubble Dizzy"
+kind = "game"
+core_id = "fes.spectrum128"
+model = "128K"
+board = "de10-nano"
+result = "playable"
+date = "2026-11-08"
+core_version = "0.4.0"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-08-spectrum-game-acceptance/summary.md"
+
+[[tested]]
+title = "Renegade"
+kind = "game"
+core_id = "fes.spectrum-plus3"
+model = "+3"
+board = "de10-nano"
+result = "playable"
+date = "2026-11-08"
+core_version = "0.5.0"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-08-spectrum-game-acceptance/summary.md"
+
+[[tested]]
+title = "Batman: The Caped Crusader"
+kind = "game"
+core_id = "fes.spectrum-plus3"
+model = "+3"
+board = "de10-nano"
+result = "starts"
+date = "2026-11-08"
+core_version = "0.5.0"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-08-spectrum-game-acceptance/summary.md"
+
+[[tested]]
+title = "Bomb Jack 2"
+kind = "game"
+core_id = "fes.pentagon"
+model = "Pentagon"
+board = "de10-nano"
+result = "playable"
+date = "2026-11-08"
+core_version = "0.5.0"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-08-spectrum-game-acceptance/summary.md"
+
+[[tested]]
+title = "Lost Orbit"
+kind = "game"
+core_id = "fes.pentagon"
+model = "Pentagon"
+board = "de10-nano"
+result = "playable"
+known_issues = "On DE10-Nano, a relaunch can stay on a black picture. A later cold start brings the game back."
+date = "2026-12-14"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-12-14-lost-orbit-pentagon-acceptance/summary.md"

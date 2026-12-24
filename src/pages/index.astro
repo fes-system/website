@@ -1,14 +1,16 @@
 ---
 import Base from "../layouts/Base.astro";
 import SystemCard from "../components/SystemCard.astro";
-import { consoles, homeComputers, pcSystems } from "../data/systems";
+import { buildSystems, catalogNote } from "../lib/site-data.mjs";
 
-const featuredHome = homeComputers;
-const featuredPc = pcSystems.filter((system) => system.status === "available");
-const featuredConsoles = consoles.filter((system) => system.status === "available");
-const comingSoon = [
-  ...pcSystems.filter((system) => system.status !== "available"),
-  ...consoles.filter((system) => system.status !== "available"),
+const systems = buildSystems();
+const inCatalog = systems.filter((system) => system.statuses.includes("Stable"));
+const later = systems.filter((system) => !system.statuses.includes("Stable"));
+const groups = [
+  ["Home computers", "home computer"],
+  ["PC", "PC"],
+  ["Consoles", "console"],
+  ["Arcade", "arcade"],
 ];
 ---
 <Base
@@ -136,33 +138,33 @@ const comingSoon = [
     <section class="section">
       <div class="section-head">
         <p class="kicker">Play today</p>
-        <h2>Systems in the catalog</h2>
+        <h2>Systems in the stable catalog</h2>
         <p class="muted">
-          These machines are in the current stable catalog. Some need your own
-          game files or system ROM. A kit lists the packages for its own board.
+          Each card names the board. A system on DE10-Nano is not listed as
+          ready on DE25-Nano unless that board's catalog includes it.
+          {catalogNote()}
         </p>
       </div>
-      <h3>Home computers</h3>
-      <div class="system-grid">
-        {featuredHome.map((system) => <SystemCard system={system} />)}
-      </div>
-      <h3 style="margin-top:1.4rem">PC / x86</h3>
-      <div class="system-grid">
-        {featuredPc.map((system) => <SystemCard system={system} />)}
-      </div>
-      <h3 style="margin-top:1.4rem">Consoles</h3>
-      <div class="system-grid">
-        {featuredConsoles.map((system) => <SystemCard system={system} />)}
-      </div>
+      {groups.map(([label, type]) => {
+        const items = inCatalog.filter((system) => system.type === type);
+        return items.length ? (
+          <>
+            <h3>{label}</h3>
+            <div class="system-grid">
+              {items.map((system) => <SystemCard system={system} />)}
+            </div>
+          </>
+        ) : null;
+      })}
     </section>
 
     <section class="section">
       <div class="section-head">
         <p class="kicker">Next</p>
-        <h2>Coming soon and in development</h2>
+        <h2>Nightly and experimental</h2>
       </div>
       <div class="system-grid">
-        {comingSoon.map((system) => <SystemCard system={system} />)}
+        {later.map((system) => <SystemCard system={system} />)}
       </div>
       <p style="margin-top:1rem"><a href="/cores/">Full systems list →</a></p>
     </section>

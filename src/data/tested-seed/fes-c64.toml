@@ -1,0 +1,40 @@
+# SEED DATA for the FES website.
+# A tested.toml in the core's own repository overrides this file.
+# Move this file to: fes-system/fes sources/misteross/cores/fes-c64/fes/tested.toml
+version = 1
+seed = true
+source = "fes-c64"
+cores = ["fes.c64", "fes.c64-early-ntsc", "fes.c64-ntsc", "fes.c64-pal-n", "fes.c64c", "fes.c64c-ntsc"]
+
+[[tested]]
+title = "Kikstart"
+kind = "game"
+core_id = "fes.c64"
+model = "C64 PAL"
+board = "de10-nano"
+result = "playable"
+date = "2026-11-08"
+core_version = "0.5.0"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-07-c64-game-acceptance/summary.md"
+
+[[tested]]
+title = "Lode Runner"
+kind = "game"
+core_id = "fes.c64"
+model = "C64 PAL"
+board = "de10-nano"
+result = "playable"
+date = "2026-11-07"
+core_version = "0.5.0"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-07-c64-game-acceptance/summary.md"
+
+[[tested]]
+title = "Metal Warrior 4"
+kind = "game"
+core_id = "fes.c64"
+model = "C64 PAL"
+board = "de10-nano"
+result = "playable"
+date = "2026-11-07"
+core_version = "0.5.0"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-07-c64-game-acceptance/summary.md"

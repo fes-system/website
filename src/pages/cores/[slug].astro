@@ -1,0 +1,164 @@
+---
+import Base from "../../layouts/Base.astro";
+import {
+  boardLabel,
+  buildSystems,
+  catalogNote,
+  familySiblings,
+  kindLabel,
+  lineFor,
+  resultLabel,
+} from "../../lib/site-data.mjs";
+
+export function getStaticPaths() {
+  return buildSystems().map((system) => ({ params: { slug: system.slug }, props: { system } }));
+}
+
+const { system } = Astro.props;
+const line = lineFor(system);
+const siblings = familySiblings(system);
+const tone = (status) =>
+  status === "Stable" ? "pill pill-ok" : status === "Nightly" ? "pill pill-dev" : "pill pill-hold";
+---
+<Base
+  title={`${system.name} · FES`}
+  description={`${system.name} on FES: board status, tested software, and what you need to supply.`}
+  path={`/cores/${system.slug}/`}
+>
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/cores/">Systems</a>
+      {line && (
+        <>
+          <span aria-hidden="true">/</span>
+          <a href={`/cores/#line-${line.id}`}>{line.name}</a>
+        </>
+      )}
+      <span aria-hidden="true">/</span>
+      <span>{system.name}</span>
+    </nav>
+
+    <header class="page-hero">
+      <p class="kicker">{system.type}</p>
+      <h1>{system.name}</h1>
+      <p class="lede">{system.intro}</p>
+      <p class="muted">{system.origin}. {catalogNote()}</p>
+    </header>
+
+    {siblings.length > 0 && (
+      <p class="family-links">
+        Also in {line?.name || "this family"}:
+        {siblings.map((item, index) => (
+          <>
+            {index > 0 ? ", " : " "}
+            <a href={`/cores/${item.slug}/`}>{item.name}</a>
+          </>
+        ))}
+      </p>
+    )}
+
+    <section class="section">
+      <h2>Status by board</h2>
+      <div class="table-wrap stack-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th class="nowrap">Board</th>
+              <th>Status</th>
+              <th>Catalog note</th>
+            </tr>
+          </thead>
+          <tbody>
+            {system.boards.map((item) => (
+              <tr>
+                <td data-label="Model">{item.model}</td>
+                <td class="nowrap" data-label="Board">{item.boardLabel}</td>
+                <td data-label="Status"><span class={tone(item.status)}>{item.status}</span></td>
+                <td data-label="Catalog note">{item.standing === "experimental" ? "Early version" : item.standing === "supported" ? "Supported" : "—"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {system.boardNotes?.length > 0 && (
+        <ul class="plain-list">
+          {system.boardNotes.map((note) => <li>{note}</li>)}
+        </ul>
+      )}
+    </section>
+
+    <section class="section">
+      <h2>Models</h2>
+      <ul class="plain-list">
+        {system.models.map((model) => (
+          <li><strong>{model.name}.</strong> {model.detail}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Software tested</h2>
+      {system.tested.length === 0 ? (
+        <p>No recorded game or app test yet.</p>
+      ) : (
+        <div class="table-wrap stack-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Result</th>
+                <th class="nowrap">Board</th>
+                <th class="nowrap">Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              {system.tested.map((entry) => (
+                <tr>
+                  <td data-label="Title">
+                    {entry.title}
+                    <div class="faint">{kindLabel(entry.kind)}{entry.model ? ` · ${entry.model}` : ""}</div>
+                  </td>
+                  <td data-label="Result">
+                    {resultLabel(entry.result)}
+                    <div><a href={entry.evidence}>Record</a></div>
+                  </td>
+                  <td class="nowrap" data-label="Board">{boardLabel(entry.board)}</td>
+                  <td class="nowrap" data-label="Date">{entry.date}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+
+    {system.knownIssues.length > 0 && (
+      <section class="section">
+        <h2>Known issues</h2>
+        <ul class="plain-list">
+          {system.knownIssues.map((problem) => <li>{problem}</li>)}
+        </ul>
+      </section>
+    )}
+
+    <section class="section">
+      <h2>What you supply</h2>
+      <p>{system.supply}</p>
+      <p class="muted">Media: {system.media}</p>
+    </section>
+
+    {system.sources.length > 0 && (
+      <section class="section">
+        <h2>History sources</h2>
+        <ul class="plain-list">
+          {system.sources.map((source) => (
+            <li><a href={source.href}>{source.label}</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <p><a href="/cores/">All systems</a></p>
+  </div>
+</Base>

@@ -1,0 +1,34 @@
+---
+import Base from "../../layouts/Base.astro";
+import { catalogNote, loadSite, recentChanges } from "../../lib/site-data.mjs";
+
+const site = loadSite();
+const changes = recentChanges(site);
+---
+<Base
+  title="Recently changed · FES"
+  description="Catalog differences between the current stable and nightly FES system lists."
+  path="/cores/recent/"
+>
+  <div class="wrap">
+    <header class="page-hero">
+      <p class="kicker">Systems</p>
+      <h1>Recently changed</h1>
+      <p class="lede">
+        This list compares the stable catalog with the nightly catalog.
+        A system can be Stable and still be missing from the latest nightly list.
+      </p>
+      <p class="muted">{catalogNote(site)}</p>
+    </header>
+    <section class="section">
+      {changes.length === 0 ? (
+        <p>The stable and nightly catalogs currently list the same systems and versions.</p>
+      ) : (
+        <ul class="plain-list">
+          {changes.map((change) => <li>{change}</li>)}
+        </ul>
+      )}
+      <p><a href="/cores/">Back to systems</a></p>
+    </section>
+  </div>
+</Base>

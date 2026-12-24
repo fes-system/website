@@ -1,0 +1,1167 @@
+{
+  "systems": [
+    {
+      "slug": "zx-spectrum",
+      "name": "ZX Spectrum",
+      "type": "home computer",
+      "summary": "48K, 128K, +3, and Pentagon",
+      "cores": [
+        "fes.spectrum",
+        "fes.spectrum128",
+        "fes.spectrum-plus3",
+        "fes.pentagon"
+      ],
+      "origin": "Dedicated FES core",
+      "intro": "Sinclair Research released the ZX Spectrum in the UK on 23 April 1982. It used a Z80A processor, a ULA for the picture, and colour graphics that became a hallmark of British home computing. Later models added more memory, better sound, and a disk drive. The Pentagon is a Spectrum-compatible computer made in the former Soviet Union.",
+      "sources": [
+        {
+          "label": "Sinclair Wiki, ZX Spectrum",
+          "href": "https://sinclair.wiki.zxnet.co.uk/wiki/ZX_Spectrum_16K/48K"
+        },
+        {
+          "label": "Sinclair Wiki, ZX Spectrum 128",
+          "href": "https://sinclair.wiki.zxnet.co.uk/wiki/ZX_Spectrum_128"
+        },
+        {
+          "label": "Wikipedia, ZX Spectrum",
+          "href": "https://en.wikipedia.org/wiki/ZX_Spectrum"
+        },
+        {
+          "label": "Wikipedia, Pentagon",
+          "href": "https://en.wikipedia.org/wiki/Pentagon_(computer)"
+        }
+      ],
+      "models": [
+        {
+          "core": "fes.spectrum",
+          "name": "ZX Spectrum 48K",
+          "detail": "1982. Z80A, 16K or 48K RAM, tape and snapshots."
+        },
+        {
+          "core": "fes.spectrum128",
+          "name": "ZX Spectrum 128K",
+          "detail": "1985 in Spain, 1986 in the UK. 128K RAM and an AY sound chip."
+        },
+        {
+          "core": "fes.spectrum-plus3",
+          "name": "ZX Spectrum +3",
+          "detail": "1987 Amstrad model with a built-in disk drive."
+        },
+        {
+          "core": "fes.pentagon",
+          "name": "Pentagon 128",
+          "detail": "1991 Spectrum clone with TR-DOS disks."
+        }
+      ],
+      "supply": "Kit software includes the Amstrad-permitted 48K, 128K, and +3 ROMs. The Pentagon ROM is not included, so you supply that image. You also supply your own tapes, snapshots, and disks.",
+      "media": "Tape, snapshots, +3 disks, and Pentagon TR-DOS disks.",
+      "problems": [],
+      "hardware": [],
+      "familyId": "spectrum",
+      "familyLabel": "ZX Spectrum"
+    },
+    {
+      "slug": "zx81",
+      "name": "Sinclair ZX80 and ZX81",
+      "type": "home computer",
+      "summary": "ZX80, ZX81, Timex Sinclair 1000 and 1500",
+      "cores": [
+        "fes.zx81",
+        "fes.zx80",
+        "fes.ts1000",
+        "fes.ts1500"
+      ],
+      "origin": "Dedicated FES core",
+      "intro": "Sinclair launched the ZX80 in 1980 and the ZX81 in March 1981. Both used a Z80A. The ZX81 added a Ferranti ULA and 1K of RAM, and it became a first computer for many people. The Timex Sinclair 1000 is the US ZX81. The TS1500 is a later Timex model with more memory.",
+      "sources": [
+        {
+          "label": "Timex Sinclair, ZX81",
+          "href": "https://www.timexsinclair.com/computers/sinclair-zx81/index.html"
+        }
+      ],
+      "models": [
+        {
+          "core": "fes.zx80",
+          "name": "Sinclair ZX80",
+          "detail": "1980. 1K RAM."
+        },
+        {
+          "core": "fes.zx81",
+          "name": "Sinclair ZX81",
+          "detail": "1981. 1K RAM."
+        },
+        {
+          "core": "fes.ts1000",
+          "name": "Timex Sinclair 1000",
+          "detail": "US ZX81, with 2K RAM on this core."
+        },
+        {
+          "core": "fes.ts1500",
+          "name": "Timex Sinclair 1500",
+          "detail": "16K RAM on this core."
+        }
+      ],
+      "supply": "You supply the ZX80, ZX81, TS1000, and TS1500 ROMs, plus your own cassette images.",
+      "media": "Cassette images.",
+      "problems": [],
+      "hardware": [],
+      "familyId": "zx81",
+      "familyLabel": "Sinclair ZX81"
+    },
+    {
+      "slug": "commodore-64",
+      "name": "Commodore 64",
+      "type": "home computer",
+      "summary": "C64 and C64C, PAL, NTSC, and PAL-N",
+      "cores": [
+        "fes.c64",
+        "fes.c64c",
+        "fes.c64-ntsc",
+        "fes.c64c-ntsc",
+        "fes.c64-early-ntsc",
+        "fes.c64-pal-n"
+      ],
+      "origin": "Dedicated FES core",
+      "intro": "Commodore showed the Commodore 64 at CES in January 1982 and sold it later that year. It used a MOS 6510 processor, a VIC-II graphics chip, and a SID sound chip, and it became one of the best-known home computers of the 1980s. The C64C is the later restyled model.",
+      "sources": [
+        {
+          "label": "Wikipedia, Commodore 64",
+          "href": "https://en.wikipedia.org/wiki/Commodore_64"
+        },
+        {
+          "label": "IEEE Spectrum, Commodore 64",
+          "href": "https://spectrum.ieee.org/commodore-64"
+        }
+      ],
+      "models": [
+        {
+          "core": "fes.c64",
+          "name": "Commodore 64",
+          "detail": "PAL C64."
+        },
+        {
+          "core": "fes.c64c",
+          "name": "Commodore 64C",
+          "detail": "PAL C64C."
+        },
+        {
+          "core": "fes.c64-ntsc",
+          "name": "Commodore 64 NTSC",
+          "detail": "NTSC C64."
+        },
+        {
+          "core": "fes.c64c-ntsc",
+          "name": "Commodore 64C NTSC",
+          "detail": "NTSC C64C."
+        },
+        {
+          "core": "fes.c64-early-ntsc",
+          "name": "Commodore 64 early NTSC",
+          "detail": "Early NTSC C64."
+        },
+        {
+          "core": "fes.c64-pal-n",
+          "name": "Drean Commodore 64 PAL-N",
+          "detail": "PAL-N C64."
+        }
+      ],
+      "supply": "You supply the C64 ROM image and your own disk images. Disk writes and saves are not supported.",
+      "media": "D64 disk images.",
+      "problems": [
+        "Disk saves are not supported."
+      ],
+      "hardware": [],
+      "familyId": "fes.c64",
+      "familyLabel": "Commodore 64"
+    },
+    {
+      "slug": "atari-st",
+      "name": "Atari ST",
+      "type": "home computer",
+      "summary": "520ST-class machine with disk, keyboard, and mouse",
+      "cores": [
+        "fes.atari-st"
+      ],
+      "origin": "Dedicated FES core",
+      "intro": "Atari released the 520ST in 1985. It used a Motorola 68000 processor and was sold as an affordable 16-bit home computer with a graphical desktop, MIDI ports, and a mouse.",
+      "sources": [
+        {
+          "label": "Wikipedia, Atari ST",
+          "href": "https://en.wikipedia.org/wiki/Atari_ST"
+        }
+      ],
+      "models": [
+        {
+          "core": "fes.atari-st",
+          "name": "Atari ST",
+          "detail": "520ST-class machine."
+        }
+      ],
+      "supply": "Kit software includes EmuTOS. TOS 1.04 is not included, so supply that ROM if you want it. You also supply your own disk images.",
+      "media": "ST disk images.",
+      "problems": [],
+      "hardware": [],
+      "familyId": "fes.atari-st",
+      "familyLabel": "Atari ST"
+    },
+    {
+      "slug": "apple-ii",
+      "name": "Apple II",
+      "type": "home computer",
+      "summary": "Disk-based Apple II",
+      "cores": [
+        "fes.apple2"
+      ],
+      "origin": "Dedicated FES core",
+      "intro": "Apple released the Apple II in 1977. It used a MOS 6502 processor and became one of the early mass-market home computers, with colour graphics and a large software library.",
+      "sources": [
+        {
+          "label": "Wikipedia, Apple II",
+          "href": "https://en.wikipedia.org/wiki/Apple_II_(original)"
+        }
+      ],
+      "models": [
+        {
+          "core": "fes.apple2",
+          "name": "Apple II",
+          "detail": "Apple II+ class machine with a Disk II drive."
+        }
+      ],
+      "supply": "The catalog package links a firmware image. You supply your own disk images. Disk writes are not supported.",
+      "media": "Disk images.",
+      "problems": [
+        "Disk writes are not supported."
+      ],
+      "hardware": [],
+      "familyId": "fes.apple2",
+      "familyLabel": "Apple II"
+    },
+    {
+      "slug": "pc-xt",
+      "name": "IBM PC/XT",
+      "type": "PC",
+      "summary": "DOS PC with floppy disk",
+      "cores": [
+        "fes.pcxt-dos"
+      ],
+      "origin": "Dedicated FES core",
+      "intro": "IBM released the Personal Computer XT on 8 March 1983. It used an Intel 8088 processor and a hard disk in the original model, and it set the pattern for the DOS PC.",
+      "sources": [
+        {
+          "label": "Wikipedia, IBM Personal Computer XT",
+          "href": "https://en.wikipedia.org/wiki/IBM_Personal_Computer_XT"
+        }
+      ],
+      "models": [
+        {
+          "core": "fes.pcxt-dos",
+          "name": "PC/XT",
+          "detail": "DOS machine with a floppy drive."
+        }
+      ],
+      "supply": "Kit software includes a FreeDOS boot disk. You supply your own game disks.",
+      "media": "Floppy disk images.",
+      "problems": [],
+      "hardware": [],
+      "familyId": "fes.pcxt-dos",
+      "familyLabel": "PC/XT"
+    },
+    {
+      "slug": "pc-286",
+      "name": "PC/286",
+      "type": "PC",
+      "summary": "AT-class 286 PC",
+      "cores": [
+        "fes.pc286"
+      ],
+      "origin": "Dedicated FES core",
+      "intro": "IBM released the Personal Computer AT on 14 August 1984. It used an Intel 80286 processor and became the model for later AT-class PCs.",
+      "sources": [
+        {
+          "label": "Wikipedia, IBM Personal Computer AT",
+          "href": "https://en.wikipedia.org/wiki/IBM_Personal_Computer_AT"
+        }
+      ],
+      "models": [
+        {
+          "core": "fes.pc286",
+          "name": "PC 286",
+          "detail": "12 MHz 286 with 4 MB RAM."
+        }
+      ],
+      "supply": "You supply a bootable hard-disk image with DOS or Windows.",
+      "media": "Hard-disk images.",
+      "problems": [],
+      "hardware": [],
+      "familyId": "fes.pc286",
+      "familyLabel": "PC 286"
+    },
+    {
+      "slug": "pc-386",
+      "name": "386/486-class PC",
+      "type": "PC",
+      "summary": "DOS and early Windows PC",
+      "cores": [
+        "fes.pc386"
+      ],
+      "origin": "Dedicated FES core",
+      "intro": "Intel introduced the 80386 in October 1985. It was the first 32-bit processor in the x86 PC line, and 386 and 486 PCs became the machines for later DOS games and early Windows.",
+      "sources": [
+        {
+          "label": "Intel timeline, the 386",
+          "href": "https://timeline.intel.com/1985/raising-the-bar-with-the-386"
+        },
+        {
+          "label": "Wikipedia, i386",
+          "href": "https://en.wikipedia.org/wiki/I386"
+        }
+      ],
+      "models": [
+        {
+          "core": "fes.pc386",
+          "name": "PC 386",
+          "detail": "386-class AT with VGA, sound, and a hard disk. DE25 packages include 486SX and 486DX builds."
+        }
+      ],
+      "supply": "You supply your own hard-disk images, DOS or Windows, and game files.",
+      "media": "Hard-disk images.",
+      "problems": [],
+      "hardware": [],
+      "familyId": "fes.pc386",
+      "familyLabel": "PC 386"
+    },
+    {
+      "slug": "pc-pentium",
+      "name": "Pentium-class PC",
+      "type": "PC",
+      "summary": "A later PC for DOS games",
+      "cores": [
+        "fes.pcp5"
+      ],
+      "origin": "Dedicated FES core",
+      "intro": "Intel launched the Pentium processor on 22 March 1993. It succeeded the 486 and brought dual integer pipelines and a faster floating-point unit to PC games.",
+      "sources": [
+        {
+          "label": "Wikipedia, Pentium",
+          "href": "https://en.wikipedia.org/wiki/Pentium_(original)"
+        }
+      ],
+      "models": [
+        {
+          "core": "fes.pcp5",
+          "name": "PC Pentium",
+          "detail": "DE25-Nano Pentium-class PC."
+        }
+      ],
+      "supply": "You supply your own hard-disk images and game files.",
+      "media": "Hard-disk images.",
+      "problems": [],
+      "hardware": [],
+      "familyId": "fes.pcp5",
+      "familyLabel": "PC Pentium"
+    },
+    {
+      "slug": "nes",
+      "name": "NES",
+      "type": "console",
+      "summary": "Nintendo Entertainment System and Famicom",
+      "cores": [
+        "mister.nes"
+      ],
+      "origin": "MiSTer-compatible core",
+      "intro": "Nintendo released the Famicom in Japan on 15 July 1983 and the NES in the United States on 18 October 1985. The machine used a Ricoh 2A03 processor and brought cartridge games back to living rooms after the early-1980s crash.",
+      "sources": [
+        {
+          "label": "Wikipedia, Nintendo Entertainment System",
+          "href": "https://en.wikipedia.org/wiki/Nintendo_Entertainment_System"
+        }
+      ],
+      "models": [
+        {
+          "core": "mister.nes",
+          "name": "NES",
+          "detail": "NES and Famicom cartridges."
+        }
+      ],
+      "supply": "You supply your own cartridge images.",
+      "media": "NES cartridge images.",
+      "problems": [],
+      "hardware": [
+        {
+          "core": "mister.nes",
+          "board": "de10-nano"
+        }
+      ],
+      "familyId": "nes",
+      "familyLabel": "Nintendo Entertainment System"
+    },
+    {
+      "slug": "colecovision",
+      "name": "ColecoVision",
+      "type": "console",
+      "summary": "Cartridge console",
+      "cores": [
+        "fes.coleco"
+      ],
+      "origin": "Dedicated FES core",
+      "intro": "Coleco released the ColecoVision in August 1982. It used a Z80A processor, a TMS9928A video chip, and an SN76489 sound chip, and it was known for arcade-style cartridge games.",
+      "sources": [
+        {
+          "label": "Wikipedia, ColecoVision",
+          "href": "https://en.wikipedia.org/wiki/ColecoVision"
+        }
+      ],
+      "models": [
+        {
+          "core": "fes.coleco",
+          "name": "ColecoVision",
+          "detail": "Cartridge console."
+        }
+      ],
+      "supply": "You supply a ColecoVision BIOS and your own cartridge images.",
+      "media": "Cartridge images.",
+      "problems": [],
+      "hardware": [],
+      "familyId": "fes.coleco",
+      "familyLabel": "ColecoVision"
+    },
+    {
+      "slug": "pong",
+      "name": "Pong",
+      "type": "console",
+      "summary": "The original paddle game",
+      "cores": [
+        "fes.pong"
+      ],
+      "origin": "Dedicated FES core",
+      "intro": "Atari released Pong in arcades in November 1972. It was the first commercially successful video game, a simple paddle-and-ball match that helped start the video game industry.",
+      "sources": [
+        {
+          "label": "Wikipedia, Pong",
+          "href": "https://en.wikipedia.org/wiki/Pong"
+        }
+      ],
+      "models": [
+        {
+          "core": "fes.pong",
+          "name": "Pong",
+          "detail": "Built-in paddle game. No cartridge or disk."
+        }
+      ],
+      "supply": "Nothing extra. Pong needs no game file.",
+      "media": "No media.",
+      "problems": [],
+      "hardware": [],
+      "familyId": "fes.pong",
+      "familyLabel": "Pong"
+    },
+    {
+      "slug": "snes",
+      "name": "SNES",
+      "type": "console",
+      "summary": "Super Nintendo",
+      "cores": [
+        "mister.snes"
+      ],
+      "origin": "MiSTer-compatible core",
+      "intro": "Nintendo released the Super Famicom in Japan on 21 November 1990 and the SNES in North America in 1991. It used a Ricoh 5A22 processor and became Nintendo's 16-bit home console.",
+      "sources": [
+        {
+          "label": "Wikipedia, Super Nintendo Entertainment System",
+          "href": "https://en.wikipedia.org/wiki/Super_Nintendo_Entertainment_System"
+        }
+      ],
+      "models": [
+        {
+          "core": "mister.snes",
+          "name": "SNES",
+          "detail": "Super NES and Super Famicom cartridges."
+        }
+      ],
+      "supply": "You supply your own cartridge images.",
+      "media": "SNES cartridge images.",
+      "problems": [],
+      "hardware": [
+        {
+          "core": "mister.snes",
+          "board": "de10-nano"
+        }
+      ],
+      "familyId": "snes",
+      "familyLabel": "Super Nintendo Entertainment System"
+    },
+    {
+      "slug": "neo-geo",
+      "name": "Neo Geo",
+      "type": "console",
+      "summary": "SNK cartridge system",
+      "cores": [
+        "mister.neogeo"
+      ],
+      "origin": "MiSTer-compatible core",
+      "intro": "SNK released the Neo Geo in 1990, first as an arcade board and then as a home console. It used a Motorola 68000 and a Z80, and it was known for large cartridges and arcade-quality games.",
+      "sources": [
+        {
+          "label": "Wikipedia, Neo Geo",
+          "href": "https://en.wikipedia.org/wiki/Neo_Geo_(system)"
+        }
+      ],
+      "models": [
+        {
+          "core": "mister.neogeo",
+          "name": "Neo Geo",
+          "detail": "AES and MVS cartridge games."
+        }
+      ],
+      "supply": "You supply your own Neo Geo BIOS files and cartridge images. FES does not include the BIOS.",
+      "media": "Neo Geo cartridge images.",
+      "problems": [],
+      "hardware": [],
+      "familyId": "neogeo",
+      "familyLabel": "Neo Geo"
+    },
+    {
+      "slug": "arkanoid",
+      "name": "Arkanoid",
+      "type": "arcade",
+      "summary": "Taito arcade hardware",
+      "cores": [
+        "mister.arkanoid"
+      ],
+      "origin": "MiSTer-compatible core",
+      "intro": "Taito released Arkanoid in arcades in 1986. It is a block-breaking game: you move a paddle, bounce a ball, and clear the bricks.",
+      "sources": [
+        {
+          "label": "Wikipedia, Arkanoid",
+          "href": "https://en.wikipedia.org/wiki/Arkanoid"
+        }
+      ],
+      "models": [
+        {
+          "core": "mister.arkanoid",
+          "name": "Arkanoid",
+          "detail": "Arcade hardware."
+        }
+      ],
+      "supply": "You supply the MRA file and your own ROM set.",
+      "media": "Arcade ROM sets.",
+      "problems": [],
+      "hardware": [],
+      "familyId": "arcade",
+      "familyLabel": "Arcade"
+    },
+    {
+      "slug": "lady-bug",
+      "name": "Lady Bug",
+      "type": "arcade",
+      "summary": "Universal arcade hardware",
+      "cores": [
+        "mister.ladybug"
+      ],
+      "origin": "MiSTer-compatible core",
+      "intro": "Universal released Lady Bug in arcades in October 1981. It is a maze game with turnstiles that change the paths.",
+      "sources": [
+        {
+          "label": "Wikipedia, Lady Bug",
+          "href": "https://en.wikipedia.org/wiki/Lady_Bug_(video_game)"
+        }
+      ],
+      "models": [
+        {
+          "core": "mister.ladybug",
+          "name": "Lady Bug",
+          "detail": "Arcade hardware."
+        }
+      ],
+      "supply": "You supply the MRA files and your own ROM sets.",
+      "media": "Arcade ROM sets.",
+      "problems": [],
+      "hardware": [],
+      "familyId": "arcade",
+      "familyLabel": "Arcade"
+    },
+    {
+      "slug": "pengo",
+      "name": "Pengo",
+      "type": "arcade",
+      "summary": "Sega arcade hardware",
+      "cores": [
+        "mister.pengo"
+      ],
+      "origin": "MiSTer-compatible core",
+      "intro": "Sega published Pengo in arcades in 1982. You guide a penguin through an ice maze, sliding blocks to stop the Sno-Bees.",
+      "sources": [
+        {
+          "label": "Wikipedia, Pengo",
+          "href": "https://en.wikipedia.org/wiki/Pengo_(video_game)"
+        }
+      ],
+      "models": [
+        {
+          "core": "mister.pengo",
+          "name": "Pengo",
+          "detail": "Arcade hardware."
+        }
+      ],
+      "supply": "You supply the MRA file and your own ROM set.",
+      "media": "Arcade ROM sets.",
+      "problems": [],
+      "hardware": [],
+      "familyId": "arcade",
+      "familyLabel": "Arcade"
+    },
+    {
+      "slug": "time-pilot",
+      "name": "Time Pilot",
+      "type": "arcade",
+      "summary": "Konami arcade hardware",
+      "cores": [
+        "mister.timepilot"
+      ],
+      "origin": "MiSTer-compatible core",
+      "intro": "Konami released Time Pilot in Japanese arcades in November 1982. You fly a jet through fights set in different time periods.",
+      "sources": [
+        {
+          "label": "Wikipedia, Time Pilot",
+          "href": "https://en.wikipedia.org/wiki/Time_Pilot"
+        }
+      ],
+      "models": [
+        {
+          "core": "mister.timepilot",
+          "name": "Time Pilot",
+          "detail": "Arcade hardware."
+        }
+      ],
+      "supply": "You supply the MRA file and your own ROM set.",
+      "media": "Arcade ROM sets.",
+      "problems": [],
+      "hardware": [],
+      "familyId": "arcade",
+      "familyLabel": "Arcade"
+    },
+    {
+      "slug": "game-boy-advance",
+      "name": "Game Boy Advance",
+      "type": "console",
+      "summary": "Nintendo handheld",
+      "cores": [
+        "mister.gba"
+      ],
+      "origin": "MiSTer-compatible core",
+      "intro": "Nintendo released the Game Boy Advance in Japan on 21 March 2001 and in other regions that June. It used an ARM7 processor and played both GBA cartridges and earlier Game Boy games.",
+      "sources": [
+        {
+          "label": "Wikipedia, Game Boy Advance",
+          "href": "https://en.wikipedia.org/wiki/Game_Boy_Advance"
+        }
+      ],
+      "models": [
+        {
+          "core": "mister.gba",
+          "name": "Game Boy Advance",
+          "detail": "Handheld cartridges."
+        }
+      ],
+      "supply": "You supply your own cartridge images.",
+      "media": "GBA cartridge images.",
+      "problems": [],
+      "hardware": [
+        {
+          "core": "mister.gba",
+          "board": "de25-nano"
+        }
+      ],
+      "familyId": "mister.gba",
+      "familyLabel": "Game Boy Advance"
+    },
+    {
+      "slug": "playstation",
+      "name": "PlayStation",
+      "type": "console",
+      "summary": "Sony disc console",
+      "cores": [
+        "mister.psx"
+      ],
+      "origin": "MiSTer-compatible core",
+      "intro": "Sony released the PlayStation in Japan on 3 December 1994 and in North America and Europe in 1995. It used a MIPS R3000 processor and CD games, and it became one of the defining consoles of the 1990s.",
+      "sources": [
+        {
+          "label": "Wikipedia, PlayStation",
+          "href": "https://en.wikipedia.org/wiki/PlayStation_(console)"
+        }
+      ],
+      "models": [
+        {
+          "core": "mister.psx",
+          "name": "PlayStation",
+          "detail": "Disc images."
+        }
+      ],
+      "supply": "You supply your own PlayStation BIOS and disc images.",
+      "media": "Disc images.",
+      "problems": [],
+      "hardware": [
+        {
+          "core": "mister.psx",
+          "board": "de25-nano"
+        }
+      ],
+      "familyId": "mister.psx",
+      "familyLabel": "PlayStation"
+    },
+    {
+      "slug": "dreamcast",
+      "name": "Dreamcast",
+      "type": "console",
+      "summary": "Sega disc console",
+      "cores": [
+        "fes.dreamcast"
+      ],
+      "origin": "Dedicated FES core",
+      "intro": "Sega released the Dreamcast in Japan on 27 November 1998 and worldwide in 1999. It used a Hitachi SH-4 processor and was Sega's last home console, known for arcade-style games and built-in online play.",
+      "sources": [
+        {
+          "label": "Wikipedia, Dreamcast",
+          "href": "https://en.wikipedia.org/wiki/Dreamcast"
+        }
+      ],
+      "models": [
+        {
+          "core": "fes.dreamcast",
+          "name": "Dreamcast",
+          "detail": "DE25 disc games."
+        }
+      ],
+      "supply": "You supply your own disc images.",
+      "media": "Disc images.",
+      "problems": [],
+      "hardware": [
+        {
+          "core": "fes.dreamcast",
+          "board": "de25-nano"
+        }
+      ],
+      "familyId": "fes.dreamcast",
+      "familyLabel": "Dreamcast"
+    },
+    {
+      "slug": "mega-drive",
+      "name": "Mega Drive",
+      "type": "console",
+      "summary": "Sega 16-bit console",
+      "cores": [
+        "mister.megadrive"
+      ],
+      "origin": "MiSTer-compatible core",
+      "intro": "Sega released the Mega Drive in Japan on 29 October 1988. It used a Motorola 68000 and a Z80, and it was sold as the Genesis in North America.",
+      "sources": [
+        {
+          "label": "Sega, Mega Drive",
+          "href": "https://www.sega.jp/history/hard/megadrive/"
+        }
+      ],
+      "models": [
+        {
+          "core": "mister.megadrive",
+          "name": "Mega Drive",
+          "detail": "Cartridge games."
+        }
+      ],
+      "supply": "You supply your own cartridge images.",
+      "media": "Cartridge images.",
+      "problems": [],
+      "hardware": [
+        {
+          "core": "mister.megadrive",
+          "board": "de10-nano"
+        }
+      ],
+      "familyId": "mister.megadrive",
+      "familyLabel": "Mega Drive"
+    },
+    {
+      "slug": "mega-cd",
+      "name": "Mega CD",
+      "type": "console",
+      "summary": "Mega Drive CD add-on",
+      "cores": [
+        "mister.megacd"
+      ],
+      "origin": "MiSTer-compatible core",
+      "intro": "Sega released the Mega-CD in Japan on 12 December 1991 as a CD add-on for the Mega Drive. It added a second 68000, more memory, and CD games.",
+      "sources": [
+        {
+          "label": "Wikipedia, Sega CD",
+          "href": "https://en.wikipedia.org/wiki/Sega_CD"
+        }
+      ],
+      "models": [
+        {
+          "core": "mister.megacd",
+          "name": "Mega CD",
+          "detail": "CD games."
+        }
+      ],
+      "supply": "You supply your own disc images.",
+      "media": "Disc images.",
+      "problems": [],
+      "hardware": [
+        {
+          "core": "mister.megacd",
+          "board": "de10-nano"
+        }
+      ],
+      "familyId": "mister.megacd",
+      "familyLabel": "Mega CD"
+    },
+    {
+      "slug": "master-system",
+      "name": "Sega Master System",
+      "type": "console",
+      "summary": "8-bit Sega console",
+      "cores": [
+        "fes.sms",
+        "mister.sms"
+      ],
+      "origin": "Dedicated FES core and MiSTer-compatible core",
+      "intro": "Sega released the Mark III in Japan on 20 October 1985 and the Master System in North America in 1986. It used a Z80A and was Sega's 8-bit home console.",
+      "sources": [
+        {
+          "label": "Wikipedia, Master System",
+          "href": "https://en.wikipedia.org/wiki/Sega_Master_System"
+        }
+      ],
+      "models": [
+        {
+          "core": "fes.sms",
+          "name": "Master System, FES core",
+          "detail": "Dedicated FES core."
+        },
+        {
+          "core": "mister.sms",
+          "name": "Master System, MiSTer core",
+          "detail": "MiSTer-compatible core."
+        }
+      ],
+      "supply": "You supply your own cartridge images.",
+      "media": "Cartridge images.",
+      "problems": [],
+      "hardware": [
+        {
+          "core": "fes.sms",
+          "board": "de10-nano"
+        },
+        {
+          "core": "mister.sms",
+          "board": "de10-nano"
+        }
+      ],
+      "familyId": "fes.sms",
+      "familyLabel": "Master System"
+    },
+    {
+      "slug": "sg-1000",
+      "name": "Sega SG-1000",
+      "type": "console",
+      "summary": "Sega's first home console",
+      "cores": [
+        "fes.sg1000"
+      ],
+      "origin": "Dedicated FES core",
+      "intro": "Sega released the SG-1000 in Japan on 15 July 1983, the same day Nintendo released the Famicom. It used a Z80A, a TMS9918A video chip, and an SN76489 sound chip.",
+      "sources": [
+        {
+          "label": "Wikipedia, SG-1000",
+          "href": "https://en.wikipedia.org/wiki/SG-1000"
+        }
+      ],
+      "models": [
+        {
+          "core": "fes.sg1000",
+          "name": "SG-1000",
+          "detail": "Cartridge games."
+        }
+      ],
+      "supply": "You supply your own cartridge images.",
+      "media": "Cartridge images.",
+      "problems": [],
+      "hardware": [
+        {
+          "core": "fes.sg1000",
+          "board": "de10-nano"
+        }
+      ],
+      "familyId": "fes.sg1000",
+      "familyLabel": "SG-1000"
+    },
+    {
+      "slug": "pc-engine",
+      "name": "PC Engine",
+      "type": "console",
+      "summary": "NEC and Hudson cartridge console",
+      "cores": [
+        "mister.pce"
+      ],
+      "origin": "MiSTer-compatible core",
+      "intro": "NEC and Hudson released the PC Engine in Japan on 30 October 1987. It used a HuC6280 processor and small HuCard games, and it was sold in North America as the TurboGrafx-16.",
+      "sources": [
+        {
+          "label": "Wikipedia, TurboGrafx-16",
+          "href": "https://en.wikipedia.org/wiki/TurboGrafx-16"
+        }
+      ],
+      "models": [
+        {
+          "core": "mister.pce",
+          "name": "PC Engine",
+          "detail": "HuCard games."
+        }
+      ],
+      "supply": "You supply your own cartridge images.",
+      "media": "HuCard images.",
+      "problems": [],
+      "hardware": [
+        {
+          "core": "mister.pce",
+          "board": "de10-nano"
+        }
+      ],
+      "familyId": "mister.pce",
+      "familyLabel": "PC Engine"
+    },
+    {
+      "slug": "nintendo-64",
+      "name": "Nintendo 64",
+      "type": "console",
+      "summary": "Nintendo 64 cartridge console",
+      "cores": [
+        "mister.n64"
+      ],
+      "familyId": "mister.n64",
+      "familyLabel": "Nintendo 64",
+      "origin": "MiSTer-compatible core",
+      "intro": "Nintendo released the Nintendo 64 in Japan on 23 June 1996, and in North America on 29 September 1996. It used a 64-bit processor and a thumbstick controller, and it played cartridge games.",
+      "sources": [
+        {
+          "label": "Wikipedia, Nintendo 64",
+          "href": "https://en.wikipedia.org/wiki/Nintendo_64"
+        }
+      ],
+      "models": [
+        {
+          "core": "mister.n64",
+          "name": "Nintendo 64",
+          "detail": "Cartridge games."
+        }
+      ],
+      "supply": "You supply your own cartridge images and the console boot files the game needs.",
+      "media": "Nintendo 64 cartridge images.",
+      "problems": [],
+      "boardNotes": [
+        "DE25-Nano: seen running Super Mario 64.",
+        "DE10-Nano: no hardware run is recorded."
+      ],
+      "hardware": [
+        {
+          "core": "mister.n64",
+          "board": "de25-nano"
+        }
+      ]
+    },
+    {
+      "slug": "svi-328",
+      "name": "Spectravideo SVI-328",
+      "type": "home computer",
+      "summary": "Spectravideo home computer",
+      "cores": [
+        "mister.svi328"
+      ],
+      "familyId": "mister.svi328",
+      "familyLabel": "Spectravideo",
+      "origin": "MiSTer-compatible core",
+      "intro": "Spectravideo introduced the SV-328 in June 1983. It used a Z80A processor, 64K of RAM, and a full keyboard, and it is closely related to the later MSX computers.",
+      "sources": [
+        {
+          "label": "Wikipedia, SV-328",
+          "href": "https://en.wikipedia.org/wiki/SVI-328"
+        }
+      ],
+      "models": [
+        {
+          "core": "mister.svi328",
+          "name": "SVI-328",
+          "detail": "Cartridge, cassette, and disk."
+        }
+      ],
+      "supply": "You supply the machine ROM and your own game files.",
+      "media": "Cartridge, cassette, and disk images.",
+      "problems": [],
+      "boardNotes": [
+        "DE25-Nano: the machine has been launched on a kit.",
+        "DE10-Nano: no hardware run is recorded."
+      ],
+      "hardware": [
+        {
+          "core": "mister.svi328",
+          "board": "de25-nano"
+        }
+      ]
+    },
+    {
+      "slug": "taito-sj",
+      "name": "Taito SJ",
+      "type": "arcade",
+      "summary": "Taito arcade hardware",
+      "cores": [
+        "mister.taitosj"
+      ],
+      "familyId": "arcade",
+      "familyLabel": "Arcade",
+      "origin": "MiSTer-compatible core",
+      "intro": "Elevator Action, released by Taito in 1983, runs on the Taito SJ System arcade board.",
+      "sources": [
+        {
+          "label": "Wikipedia, Elevator Action",
+          "href": "https://en.wikipedia.org/wiki/Elevator_Action"
+        }
+      ],
+      "models": [
+        {
+          "core": "mister.taitosj",
+          "name": "Taito SJ",
+          "detail": "Arcade hardware."
+        }
+      ],
+      "supply": "You supply the MRA files and your own ROM sets.",
+      "media": "Arcade ROM sets.",
+      "problems": [],
+      "hardware": []
+    }
+  ],
+  "lines": [
+    {
+      "id": "sinclair",
+      "name": "Sinclair",
+      "type": "home computer",
+      "families": [
+        "zx81",
+        "spectrum"
+      ]
+    },
+    {
+      "id": "commodore",
+      "name": "Commodore",
+      "type": "home computer",
+      "families": [
+        "fes.c64"
+      ]
+    },
+    {
+      "id": "atari-computers",
+      "name": "Atari",
+      "type": "home computer",
+      "families": [
+        "fes.atari-st"
+      ]
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "type": "home computer",
+      "families": [
+        "fes.apple2"
+      ]
+    },
+    {
+      "id": "spectravideo",
+      "name": "Spectravideo",
+      "type": "home computer",
+      "families": [
+        "mister.svi328"
+      ]
+    },
+    {
+      "id": "pc",
+      "name": "PC compatibles",
+      "type": "PC",
+      "families": [
+        "fes.pcxt-dos",
+        "fes.pc286",
+        "fes.pc386",
+        "fes.pcp5"
+      ]
+    },
+    {
+      "id": "nintendo",
+      "name": "Nintendo",
+      "type": "console",
+      "families": [
+        "nes",
+        "snes",
+        "mister.gba",
+        "mister.n64"
+      ]
+    },
+    {
+      "id": "sega",
+      "name": "Sega",
+      "type": "console",
+      "families": [
+        "mister.megadrive",
+        "mister.megacd",
+        "fes.sms",
+        "fes.sg1000",
+        "fes.dreamcast"
+      ]
+    },
+    {
+      "id": "sony",
+      "name": "Sony",
+      "type": "console",
+      "families": [
+        "mister.psx"
+      ]
+    },
+    {
+      "id": "snk",
+      "name": "SNK",
+      "type": "console",
+      "families": [
+        "neogeo"
+      ]
+    },
+    {
+      "id": "nec",
+      "name": "NEC",
+      "type": "console",
+      "families": [
+        "mister.pce"
+      ]
+    },
+    {
+      "id": "coleco",
+      "name": "Coleco",
+      "type": "console",
+      "families": [
+        "fes.coleco"
+      ]
+    },
+    {
+      "id": "atari-consoles",
+      "name": "Atari",
+      "type": "console",
+      "families": [
+        "fes.pong"
+      ]
+    },
+    {
+      "id": "arcade",
+      "name": "Arcade",
+      "type": "arcade",
+      "families": [
+        "arcade"
+      ]
+    }
+  ]
+}

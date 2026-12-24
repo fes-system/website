@@ -1,18 +1,41 @@
 ---
-import { statusLabel, type SystemEntry } from "../data/systems";
+interface BoardStatus {
+  boardLabel: string;
+  status: string;
+  model: string;
+}
 
 interface Props {
-  system: SystemEntry;
+  system: {
+    slug: string;
+    name: string;
+    summary: string;
+    type: string;
+    boards: BoardStatus[];
+  };
 }
 
 const { system } = Astro.props;
-const badgeClass =
-  system.status === "available" ? "pill pill-ok" : "pill pill-dev";
+const tone = (status: string) =>
+  status === "Stable" ? "pill pill-ok" : status === "Nightly" ? "pill pill-dev" : "pill pill-hold";
 ---
-<article class="system-card">
+<article
+  class="system-card"
+  data-system-card
+  data-name={system.name.toLowerCase()}
+  data-type={system.type}
+  data-pairs={system.boards.map((item) => `${item.boardLabel}:${item.status}`).join("|")}
+>
   <div class="system-card-top">
-    <h3>{system.name}</h3>
-    <span class={badgeClass}>{statusLabel(system.status)}</span>
+    <h3><a href={`/cores/${system.slug}/`}>{system.name}</a></h3>
   </div>
-  <p>{system.detail}</p>
+  <p>{system.summary}</p>
+  <ul class="status-list">
+    {system.boards.map((item) => (
+      <li>
+        <span class={tone(item.status)}>{item.status}</span>
+        <span>{item.boardLabel}{item.model !== system.name ? ` · ${item.model}` : ""}</span>
+      </li>
+    ))}
+  </ul>
 </article>

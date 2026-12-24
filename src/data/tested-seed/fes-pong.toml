@@ -1,0 +1,16 @@
+# SEED DATA for the FES website.
+# A tested.toml in the core's own repository overrides this file.
+# Move this file to: fes-system/fes sources/misteross/cores/fes-pong/fes/tested.toml
+version = 1
+seed = true
+source = "fes-pong"
+cores = ["fes.pong"]
+
+[[tested]]
+title = "Pong"
+kind = "game"
+core_id = "fes.pong"
+board = "de10-nano"
+result = "starts"
+date = "2026-11-30"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/mister-pce-kit-a-2026-11-30/README.md"
