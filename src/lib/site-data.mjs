@@ -103,7 +103,32 @@ function decorate(site, system) {
   const statuses = [...new Set(boards.map((item) => item.status))];
   const boardIds = [...new Set(boards.map((item) => item.board))];
   const family = catalogFamily(site, system);
-  return { ...system, ...family, boards, tested, statuses, boardIds };
+  return { ...system, ...family, boards, tested, statuses, boardIds, knownIssues: knownIssuesFor(tested, system.problems) };
+}
+
+export function knownIssuesFor(tested, systemProblems = []) {
+  const groups = [];
+  const byText = new Map();
+  for (const entry of tested) {
+    const text = typeof entry.known_issues === "string" ? entry.known_issues.trim() : "";
+    if (!text) continue;
+    if (!byText.has(text)) {
+      const group = { text, titles: [] };
+      byText.set(text, group);
+      groups.push(group);
+    }
+    const group = byText.get(text);
+    if (!group.titles.includes(entry.title)) group.titles.push(entry.title);
+  }
+  const fromRecords = groups.map((group) => `${nameTitles(group.titles)}: ${group.text}`);
+  const wholeSystem = (systemProblems || []).map((item) => String(item).trim()).filter(Boolean);
+  return [...fromRecords, ...wholeSystem];
+}
+
+function nameTitles(titles) {
+  if (titles.length <= 1) return titles[0] || "";
+  if (titles.length === 2) return `${titles[0]} and ${titles[1]}`;
+  return `${titles.slice(0, -1).join(", ")}, and ${titles[titles.length - 1]}`;
 }
 
 function catalogFamily(site, system) {

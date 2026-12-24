@@ -133,11 +133,11 @@ const tone = (status) =>
       )}
     </section>
 
-    {system.problems.length > 0 && (
+    {system.knownIssues.length > 0 && (
       <section class="section">
         <h2>Known issues</h2>
         <ul class="plain-list">
-          {system.problems.map((problem) => <li>{problem}</li>)}
+          {system.knownIssues.map((problem) => <li>{problem}</li>)}
         </ul>
       </section>
     )}

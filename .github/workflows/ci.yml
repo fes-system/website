@@ -19,3 +19,4 @@ jobs:
       - run: npm run check:links
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - run: npm run check:known-issues

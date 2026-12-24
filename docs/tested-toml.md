@@ -41,6 +41,9 @@ Optional fields: `model`, `known_issues`, `core_version`, `commit`.
 
 `known_issues` is only for something a player would notice today: what
 goes wrong, on which board, and a workaround if the source gives one.
+The system page lists each record's `known_issues`. When several titles
+share the same sentence, the page shows that sentence once and names
+those titles.
 Leave the field out when there is no known issue. The result label already
 says whether the title starts, plays, has problems, or does not work.
 Do not use `known_issues` for dates, run descriptions, frame counts,

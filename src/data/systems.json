@@ -55,9 +55,7 @@
       ],
       "supply": "Kit software includes the Amstrad-permitted 48K, 128K, and +3 ROMs. The Pentagon ROM is not included, so you supply that image. You also supply your own tapes, snapshots, and disks.",
       "media": "Tape, snapshots, +3 disks, and Pentagon TR-DOS disks.",
-      "problems": [
-        "On DE10-Nano, a Lost Orbit relaunch can stay on a black picture. A later cold start brings the game back."
-      ],
+      "problems": [],
       "hardware": [],
       "familyId": "spectrum",
       "familyLabel": "ZX Spectrum"
@@ -327,9 +325,7 @@
       ],
       "supply": "You supply your own hard-disk images, DOS or Windows, and game files.",
       "media": "Hard-disk images.",
-      "problems": [
-        "On DE10-Nano, a Serpent Isle launch can show a black picture for the whole session."
-      ],
+      "problems": [],
       "hardware": [],
       "familyId": "fes.pc386",
       "familyLabel": "PC 386"
@@ -359,9 +355,7 @@
       ],
       "supply": "You supply your own hard-disk images and game files.",
       "media": "Hard-disk images.",
-      "problems": [
-        "On DE25-Nano, PC Player and Duke Nukem 3D hang just after startup."
-      ],
+      "problems": [],
       "hardware": [],
       "familyId": "fes.pcp5",
       "familyLabel": "PC Pentium"
@@ -391,9 +385,7 @@
       ],
       "supply": "You supply your own cartridge images.",
       "media": "NES cartridge images.",
-      "problems": [
-        "On DE25-Nano, a launch can show a black picture while the game keeps running. Stopping and launching again brings the picture back."
-      ],
+      "problems": [],
       "hardware": [
         {
           "core": "mister.nes",
@@ -673,10 +665,7 @@
       ],
       "supply": "You supply your own cartridge images.",
       "media": "GBA cartridge images.",
-      "problems": [
-        "On DE25-Nano, a launch can stay on a white screen. Launching again recovers it.",
-        "On DE25-Nano, Pokémon Emerald can flicker to black while the game keeps running."
-      ],
+      "problems": [],
       "hardware": [
         {
           "core": "mister.gba",
@@ -711,9 +700,7 @@
       ],
       "supply": "You supply your own PlayStation BIOS and disc images.",
       "media": "Disc images.",
-      "problems": [
-        "On DE25-Nano, Tekken's intro movie can freeze and not recover."
-      ],
+      "problems": [],
       "hardware": [
         {
           "core": "mister.psx",
@@ -748,9 +735,7 @@
       ],
       "supply": "You supply your own disc images.",
       "media": "Disc images.",
-      "problems": [
-        "On DE25-Nano, Soulcalibur combat runs slowly."
-      ],
+      "problems": [],
       "hardware": [
         {
           "core": "fes.dreamcast",
@@ -972,9 +957,7 @@
       ],
       "supply": "You supply your own cartridge images and the console boot files the game needs.",
       "media": "Nintendo 64 cartridge images.",
-      "problems": [
-        "On DE25-Nano, the D-pad moves the stick. The analog stick, C Up, and C Right are not available."
-      ],
+      "problems": [],
       "boardNotes": [
         "DE25-Nano: seen running Super Mario 64.",
         "DE10-Nano: no hardware run is recorded."
