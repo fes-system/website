@@ -5,23 +5,3 @@ version = 1
 seed = true
 source = "fes-coleco"
 cores = ["fes.coleco"]
-
-[[tested]]
-title = "Frogger"
-kind = "game"
-core_id = "fes.coleco"
-board = "de10-nano"
-result = "starts"
-notes = "Title and playfield appeared, and Start reached the playing screen. Sustained play was not shown."
-date = "2026-09-25"
-evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-09-25-coleco-v2-retail-baseline.md"
-
-[[tested]]
-title = "Donkey Kong"
-kind = "game"
-core_id = "fes.coleco"
-board = "de10-nano"
-result = "starts"
-notes = "Reached the first-level screen. Sustained play was not shown. One earlier launch failed and a retry worked."
-date = "2026-09-25"
-evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-09-25-coleco-v2-retail-baseline.md"

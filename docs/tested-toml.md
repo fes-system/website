@@ -25,8 +25,8 @@ The website also looks there.
 
 ## Format
 
-The file is TOML, version 1. One `[[tested]]` table is one test session
-result. A person or a bot can append one table after a run.
+The file is TOML, version 1. One `[[tested]]` table is one result for a
+title on one board.
 
 Required fields: `title`, `kind`, `core_id`, `board`, `result`, `date`,
 `evidence`.
@@ -37,13 +37,36 @@ Required fields: `title`, `kind`, `core_id`, `board`, `result`, `date`,
 - `date`: `YYYY-MM-DD`
 - `evidence`: an `https` link to the record
 
-Optional fields: `model`, `notes`, `core_version`, `commit`.
+Optional fields: `model`, `known_issues`, `core_version`, `commit`.
+
+`known_issues` is only for something a player would notice today: what
+goes wrong, on which board, and a workaround if the source gives one.
+Leave the field out when there is no known issue. The result label already
+says whether the title starts, plays, has problems, or does not work.
+Do not use `known_issues` for dates, run descriptions, frame counts,
+measurement notes, or the history of a closed issue.
+
+Good:
+
+```toml
+known_issues = "Runs slowly in busy scenes on DE25-Nano."
+```
+
+Bad:
+
+```toml
+known_issues = "The 8 November measurement run finished 969 frames. The issue was closed the same day."
+```
 
 One repository can serve several models. List them in `cores`, and set
 `core_id` on each entry.
 
 `starts` means the software launched or reached a screen. `playable` means
 the record shows real play. Do not mark a boot check as playable.
+
+The website checks the field names, the allowed results, and that each
+entry has an evidence link. It does not try to judge the wording of
+`known_issues`.
 
 ## Worked example
 
@@ -53,16 +76,15 @@ source = "fes-spectrum"
 cores = ["fes.spectrum", "fes.spectrum128", "fes.spectrum-plus3", "fes.pentagon"]
 
 [[tested]]
-title = "Bubble Bobble"
+title = "Lost Orbit"
 kind = "game"
-core_id = "fes.spectrum"
-model = "48K"
+core_id = "fes.pentagon"
+model = "Pentagon"
 board = "de10-nano"
 result = "playable"
-notes = "Played on DE10-Nano and compared with Fuse. Round 1 cleared."
-date = "2026-11-08"
-core_version = "0.6.0"
-evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-11-08-spectrum-game-acceptance/summary.md"
+known_issues = "On DE10-Nano, a relaunch can stay on a black picture. A later cold start brings the game back."
+date = "2026-12-14"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/2026-12-14-lost-orbit-pentagon-acceptance/summary.md"
 ```
 
 ## Seed files in this repository

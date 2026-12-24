@@ -1,5 +1,6 @@
 const form = document.querySelector("#system-filters");
-const cards = [...document.querySelectorAll("[data-system-card]")];
+const systems = [...document.querySelectorAll("[data-system]")];
+const groups = [...document.querySelectorAll("[data-browse-group]")];
 const count = document.querySelector("#filter-count");
 
 if (form) {
@@ -10,8 +11,8 @@ if (form) {
     const status = form.status.value;
     const type = form.type.value;
     let shown = 0;
-    for (const card of cards) {
-      const pairs = card.dataset.pairs.split("|").map((pair) => {
+    for (const card of systems) {
+      const pairs = card.dataset.pairs.split("|").filter(Boolean).map((pair) => {
         const [pairBoard, pairStatus] = pair.split(":");
         return { board: pairBoard, status: pairStatus };
       });
@@ -22,6 +23,10 @@ if (form) {
       const visible = boardOk && statusOk && typeOk && nameOk;
       card.hidden = !visible;
       if (visible) shown += 1;
+    }
+    for (const group of groups) {
+      const any = [...group.querySelectorAll("[data-system]")].some((card) => !card.hidden);
+      group.hidden = !any;
     }
     if (count) {
       count.textContent = shown === 0

@@ -1,12 +1,23 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { boardLabel, buildSystems, catalogNote, kindLabel, resultLabel } from "../../lib/site-data.mjs";
+import {
+  boardLabel,
+  buildSystems,
+  catalogNote,
+  familyAnchor,
+  familySiblings,
+  kindLabel,
+  lineFor,
+  resultLabel,
+} from "../../lib/site-data.mjs";
 
 export function getStaticPaths() {
   return buildSystems().map((system) => ({ params: { slug: system.slug }, props: { system } }));
 }
 
 const { system } = Astro.props;
+const line = lineFor(system);
+const siblings = familySiblings(system);
 const tone = (status) =>
   status === "Stable" ? "pill pill-ok" : status === "Nightly" ? "pill pill-dev" : "pill pill-hold";
 ---
@@ -16,12 +27,42 @@ const tone = (status) =>
   path={`/cores/${system.slug}/`}
 >
   <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/cores/">Systems</a>
+      {line && line.name !== system.name && (
+        <>
+          <span aria-hidden="true">/</span>
+          <a href={`/cores/#line-${line.id}`}>{line.name}</a>
+        </>
+      )}
+      {system.familyLabel !== system.name && (
+        <>
+          <span aria-hidden="true">/</span>
+          <a href={`/cores/#${familyAnchor(system.familyId)}`}>{system.familyLabel}</a>
+        </>
+      )}
+      <span aria-hidden="true">/</span>
+      <span>{system.name}</span>
+    </nav>
+
     <header class="page-hero">
       <p class="kicker">{system.type}</p>
       <h1>{system.name}</h1>
       <p class="lede">{system.intro}</p>
       <p class="muted">{system.origin}. {catalogNote()}</p>
     </header>
+
+    {siblings.length > 0 && (
+      <p class="family-links">
+        Also in {system.familyLabel}:
+        {siblings.map((item, index) => (
+          <>
+            {index > 0 ? ", " : " "}
+            <a href={`/cores/${item.slug}/`}>{item.name}</a>
+          </>
+        ))}
+      </p>
+    )}
 
     <section class="section">
       <h2>Status by board</h2>
@@ -47,6 +88,11 @@ const tone = (status) =>
           </tbody>
         </table>
       </div>
+      {system.boardNotes?.length > 0 && (
+        <ul class="plain-list">
+          {system.boardNotes.map((note) => <li>{note}</li>)}
+        </ul>
+      )}
     </section>
 
     <section class="section">
@@ -68,7 +114,7 @@ const tone = (status) =>
             <thead>
               <tr>
                 <th>Title</th>
-                <th>What was seen</th>
+                <th>Result</th>
                 <th class="nowrap">Board</th>
                 <th class="nowrap">Date</th>
               </tr>
@@ -80,9 +126,9 @@ const tone = (status) =>
                     {entry.title}
                     <div class="faint">{kindLabel(entry.kind)}{entry.model ? ` · ${entry.model}` : ""}</div>
                   </td>
-                  <td data-label="What was seen">
+                  <td data-label="Result">
                     {resultLabel(entry.result)}
-                    {entry.notes ? <div class="faint">{entry.notes}</div> : null}
+                    {entry.known_issues ? <div class="faint">{entry.known_issues}</div> : null}
                     <div><a href={entry.evidence}>Record</a></div>
                   </td>
                   <td class="nowrap" data-label="Board">{boardLabel(entry.board)}</td>
@@ -97,7 +143,7 @@ const tone = (status) =>
 
     {system.problems.length > 0 && (
       <section class="section">
-        <h2>Known problems</h2>
+        <h2>Known issues</h2>
         <ul class="plain-list">
           {system.problems.map((problem) => <li>{problem}</li>)}
         </ul>

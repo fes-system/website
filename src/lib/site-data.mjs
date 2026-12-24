@@ -73,6 +73,8 @@ export function buildSystems(site = loadSite(), editorial = loadEditorial()) {
       media: row.presentation?.media || "See the catalog.",
       problems: [],
       hardware: [],
+      familyId: row.familyId || "",
+      familyLabel: row.presentation?.family_label || "",
       generated: true,
     }));
   }
@@ -100,7 +102,102 @@ function decorate(site, system) {
   const tested = site.tested.filter((entry) => system.cores.includes(entry.core_id));
   const statuses = [...new Set(boards.map((item) => item.status))];
   const boardIds = [...new Set(boards.map((item) => item.board))];
-  return { ...system, boards, tested, statuses, boardIds };
+  const family = catalogFamily(site, system);
+  return { ...system, ...family, boards, tested, statuses, boardIds };
+}
+
+function catalogFamily(site, system) {
+  for (const coreId of system.cores) {
+    const row = coreRows(site, coreId).find((item) => item.familyId);
+    if (!row) continue;
+    return {
+      familyId: row.familyId,
+      familyLabel: row.presentation?.family_label || system.familyLabel || row.label || row.familyId,
+    };
+  }
+  if (system.familyId) {
+    return { familyId: system.familyId, familyLabel: system.familyLabel || system.name };
+  }
+  return { familyId: `other-${system.slug}`, familyLabel: "Other" };
+}
+
+export const TYPE_GROUPS = [
+  { type: "home computer", label: "Home computers" },
+  { type: "PC", label: "PCs" },
+  { type: "console", label: "Consoles" },
+  { type: "arcade", label: "Arcade" },
+];
+
+export function familyAnchor(familyId) {
+  return `family-${String(familyId || "other").replaceAll(".", "-")}`;
+}
+
+export function buildBrowse(systems = buildSystems(), editorial = loadEditorial()) {
+  const lines = editorial.lines || [];
+  const groups = [];
+  for (const group of TYPE_GROUPS) {
+    const typeSystems = systems.filter((system) => system.type === group.type);
+    if (!typeSystems.length) continue;
+    const used = new Set();
+    const lineBlocks = [];
+    for (const line of lines.filter((item) => item.type === group.type)) {
+      const families = [];
+      for (const familyId of line.families) {
+        const members = typeSystems.filter((system) => system.familyId === familyId);
+        if (!members.length) continue;
+        members.forEach((system) => used.add(system.slug));
+        families.push(familyBlock(familyId, members));
+      }
+      if (!families.length) continue;
+      const singleSystem = families.length === 1 && families[0].systems.length === 1;
+      lineBlocks.push({
+        id: line.id,
+        name: line.name,
+        showHeading: line.name !== group.label,
+        families: families.map((family) => ({
+          ...family,
+          showHeading: !singleSystem && (families.length > 1 || family.systems.length > 1),
+        })),
+      });
+    }
+    const leftover = typeSystems.filter((system) => !used.has(system.slug));
+    if (leftover.length) {
+      const byFamily = new Map();
+      for (const system of leftover) {
+        const key = system.familyId || "other";
+        if (!byFamily.has(key)) byFamily.set(key, []);
+        byFamily.get(key).push(system);
+      }
+      lineBlocks.push({
+        id: `other-${group.type.replaceAll(" ", "-")}`,
+        name: "Other",
+        showHeading: true,
+        families: [...byFamily.entries()].map(([familyId, members]) => ({
+          ...familyBlock(familyId, members),
+          showHeading: members.length > 1,
+        })),
+      });
+    }
+    groups.push({ ...group, lines: lineBlocks });
+  }
+  return groups;
+}
+
+function familyBlock(familyId, members) {
+  return {
+    id: familyId,
+    label: members[0].familyLabel || members[0].name,
+    anchor: familyAnchor(familyId),
+    systems: members,
+  };
+}
+
+export function familySiblings(system, systems = buildSystems()) {
+  return systems.filter((item) => item.familyId === system.familyId && item.slug !== system.slug);
+}
+
+export function lineFor(system, editorial = loadEditorial()) {
+  return (editorial.lines || []).find((line) => line.type === system.type && line.families.includes(system.familyId)) || null;
 }
 
 export function recentChanges(site = loadSite()) {

@@ -45,7 +45,11 @@ async function exists(file) {
 
 async function resolveInternal(fromFile, href) {
   if (href.startsWith("mailto:") || href.startsWith("tel:")) return { ok: true };
-  if (href.startsWith("#")) return { ok: true };
+  if (href.startsWith("#")) {
+    const html = await readFile(fromFile, "utf8");
+    const id = decodeURIComponent(href.slice(1));
+    return html.includes(`id="${id}"`) ? { ok: true } : { ok: false, reason: `missing #${id}` };
+  }
 
   let url;
   try {
@@ -67,10 +71,14 @@ async function resolveInternal(fromFile, href) {
       ? { ok: true }
       : { ok: false, reason: `missing ${url.pathname}` };
   }
-  if ((await exists(target.asFile)) || (await exists(target.asIndex))) {
-    return { ok: true };
+  const page = (await exists(target.asFile)) ? target.asFile : (await exists(target.asIndex)) ? target.asIndex : null;
+  if (!page) return { ok: false, reason: `missing ${url.pathname}` };
+  if (url.hash) {
+    const html = await readFile(page, "utf8");
+    const id = decodeURIComponent(url.hash.slice(1));
+    if (!html.includes(`id="${id}"`)) return { ok: false, reason: `missing ${url.pathname}${url.hash}` };
   }
-  return { ok: false, reason: `missing ${url.pathname}` };
+  return { ok: true };
 }
 
 function toUrlPath(file) {

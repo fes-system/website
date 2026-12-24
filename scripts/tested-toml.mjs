@@ -14,7 +14,7 @@ const ENTRY_KEYS = new Set([
   "model",
   "board",
   "result",
-  "notes",
+  "known_issues",
   "date",
   "core_version",
   "commit",
@@ -53,6 +53,9 @@ export function parseTestedToml(text) {
     }
     const allowed = inEntry ? ENTRY_KEYS : HEADER_KEYS;
     if (!allowed.has(key)) {
+      if (inEntry && key === "notes") {
+        throw new Error(`line ${i + 1}: notes was renamed to known_issues`);
+      }
       throw new Error(`line ${i + 1}: unknown key ${key}`);
     }
     current[key] = parseValue(valueText, i + 1);
@@ -98,6 +101,11 @@ export function validateTestedFile(parsed, { sourceId, allowedCores } = {}) {
     }
     if (entry.evidence && !/^https:\/\//.test(String(entry.evidence))) {
       errors.push(`${where}: evidence must be an https URL`);
+    }
+    if (entry.known_issues !== undefined) {
+      if (typeof entry.known_issues !== "string" || entry.known_issues.trim() === "") {
+        errors.push(`${where}: known_issues must be a non-empty string when present`);
+      }
     }
     if (entry.core_id && cores && !cores.includes(entry.core_id)) {
       errors.push(`${where}: core_id ${entry.core_id} is not in cores`);

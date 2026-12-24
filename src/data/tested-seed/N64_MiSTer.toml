@@ -5,3 +5,13 @@ version = 1
 seed = true
 source = "N64_MiSTer"
 cores = ["mister.n64"]
+
+[[tested]]
+title = "Super Mario 64"
+kind = "game"
+core_id = "mister.n64"
+board = "de25-nano"
+result = "starts"
+known_issues = "On DE25-Nano, the D-pad moves the stick. The analog stick, C Up, and C Right are not available."
+date = "2026-12-23"
+evidence = "https://github.com/fes-system/fes/pull/908"

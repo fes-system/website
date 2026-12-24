@@ -1,20 +1,22 @@
 ---
 import Base from "../layouts/Base.astro";
-import SystemCard from "../components/SystemCard.astro";
-import { buildSystems, catalogNote, STATUS_HELP } from "../lib/site-data.mjs";
+import { buildBrowse, buildSystems, catalogNote, STATUS_HELP } from "../lib/site-data.mjs";
 
 const systems = buildSystems();
+const browse = buildBrowse(systems);
 const note = catalogNote();
+const tone = (status) =>
+  status === "Stable" ? "pill pill-ok" : status === "Nightly" ? "pill pill-dev" : "pill pill-hold";
 ---
 <Base
   title="Systems & cores · FES"
-  description="Browse FES systems by board, status, and type. See what is stable, nightly, or experimental, and which games have been tried."
+  description="Browse FES systems by family, board, status, and type. See what is stable, nightly, or experimental."
   path="/cores/"
 >
   <div class="wrap">
     <header class="page-hero">
       <p class="kicker">Systems &amp; cores</p>
-      <h1>Classic machines, and where each one stands.</h1>
+      <h1>Classic machines, grouped by family.</h1>
       <p class="lede">
         Each system is an FPGA core: the original computer or console rebuilt
         in hardware. Status is listed for each board, because a machine on
@@ -37,21 +39,10 @@ const note = catalogNote();
     </section>
 
     <section class="section">
-      <div class="section-head">
-        <p class="kicker">Two core sources</p>
-        <h2>Dedicated FES cores and MiSTer-compatible cores</h2>
-        <p class="muted">
-          Dedicated cores are built for FES. MiSTer-compatible cores bring
-          machines from the MiSTer world onto FES hardware.
-        </p>
-      </div>
-    </section>
-
-    <section class="section">
       <form class="filters" id="system-filters" hidden>
         <label>
           Search
-          <input type="search" name="q" placeholder="Name" />
+          <input type="search" name="q" placeholder="Name or model" />
         </label>
         <label>
           Board
@@ -82,8 +73,53 @@ const note = catalogNote();
         </label>
       </form>
       <p class="muted" id="filter-count">{systems.length} systems</p>
-      <div class="system-grid" id="system-list">
-        {systems.map((system) => <SystemCard system={system} />)}
+
+      <div class="browse" id="system-list">
+        {browse.map((group) => (
+          <section class="browse-type" data-browse-group>
+            <h2>{group.label}</h2>
+            {group.lines.map((line) => (
+              <section class="browse-line" data-browse-group id={`line-${line.id}`}>
+                {line.showHeading && <h3>{line.name}</h3>}
+                {line.families.map((family) => {
+                  const only = family.systems.length === 1 ? family.systems[0] : null;
+                  const showFamily = family.showHeading && family.label !== group.label && !(only && only.name === family.label);
+                  return (
+                  <section class="browse-family" data-browse-group id={family.anchor}>
+                    {showFamily && <h4>{family.label}</h4>}
+                    {family.systems.map((system) => (
+                      <article
+                        class="browse-system"
+                        data-system
+                        data-name={`${system.name} ${system.familyLabel} ${system.models.map((model) => model.name).join(" ")}`.toLowerCase()}
+                        data-type={system.type}
+                        data-pairs={system.boards.map((item) => `${item.boardLabel}:${item.status}`).join("|")}
+                      >
+                        <p class="browse-system-title"><a href={`/cores/${system.slug}/`}>{system.name}</a></p>
+                        {(system.models.length > 1 || system.models[0]?.name !== system.name) && (
+                          <ul class="model-list">
+                            {system.models.map((model) => (
+                              <li>{model.name}</li>
+                            ))}
+                          </ul>
+                        )}
+                        <ul class="status-list">
+                          {system.boards.map((item) => (
+                            <li>
+                              <span class={tone(item.status)}>{item.status}</span>
+                              <span>{item.boardLabel}{item.model !== system.name ? ` · ${item.model}` : ""}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </article>
+                    ))}
+                  </section>
+                  );
+                })}
+              </section>
+            ))}
+          </section>
+        ))}
       </div>
     </section>
   </div>
