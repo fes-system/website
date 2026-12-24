@@ -5,6 +5,7 @@ import {
   buildSystems,
   catalogNote,
   familySiblings,
+  isMisterCore,
   kindLabel,
   lineFor,
   resultLabel,
@@ -19,6 +20,7 @@ const line = lineFor(system);
 const siblings = familySiblings(system);
 const tone = (status) =>
   status === "Stable" ? "pill pill-ok" : status === "Nightly" ? "pill pill-dev" : "pill pill-hold";
+const mixed = !system.misterOnly && system.cores.some(isMisterCore);
 ---
 <Base
   title={`${system.name} · FES`}
@@ -40,7 +42,10 @@ const tone = (status) =>
 
     <header class="page-hero">
       <p class="kicker">{system.type}</p>
-      <h1>{system.name}</h1>
+      <h1 class="system-title">
+        {system.name}
+        {system.misterOnly && <span class="pill pill-mister">MiSTer core</span>}
+      </h1>
       <p class="lede">{system.intro}</p>
       <p class="muted">{system.origin}. {catalogNote()}</p>
     </header>
@@ -72,7 +77,10 @@ const tone = (status) =>
           <tbody>
             {system.boards.map((item) => (
               <tr>
-                <td data-label="Model">{item.model}</td>
+                <td data-label="Model">
+                  {item.model}
+                  {mixed && isMisterCore(item.core) && <span class="pill pill-mister">MiSTer core</span>}
+                </td>
                 <td class="nowrap" data-label="Board">{item.boardLabel}</td>
                 <td data-label="Status"><span class={tone(item.status)}>{item.status}</span></td>
                 <td data-label="Catalog note">{item.standing === "experimental" ? "Early version" : item.standing === "supported" ? "Supported" : "—"}</td>
@@ -92,7 +100,11 @@ const tone = (status) =>
       <h2>Models</h2>
       <ul class="plain-list">
         {system.models.map((model) => (
-          <li><strong>{model.name}.</strong> {model.detail}</li>
+          <li>
+            <strong>{model.name}.</strong>
+            {mixed && isMisterCore(model.core) && <span class="pill pill-mister">MiSTer core</span>}
+            {model.detail}
+          </li>
         ))}
       </ul>
     </section>
