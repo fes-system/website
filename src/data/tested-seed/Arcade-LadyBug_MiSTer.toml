@@ -5,3 +5,45 @@ version = 1
 seed = true
 source = "Arcade-LadyBug_MiSTer"
 cores = ["mister.ladybug"]
+
+[[tested]]
+title = "Lady Bug"
+kind = "game"
+core_id = "mister.ladybug"
+board = "de25-nano"
+result = "playable"
+tested = "Five launches. Coin, Start and play worked, with sound."
+known_issues = "On DE25-Nano, scrolling can hitch now and then, because the game runs slightly faster than the 60 Hz display."
+date = "2026-12-23"
+evidence = "https://github.com/fes-system/fes/pull/974"
+
+[[tested]]
+title = "Dorodon"
+kind = "game"
+core_id = "mister.ladybug"
+board = "de25-nano"
+result = "starts"
+tested = "One launch."
+known_issues = "On DE25-Nano, scrolling can hitch now and then, because the game runs slightly faster than the 60 Hz display."
+date = "2026-12-23"
+evidence = "https://github.com/fes-system/fes/pull/974"
+
+[[tested]]
+title = "Cosmic Avenger"
+kind = "game"
+core_id = "mister.ladybug"
+board = "de25-nano"
+result = "starts"
+tested = "One launch."
+date = "2026-12-23"
+evidence = "https://github.com/fes-system/fes/pull/974"
+
+[[tested]]
+title = "Snap Jack"
+kind = "game"
+core_id = "mister.ladybug"
+board = "de25-nano"
+result = "starts"
+tested = "One launch."
+date = "2026-12-23"
+evidence = "https://github.com/fes-system/fes/pull/974"

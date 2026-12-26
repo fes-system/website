@@ -5,3 +5,87 @@ version = 1
 seed = true
 source = "Gameboy_MiSTer"
 cores = ["mister.gameboy"]
+
+[[tested]]
+title = "Tetris"
+kind = "game"
+core_id = "mister.gameboy"
+board = "de25-nano"
+result = "starts"
+tested = "Ran at full speed with picture and sound, and took the pad."
+date = "2026-12-24"
+commit = "96c266bd"
+package = "bf53f89a"
+evidence = "https://github.com/fes-system/fes/pull/1024"
+
+[[tested]]
+title = "Super Mario Land 2"
+kind = "game"
+core_id = "mister.gameboy"
+board = "de25-nano"
+result = "starts"
+tested = "Ran at full speed with picture and sound, and took the pad."
+date = "2026-12-24"
+commit = "96c266bd"
+package = "bf53f89a"
+evidence = "https://github.com/fes-system/fes/pull/1024"
+
+[[tested]]
+title = "Final Fantasy Adventure"
+kind = "game"
+core_id = "mister.gameboy"
+board = "de25-nano"
+result = "starts"
+tested = "Ran at full speed with picture and sound, and took the pad."
+date = "2026-12-24"
+commit = "96c266bd"
+package = "bf53f89a"
+evidence = "https://github.com/fes-system/fes/pull/1024"
+
+[[tested]]
+title = "Pokémon Crystal"
+kind = "game"
+core_id = "mister.gameboy"
+board = "de25-nano"
+result = "starts"
+tested = "Ran at full speed with picture and sound, and took the pad."
+date = "2026-12-24"
+commit = "96c266bd"
+package = "bf53f89a"
+evidence = "https://github.com/fes-system/fes/pull/1024"
+
+[[tested]]
+title = "Shantae"
+kind = "game"
+core_id = "mister.gameboy"
+board = "de25-nano"
+result = "starts"
+tested = "Ran at full speed with picture and sound, and took the pad."
+date = "2026-12-24"
+commit = "96c266bd"
+package = "bf53f89a"
+evidence = "https://github.com/fes-system/fes/pull/1024"
+
+[[tested]]
+title = "The Legend of Zelda: Link's Awakening"
+kind = "game"
+core_id = "mister.gameboy"
+board = "de25-nano"
+release = "USA, version 1.2"
+result = "starts"
+tested = "Ran into its opening scene with sound."
+date = "2026-12-26"
+package = "74489319"
+evidence = "https://github.com/fes-system/fes/pull/1283"
+
+[[tested]]
+title = "The Legend of Zelda: Link's Awakening DX"
+kind = "game"
+core_id = "mister.gameboy"
+board = "de25-nano"
+release = "USA, version 1.2"
+result = "starts"
+tested = "Ran into its opening scene in colour, with sound."
+date = "2026-12-26"
+package = "74489319"
+evidence = "https://github.com/fes-system/fes/pull/1283"

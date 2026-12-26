@@ -5,3 +5,58 @@ version = 1
 seed = true
 source = "Arcade-TaitoSystemSJ_MiSTer"
 cores = ["mister.taitosj"]
+
+[[tested]]
+title = "Elevator Action"
+kind = "game"
+core_id = "mister.taitosj"
+board = "de25-nano"
+result = "playable"
+tested = "Played on a real board with sound and no skipped frames."
+date = "2026-12-24"
+package = "81891dca"
+evidence = "https://github.com/fes-system/fes/pull/1039"
+
+[[tested]]
+title = "Jungle King"
+kind = "game"
+core_id = "mister.taitosj"
+board = "de25-nano"
+result = "playable"
+tested = "Played on a real board with sound and no skipped frames."
+date = "2026-12-24"
+package = "81891dca"
+evidence = "https://github.com/fes-system/fes/pull/1039"
+
+[[tested]]
+title = "Front Line"
+kind = "game"
+core_id = "mister.taitosj"
+board = "de25-nano"
+result = "playable"
+tested = "Played on a real board with sound and no skipped frames."
+date = "2026-12-24"
+package = "81891dca"
+evidence = "https://github.com/fes-system/fes/pull/1039"
+
+[[tested]]
+title = "Alpine Ski"
+kind = "game"
+core_id = "mister.taitosj"
+board = "de25-nano"
+result = "playable"
+tested = "Played on a real board with sound and no skipped frames."
+date = "2026-12-24"
+package = "81891dca"
+evidence = "https://github.com/fes-system/fes/pull/1039"
+
+[[tested]]
+title = "Space Cruiser"
+kind = "game"
+core_id = "mister.taitosj"
+board = "de25-nano"
+result = "playable"
+tested = "Played on a real board with sound and no skipped frames."
+date = "2026-12-24"
+package = "81891dca"
+evidence = "https://github.com/fes-system/fes/pull/1039"

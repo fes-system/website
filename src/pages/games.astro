@@ -1,0 +1,111 @@
+---
+import Base from "../layouts/Base.astro";
+import { boardLabel, kindLabel, RESULT_HELP, resultLabel, testedBySystem } from "../lib/site-data.mjs";
+
+const groups = testedBySystem();
+const total = groups.reduce((sum, group) => sum + group.entries.length, 0);
+const tone = (result) =>
+  result === "playable" ? "pill pill-ok" : result === "starts" ? "pill pill-dev" : "pill pill-hold";
+---
+<Base
+  title="Games tested · FES"
+  description="Games and software tested on FES: what was tested, on which board, how far the test went, and known problems."
+  path="/games/"
+>
+  <div class="wrap">
+    <header class="page-hero page-hero-compact">
+      <p class="kicker">Games tested</p>
+      <h1>What has been tested on real boards.</h1>
+      <p class="lede">
+        Each line is a recorded test on real hardware. Most tests are short,
+        so read how far each one went. A game that is not listed has no
+        recorded test, and it may still work.
+      </p>
+      <p class="muted">FES does not include these games. Some systems here are still in development and not in a catalog; the system's page says which.</p>
+    </header>
+
+    <section class="section section-tight">
+      <form class="filters" id="game-filters" hidden>
+        <label>
+          Search
+          <input type="search" name="q" placeholder="Game or system" />
+        </label>
+        <label>
+          System
+          <select name="system">
+            <option value="">Any system</option>
+            {groups.map(({ system }) => <option value={system.slug}>{system.name}</option>)}
+          </select>
+        </label>
+        <label>
+          Board
+          <select name="board">
+            <option value="">Any board</option>
+            <option value="de25-nano">DE25-Nano</option>
+            <option value="de10-nano">DE10-Nano</option>
+          </select>
+        </label>
+        <label>
+          Result
+          <select name="result">
+            <option value="">Any result</option>
+            {RESULT_HELP.map((item) => <option value={item.result}>{resultLabel(item.result)}</option>)}
+          </select>
+        </label>
+      </form>
+      <p class="muted" id="game-count" aria-live="polite">{total} tests</p>
+
+      {groups.map(({ system, entries }) => (
+        <section class="section section-tight" data-game-group id={system.slug}>
+          <h2><a href={`/cores/${system.slug}/`}>{system.name}</a></h2>
+          {(system.problems || []).map((problem) => <p><strong>Known issue:</strong> {problem}</p>)}
+          <div class="table-wrap stack-table">
+            <table class="games-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Result</th>
+                  <th class="nowrap">Board</th>
+                  <th class="nowrap">Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                {entries.map((entry) => (
+                  <tr
+                    data-game
+                    data-name={`${entry.title} ${system.name} ${entry.model || ""}`.toLowerCase()}
+                    data-system={system.slug}
+                    data-board={entry.board}
+                    data-result={entry.result}
+                  >
+                    <td data-label="Title">
+                      {entry.title}
+                      <div class="faint">{[kindLabel(entry.kind), entry.model, entry.release].filter(Boolean).join(" · ")}</div>
+                    </td>
+                    <td data-label="Result">
+                      <span class={tone(entry.result)}>{resultLabel(entry.result)}</span>
+                      {entry.tested && <div>{entry.tested}</div>}
+                      {entry.known_issues && <div><strong>Known issue:</strong> {entry.known_issues}</div>}
+                      <div><a href={entry.evidence} aria-label={`Test record for ${entry.title}`}>Record</a></div>
+                    </td>
+                    <td class="nowrap" data-label="Board">{boardLabel(entry.board)}</td>
+                    <td class="nowrap" data-label="Date">{entry.date}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))}
+    </section>
+
+    <section class="section labels-help">
+      <h2>What the results mean</h2>
+      <ul class="plain-list">
+        {RESULT_HELP.map((item) => <li><strong>{resultLabel(item.result)}.</strong> {item.text}</li>)}
+      </ul>
+      <p class="muted">A result is for the core build of that date. A newer build can behave differently.</p>
+    </section>
+  </div>
+  <script src="/games-filter.js" defer></script>
+</Base>

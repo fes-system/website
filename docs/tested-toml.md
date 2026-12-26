@@ -1,5 +1,8 @@
 # Tested software records
 
+These records make the [Games tested](https://fes-system.org/games/) page and
+the "Software tested" table on each system page.
+
 Each core keeps its own game and app test records. The website reads those
 files at build time and joins them to a system page by `core_id`.
 
@@ -37,7 +40,16 @@ Required fields: `title`, `kind`, `core_id`, `board`, `result`, `date`,
 - `date`: `YYYY-MM-DD`
 - `evidence`: an `https` link to the record
 
-Optional fields: `model`, `known_issues`, `core_version`, `commit`.
+Optional fields: `model`, `release`, `tested`, `known_issues`,
+`core_version`, `commit`, `package`.
+
+- `release`: the region or version of the game, such as `USA` or
+  `Europe, version 1.1`, when the record says it.
+- `tested`: one or two short sentences on how far the test went, such as
+  "Ran for 60 seconds with picture and sound. Only Start was pressed." The
+  website shows it under the result.
+- `commit`: the core repository's commit.
+- `package`: the first 8 or more digits of the id of the core package that ran.
 
 `known_issues` is only for something a player would notice today: what
 goes wrong, on which board, and a workaround if the source gives one.
@@ -60,6 +72,9 @@ Bad:
 ```toml
 known_issues = "The 8 November measurement run finished 969 frames. The issue was closed the same day."
 ```
+
+Keep one entry per title, release and board: when a newer test of the same
+title is recorded, replace the older entry.
 
 One repository can serve several models. List them in `cores`, and set
 `core_id` on each entry.

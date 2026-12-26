@@ -5,3 +5,14 @@ version = 1
 seed = true
 source = "Arcade-TimePilot_MiSTer"
 cores = ["mister.timepilot"]
+
+[[tested]]
+title = "Time Pilot"
+kind = "game"
+core_id = "mister.timepilot"
+board = "de25-nano"
+result = "playable"
+tested = "Five launches. Coin, Start and play worked, with sound."
+known_issues = "On DE25-Nano, scrolling can hitch now and then, because the game runs slightly faster than the 60 Hz display."
+date = "2026-12-23"
+evidence = "https://github.com/fes-system/fes/pull/974"

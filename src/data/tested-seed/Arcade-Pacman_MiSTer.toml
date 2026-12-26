@@ -5,3 +5,38 @@ version = 1
 seed = true
 source = "Arcade-Pacman_MiSTer"
 cores = ["mister.pacman"]
+
+[[tested]]
+title = "Puck Man"
+kind = "game"
+core_id = "mister.pacman"
+board = "de25-nano"
+release = "Japan"
+result = "playable"
+tested = "Played to a high score, which was kept over later launches."
+date = "2026-12-24"
+commit = "9319fed9"
+package = "54fad06f"
+evidence = "https://github.com/fes-system/fes/pull/1025"
+
+[[tested]]
+title = "Ms. Pac-Man"
+kind = "game"
+core_id = "mister.pacman"
+board = "de25-nano"
+result = "playable"
+tested = "Played for about 26 seconds at full speed. Sound was not tested."
+date = "2026-12-23"
+package = "fc2eba73"
+evidence = "https://github.com/fes-system/fes/pull/965"
+
+[[tested]]
+title = "Ponpoko"
+kind = "game"
+core_id = "mister.pacman"
+board = "de25-nano"
+result = "playable"
+tested = "Played for about 26 seconds at full speed. Sound was not tested."
+date = "2026-12-23"
+package = "fc2eba73"
+evidence = "https://github.com/fes-system/fes/pull/965"

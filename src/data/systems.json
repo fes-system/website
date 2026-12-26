@@ -581,6 +581,41 @@
       "familyLabel": "Arcade"
     },
     {
+      "slug": "pac-man",
+      "name": "Pac-Man",
+      "type": "arcade",
+      "summary": "Namco arcade hardware",
+      "cores": [
+        "mister.pacman"
+      ],
+      "origin": "MiSTer-compatible core",
+      "intro": "Namco released Pac-Man in arcades in 1980. The same hardware, with changes, ran Ms. Pac-Man and other games.",
+      "sources": [
+        {
+          "label": "Wikipedia, Pac-Man",
+          "href": "https://en.wikipedia.org/wiki/Pac-Man"
+        }
+      ],
+      "models": [
+        {
+          "core": "mister.pacman",
+          "name": "Pac-Man",
+          "detail": "Arcade hardware."
+        }
+      ],
+      "supply": "You supply the MRA file and your own ROM set.",
+      "media": "Arcade ROM sets.",
+      "problems": [],
+      "hardware": [
+        {
+          "core": "mister.pacman",
+          "board": "de25-nano"
+        }
+      ],
+      "familyId": "arcade",
+      "familyLabel": "Arcade"
+    },
+    {
       "slug": "pengo",
       "name": "Pengo",
       "type": "arcade",
@@ -639,6 +674,41 @@
       "hardware": [],
       "familyId": "arcade",
       "familyLabel": "Arcade"
+    },
+    {
+      "slug": "game-boy",
+      "name": "Game Boy",
+      "type": "console",
+      "summary": "Nintendo handheld",
+      "cores": [
+        "mister.gameboy"
+      ],
+      "origin": "MiSTer-compatible core",
+      "intro": "Nintendo released the Game Boy in Japan on 21 April 1989 and in North America that July. The Game Boy Color followed in 1998 and also played the earlier cartridges.",
+      "sources": [
+        {
+          "label": "Wikipedia, Game Boy",
+          "href": "https://en.wikipedia.org/wiki/Game_Boy"
+        }
+      ],
+      "models": [
+        {
+          "core": "mister.gameboy",
+          "name": "Game Boy",
+          "detail": "Game Boy and Game Boy Color cartridges."
+        }
+      ],
+      "supply": "You supply your own cartridge images.",
+      "media": "Game Boy and Game Boy Color cartridge images.",
+      "problems": [],
+      "hardware": [
+        {
+          "core": "mister.gameboy",
+          "board": "de25-nano"
+        }
+      ],
+      "familyId": "mister.gameboy",
+      "familyLabel": "Game Boy"
     },
     {
       "slug": "game-boy-advance",
@@ -957,9 +1027,11 @@
       ],
       "supply": "You supply your own cartridge images and the console boot files the game needs.",
       "media": "Nintendo 64 cartridge images.",
-      "problems": [],
+      "problems": [
+        "On DE25-Nano, the D-pad moves the stick. The analog stick, C Up, and C Right are not available."
+      ],
       "boardNotes": [
-        "DE25-Nano: seen running Super Mario 64.",
+        "DE25-Nano: 30 games have started on this board.",
         "DE10-Nano: no hardware run is recorded."
       ],
       "hardware": [
@@ -1099,6 +1171,7 @@
       "families": [
         "nes",
         "snes",
+        "mister.gameboy",
         "mister.gba",
         "mister.n64"
       ]

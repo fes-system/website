@@ -4,6 +4,7 @@
   <url><loc>https://fes-system.org/hardware/</loc></url>
   <url><loc>https://fes-system.org/cores/</loc></url>
   <url><loc>https://fes-system.org/cores/recent/</loc></url>
+  <url><loc>https://fes-system.org/games/</loc></url>
   <url><loc>https://fes-system.org/software/</loc></url>
   <url><loc>https://fes-system.org/install/</loc></url>
   <url><loc>https://fes-system.org/docs/</loc></url>
@@ -13,6 +14,7 @@
   <url><loc>https://fes-system.org/cores/colecovision/</loc></url>
   <url><loc>https://fes-system.org/cores/commodore-64/</loc></url>
   <url><loc>https://fes-system.org/cores/dreamcast/</loc></url>
+  <url><loc>https://fes-system.org/cores/game-boy/</loc></url>
   <url><loc>https://fes-system.org/cores/game-boy-advance/</loc></url>
   <url><loc>https://fes-system.org/cores/lady-bug/</loc></url>
   <url><loc>https://fes-system.org/cores/master-system/</loc></url>
@@ -21,6 +23,7 @@
   <url><loc>https://fes-system.org/cores/neo-geo/</loc></url>
   <url><loc>https://fes-system.org/cores/nes/</loc></url>
   <url><loc>https://fes-system.org/cores/nintendo-64/</loc></url>
+  <url><loc>https://fes-system.org/cores/pac-man/</loc></url>
   <url><loc>https://fes-system.org/cores/pc-286/</loc></url>
   <url><loc>https://fes-system.org/cores/pc-386/</loc></url>
   <url><loc>https://fes-system.org/cores/pc-engine/</loc></url>
