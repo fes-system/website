@@ -175,6 +175,115 @@
       "familyLabel": "Commodore 64"
     },
     {
+      "slug": "amiga",
+      "name": "Amiga",
+      "type": "home computer",
+      "summary": "A500, A500 Plus, A600, and A1200, PAL and NTSC",
+      "cores": [
+        "fes.amiga",
+        "fes.amiga-ntsc",
+        "fes.amiga-500plus",
+        "fes.amiga-500plus-ntsc",
+        "fes.amiga-600",
+        "fes.amiga-600-ntsc",
+        "fes.amiga-1200",
+        "fes.amiga-1200-ntsc"
+      ],
+      "origin": "Dedicated FES core",
+      "intro": "Commodore released the Amiga 500 in 1987. It used a Motorola 68000 processor with custom chips for graphics and four-channel sound, and it became the best-selling Amiga. The Amiga 500 Plus followed in 1991, and the Amiga 600 and the faster Amiga 1200 in 1992.",
+      "sources": [
+        {
+          "label": "Wikipedia, Amiga 500",
+          "href": "https://en.wikipedia.org/wiki/Amiga_500"
+        },
+        {
+          "label": "Wikipedia, Amiga 1200",
+          "href": "https://en.wikipedia.org/wiki/Amiga_1200"
+        }
+      ],
+      "models": [
+        {
+          "core": "fes.amiga",
+          "name": "Amiga 500",
+          "detail": "PAL. Kickstart 1.2 or 1.3."
+        },
+        {
+          "core": "fes.amiga-ntsc",
+          "name": "Amiga 500 NTSC",
+          "detail": "NTSC. Kickstart 1.2 or 1.3."
+        },
+        {
+          "core": "fes.amiga-500plus",
+          "name": "Amiga 500 Plus",
+          "detail": "PAL. Kickstart 2.04 or 3.1."
+        },
+        {
+          "core": "fes.amiga-500plus-ntsc",
+          "name": "Amiga 500 Plus NTSC",
+          "detail": "NTSC. Kickstart 2.04 or 3.1."
+        },
+        {
+          "core": "fes.amiga-600",
+          "name": "Amiga 600",
+          "detail": "PAL. Kickstart 2.05 or 3.1."
+        },
+        {
+          "core": "fes.amiga-600-ntsc",
+          "name": "Amiga 600 NTSC",
+          "detail": "NTSC. Kickstart 2.05 or 3.1."
+        },
+        {
+          "core": "fes.amiga-1200",
+          "name": "Amiga 1200",
+          "detail": "PAL. Kickstart 3.0 or 3.1."
+        },
+        {
+          "core": "fes.amiga-1200-ntsc",
+          "name": "Amiga 1200 NTSC",
+          "detail": "NTSC. Kickstart 3.0 or 3.1."
+        }
+      ],
+      "supply": "You supply the Kickstart ROM image and your own disk images.",
+      "media": "ADF floppy images and hard disk images.",
+      "problems": [],
+      "hardware": [
+        {
+          "core": "fes.amiga",
+          "board": "de25-nano"
+        },
+        {
+          "core": "fes.amiga-ntsc",
+          "board": "de25-nano"
+        },
+        {
+          "core": "fes.amiga-500plus",
+          "board": "de25-nano"
+        },
+        {
+          "core": "fes.amiga-500plus-ntsc",
+          "board": "de25-nano"
+        },
+        {
+          "core": "fes.amiga-600",
+          "board": "de25-nano"
+        },
+        {
+          "core": "fes.amiga-600-ntsc",
+          "board": "de25-nano"
+        },
+        {
+          "core": "fes.amiga-1200",
+          "board": "de25-nano"
+        },
+        {
+          "core": "fes.amiga-1200-ntsc",
+          "board": "de25-nano"
+        }
+      ],
+      "familyId": "fes.amiga",
+      "familyLabel": "Amiga"
+    },
+    {
       "slug": "atari-st",
       "name": "Atari ST",
       "type": "home computer",
@@ -816,6 +925,51 @@
       "familyLabel": "Dreamcast"
     },
     {
+      "slug": "amiga-cd32",
+      "name": "Amiga CD32",
+      "type": "console",
+      "summary": "Commodore CD console, PAL and NTSC",
+      "cores": [
+        "fes.amiga-cd32",
+        "fes.amiga-cd32-ntsc"
+      ],
+      "origin": "Dedicated FES core",
+      "intro": "Commodore released the Amiga CD32 in September 1993. It is a CD console built on the chips of the Amiga 1200.",
+      "sources": [
+        {
+          "label": "Wikipedia, Amiga CD32",
+          "href": "https://en.wikipedia.org/wiki/Amiga_CD32"
+        }
+      ],
+      "models": [
+        {
+          "core": "fes.amiga-cd32",
+          "name": "Amiga CD32",
+          "detail": "PAL."
+        },
+        {
+          "core": "fes.amiga-cd32-ntsc",
+          "name": "Amiga CD32 NTSC",
+          "detail": "NTSC."
+        }
+      ],
+      "supply": "You supply the Kickstart 3.1 and extended ROM images and your own disc images.",
+      "media": "CD32 disc images.",
+      "problems": [],
+      "hardware": [
+        {
+          "core": "fes.amiga-cd32",
+          "board": "de25-nano"
+        },
+        {
+          "core": "fes.amiga-cd32-ntsc",
+          "board": "de25-nano"
+        }
+      ],
+      "familyId": "fes.amiga-cd32",
+      "familyLabel": "Amiga CD32"
+    },
+    {
       "slug": "mega-drive",
       "name": "Mega Drive",
       "type": "console",
@@ -1126,7 +1280,8 @@
       "name": "Commodore",
       "type": "home computer",
       "families": [
-        "fes.c64"
+        "fes.c64",
+        "fes.amiga"
       ]
     },
     {
@@ -1186,6 +1341,14 @@
         "fes.sms",
         "fes.sg1000",
         "fes.dreamcast"
+      ]
+    },
+    {
+      "id": "commodore-consoles",
+      "name": "Commodore",
+      "type": "console",
+      "families": [
+        "fes.amiga-cd32"
       ]
     },
     {
