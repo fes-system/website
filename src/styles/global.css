@@ -510,6 +510,10 @@ td { color: #d7e0eb; }
   margin-bottom: 1rem;
 }
 .filters[hidden] { display: none; }
+[data-game][hidden], [data-game-group][hidden] { display: none !important; }
+.games-table { table-layout: fixed; }
+.games-table th:nth-child(1) { width: 28%; }
+.games-table th:nth-child(3), .games-table th:nth-child(4) { width: 8rem; }
 td.nowrap, th.nowrap { white-space: nowrap; }
 .filters label { display: grid; gap: 0.3rem; color: var(--muted); font-size: 0.92rem; }
 .filters input, .filters select {

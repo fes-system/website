@@ -34,6 +34,23 @@ export function resultLabel(result) {
   return result;
 }
 
+export const RESULT_HELP = [
+  { result: "playable", text: "Someone or a test script played it, and it worked." },
+  { result: "starts", text: "It started and ran. Nobody has recorded playing it yet." },
+  { result: "has-problems", text: "It runs, with a fault you would notice." },
+  { result: "does-not-work", text: "It does not run." },
+];
+
+/** Every tested title, grouped by system in the order of the systems page. */
+export function testedBySystem(systems = buildSystems()) {
+  return TYPE_GROUPS.flatMap((group) => systems.filter((system) => system.type === group.type))
+    .filter((system) => system.tested.length > 0)
+    .map((system) => ({
+      system,
+      entries: [...system.tested].sort((a, b) => a.title.localeCompare(b.title, "en") || a.board.localeCompare(b.board)),
+    }));
+}
+
 export function kindLabel(kind) {
   if (kind === "os") return "OS";
   return kind.charAt(0).toUpperCase() + kind.slice(1);

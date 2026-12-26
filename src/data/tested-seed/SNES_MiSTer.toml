@@ -5,3 +5,87 @@ version = 1
 seed = true
 source = "SNES_MiSTer"
 cores = ["mister.snes"]
+
+[[tested]]
+title = "Super Mario World"
+kind = "game"
+core_id = "mister.snes"
+board = "de25-nano"
+result = "starts"
+tested = "3 launches with the right picture and no black or broken frames."
+date = "2026-12-21"
+package = "665ae948"
+evidence = "https://github.com/fes-system/fes/pull/663#issuecomment-7918621862"
+
+[[tested]]
+title = "Donkey Kong Country"
+kind = "game"
+core_id = "mister.snes"
+board = "de25-nano"
+result = "starts"
+tested = "2 launches with the right picture and no black or broken frames."
+date = "2026-12-21"
+package = "665ae948"
+evidence = "https://github.com/fes-system/fes/pull/663#issuecomment-7918621862"
+
+[[tested]]
+title = "Contra III: The Alien Wars"
+kind = "game"
+core_id = "mister.snes"
+board = "de25-nano"
+result = "starts"
+tested = "2 launches with the right picture and no black or broken frames."
+date = "2026-12-21"
+package = "665ae948"
+evidence = "https://github.com/fes-system/fes/pull/663#issuecomment-7918621862"
+
+[[tested]]
+title = "Street Fighter II"
+kind = "game"
+core_id = "mister.snes"
+board = "de25-nano"
+result = "starts"
+tested = "1 launch with the right picture and no black or broken frames."
+date = "2026-12-21"
+package = "665ae948"
+evidence = "https://github.com/fes-system/fes/pull/663#issuecomment-7918621862"
+
+[[tested]]
+title = "Super Mario Kart"
+kind = "game"
+core_id = "mister.snes"
+board = "de25-nano"
+result = "starts"
+tested = "Started and kept moving on screen. Uses the DSP-1 chip."
+date = "2026-12-18"
+evidence = "https://github.com/fes-system/fes/pull/530"
+
+[[tested]]
+title = "Star Fox"
+kind = "game"
+core_id = "mister.snes"
+board = "de25-nano"
+result = "starts"
+tested = "Started and kept moving on screen. Uses the Super FX chip."
+date = "2026-12-18"
+evidence = "https://github.com/fes-system/fes/pull/530"
+
+[[tested]]
+title = "Super Mario RPG"
+kind = "game"
+core_id = "mister.snes"
+board = "de25-nano"
+result = "starts"
+tested = "Started and kept moving on screen. Uses the SA-1 chip."
+date = "2026-12-18"
+evidence = "https://github.com/fes-system/fes/pull/530"
+
+[[tested]]
+title = "Kirby Super Star"
+kind = "game"
+core_id = "mister.snes"
+board = "de25-nano"
+result = "starts"
+tested = "Started and kept moving on screen. Uses the SA-1 chip."
+date = "2026-12-18"
+evidence = "https://github.com/fes-system/fes/pull/530"

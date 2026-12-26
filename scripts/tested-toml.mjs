@@ -13,11 +13,14 @@ const ENTRY_KEYS = new Set([
   "core_id",
   "model",
   "board",
+  "release",
   "result",
+  "tested",
   "known_issues",
   "date",
   "core_version",
   "commit",
+  "package",
   "evidence",
 ]);
 
@@ -119,7 +122,15 @@ export function validateTestedFile(parsed, { sourceId, allowedCores } = {}) {
     if (entry.commit && !/^[0-9a-f]{7,40}$/i.test(String(entry.commit))) {
       errors.push(`${where}: commit must be a hex git id`);
     }
-    const stamp = `${entry.core_id}|${entry.board}|${entry.title}|${entry.date}|${entry.result}`;
+    if (entry.package && !/^[0-9a-f]{8,64}$/i.test(String(entry.package))) {
+      errors.push(`${where}: package must be 8 to 64 hex digits of the package id`);
+    }
+    for (const key of ["release", "tested"]) {
+      if (entry[key] !== undefined && (typeof entry[key] !== "string" || entry[key].trim() === "")) {
+        errors.push(`${where}: ${key} must be a non-empty string when present`);
+      }
+    }
+    const stamp = `${entry.core_id}|${entry.board}|${entry.title}|${entry.release ?? ""}|${entry.date}|${entry.result}`;
     if (seen.has(stamp)) errors.push(`${where}: duplicate of an earlier entry`);
     seen.add(stamp);
   });

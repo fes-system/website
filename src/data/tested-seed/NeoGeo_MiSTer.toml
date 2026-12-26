@@ -5,3 +5,72 @@ version = 1
 seed = true
 source = "NeoGeo_MiSTer"
 cores = ["mister.neogeo"]
+
+[[tested]]
+title = "Metal Slug"
+kind = "game"
+core_id = "mister.neogeo"
+board = "de25-nano"
+result = "starts"
+tested = "Ran for 10 minutes with no gap in the sound and no skipped frame."
+date = "2026-12-25"
+commit = "baa11b19"
+package = "c674c58b"
+evidence = "https://github.com/fes-system/fes/pull/1164"
+
+[[tested]]
+title = "Garou: Mark of the Wolves"
+kind = "game"
+core_id = "mister.neogeo"
+board = "de25-nano"
+result = "starts"
+tested = "Ran with the right picture and sound on two kits."
+date = "2026-12-25"
+commit = "baa11b19"
+package = "c674c58b"
+evidence = "https://github.com/fes-system/fes/pull/1164"
+
+[[tested]]
+title = "Pulstar"
+kind = "game"
+core_id = "mister.neogeo"
+board = "de25-nano"
+result = "starts"
+tested = "Ran with the right picture and sound on two kits."
+date = "2026-12-25"
+commit = "baa11b19"
+package = "c674c58b"
+evidence = "https://github.com/fes-system/fes/pull/1164"
+
+[[tested]]
+title = "The King of Fighters '95"
+kind = "game"
+core_id = "mister.neogeo"
+board = "de25-nano"
+result = "starts"
+tested = "Started from the library with picture and sound."
+date = "2026-12-20"
+package = "2f4effec"
+evidence = "https://github.com/fes-system/fes/pull/705#issuecomment-7891766047"
+
+[[tested]]
+title = "Sengoku 3"
+kind = "game"
+core_id = "mister.neogeo"
+board = "de25-nano"
+result = "starts"
+tested = "Started from the library with picture and sound."
+date = "2026-12-20"
+package = "2f4effec"
+evidence = "https://github.com/fes-system/fes/pull/705#issuecomment-7891766047"
+
+[[tested]]
+title = "Prehistoric Isle 2"
+kind = "game"
+core_id = "mister.neogeo"
+board = "de25-nano"
+result = "starts"
+tested = "Started from the library with picture and sound."
+date = "2026-12-20"
+package = "2f4effec"
+evidence = "https://github.com/fes-system/fes/pull/705#issuecomment-7891766047"

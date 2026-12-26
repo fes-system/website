@@ -334,6 +334,7 @@ async function writeSitemap(site) {
     "/hardware/",
     "/cores/",
     "/cores/recent/",
+    "/games/",
     "/software/",
     "/install/",
     "/docs/",

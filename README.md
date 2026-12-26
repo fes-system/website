@@ -44,7 +44,7 @@ setup.
 
 ## Media slots
 
-User-facing pages are Home, Hardware, Systems, Experience, Install & update,
+User-facing pages are Home, Hardware, Systems, Games, Experience, Install & update,
 and Docs. Home, hardware, and software pages include empty slots for real
 DE25-Nano photos and gameplay capture. Add those files under `public/` and
 replace the slot markup when the captures exist. Do not fill the slots with

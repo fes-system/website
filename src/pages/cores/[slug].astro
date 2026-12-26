@@ -111,6 +111,7 @@ const mixed = !system.misterOnly && system.cores.some(isMisterCore);
 
     <section class="section">
       <h2>Software tested</h2>
+      <p class="muted"><a href="/games/">Games tested on every system</a>, and what the results mean.</p>
       {system.tested.length === 0 ? (
         <p>No recorded game or app test yet.</p>
       ) : (
@@ -129,10 +130,11 @@ const mixed = !system.misterOnly && system.cores.some(isMisterCore);
                 <tr>
                   <td data-label="Title">
                     {entry.title}
-                    <div class="faint">{kindLabel(entry.kind)}{entry.model ? ` · ${entry.model}` : ""}</div>
+                    <div class="faint">{[kindLabel(entry.kind), entry.model, entry.release].filter(Boolean).join(" · ")}</div>
                   </td>
                   <td data-label="Result">
                     {resultLabel(entry.result)}
+                    {entry.tested && <div class="faint">{entry.tested}</div>}
                     <div><a href={entry.evidence}>Record</a></div>
                   </td>
                   <td class="nowrap" data-label="Board">{boardLabel(entry.board)}</td>
