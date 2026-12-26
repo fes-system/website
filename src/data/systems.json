@@ -1027,9 +1027,11 @@
       ],
       "supply": "You supply your own cartridge images and the console boot files the game needs.",
       "media": "Nintendo 64 cartridge images.",
-      "problems": [],
+      "problems": [
+        "On DE25-Nano, the D-pad moves the stick. The analog stick, C Up, and C Right are not available."
+      ],
       "boardNotes": [
-        "DE25-Nano: seen running Super Mario 64.",
+        "DE25-Nano: 30 games have started on a kit.",
         "DE10-Nano: no hardware run is recorded."
       ],
       "hardware": [

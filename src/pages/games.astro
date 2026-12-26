@@ -58,6 +58,7 @@ const tone = (result) =>
       {groups.map(({ system, entries }) => (
         <section class="section section-tight" data-game-group id={system.slug}>
           <h2><a href={`/cores/${system.slug}/`}>{system.name}</a></h2>
+          {(system.problems || []).map((problem) => <p><strong>Known issue:</strong> {problem}</p>)}
           <div class="table-wrap stack-table">
             <table class="games-table">
               <thead>
