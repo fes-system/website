@@ -53,7 +53,7 @@
           "detail": "1991 Spectrum clone with TR-DOS disks."
         }
       ],
-      "supply": "Kit software includes the Amstrad-permitted 48K, 128K, and +3 ROMs. The Pentagon ROM is not included, so you supply that image. You also supply your own tapes, snapshots, and disks.",
+      "supply": "FES includes the Amstrad-permitted 48K, 128K, and +3 ROMs. The Pentagon ROM is not included, so you supply that image. You also supply your own tapes, snapshots, and disks.",
       "media": "Tape, snapshots, +3 disks, and Pentagon TR-DOS disks.",
       "problems": [],
       "hardware": [],
@@ -197,7 +197,7 @@
           "detail": "520ST-class machine."
         }
       ],
-      "supply": "Kit software includes EmuTOS. TOS 1.04 is not included, so supply that ROM if you want it. You also supply your own disk images.",
+      "supply": "FES includes EmuTOS. TOS 1.04 is not included, so supply that ROM if you want it. You also supply your own disk images.",
       "media": "ST disk images.",
       "problems": [],
       "hardware": [],
@@ -259,7 +259,7 @@
           "detail": "DOS machine with a floppy drive."
         }
       ],
-      "supply": "Kit software includes a FreeDOS boot disk. You supply your own game disks.",
+      "supply": "FES includes a FreeDOS boot disk. You supply your own game disks.",
       "media": "Floppy disk images.",
       "problems": [],
       "hardware": [],
@@ -1070,7 +1070,7 @@
       "media": "Cartridge, cassette, and disk images.",
       "problems": [],
       "boardNotes": [
-        "DE25-Nano: the machine has been launched on a kit.",
+        "DE25-Nano: the machine has been launched on the board.",
         "DE10-Nano: no hardware run is recorded."
       ],
       "hardware": [

@@ -16,6 +16,14 @@ comment what was checked and what is left. `lane:deano` keeps Lander off a PR.
   links.
 - **HIL:** N/A.
 
+## Words on the site
+
+The site is for people who play games. Do not call the hardware a "kit": that
+is our development word. Write "your FES" for the running machine, "board" for
+the DE25-Nano or DE10-Nano itself, and "FES software" for what the developer
+docs call kit software. This covers the text in `src/data/` that pages show,
+such as `boardNotes`, `supply` and a game's `tested` line.
+
 ## What a merge does
 
 **A merge to `main` puts the site live** on https://fes-system.org within a few

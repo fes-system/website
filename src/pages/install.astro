@@ -9,11 +9,11 @@ import Base from "../layouts/Base.astro";
   <div class="wrap">
     <header class="page-hero">
       <p class="kicker">Install &amp; update</p>
-      <h1>Get a card ready, then keep the kit current.</h1>
+      <h1>Get a card ready, then keep your FES current.</h1>
       <p class="lede">
         FES lives on a microSD card. Once the card is in the board, first
         run walks you through controllers, network, and the first online
-        update. After that, cores, kit software, and the operating system
+        update. After that, cores, the FES software, and the operating system
         can update on their own.
       </p>
       <div class="cta-row">
@@ -29,14 +29,14 @@ import Base from "../layouts/Base.astro";
         <p class="kicker">Before you start</p>
         <h2>What you need</h2>
         <p class="muted">
-          The same kit list as the
+          The same list as the
           <a href="/hardware/">hardware page</a>, plus a card you can write.
         </p>
       </div>
       <div class="grid-3">
         <article class="card">
           <h3>DE25-Nano or DE10-Nano</h3>
-          <p>DE25-Nano is the primary board. DE10-Nano is supported if that is the kit you already have.</p>
+          <p>DE25-Nano is the primary board. DE10-Nano is supported if that is the board you already have.</p>
         </article>
         <article class="card">
           <h3>microSD card</h3>
@@ -121,7 +121,7 @@ import Base from "../layouts/Base.astro";
           <p>
             This page will list the download for each board, how to write
             the image to a microSD card, and how to put that card in the
-            kit. Until then, skip any unofficial image that is not from
+            board. Until then, skip any unofficial image that is not from
             the FES project.
           </p>
         </article>
@@ -134,7 +134,7 @@ import Base from "../layouts/Base.astro";
         <h2>Power on and follow the TV</h2>
         <p class="muted">
           Insert the card, connect HDMI, Ethernet, and power, then turn
-          the kit on. A new card opens setup on the TV. You can skip setup
+          your FES on. A new card opens setup on the TV. You can skip setup
           and finish later from Settings.
         </p>
       </div>
@@ -148,13 +148,13 @@ import Base from "../layouts/Base.astro";
         <li>
           <div>
             <h3>Network</h3>
-            <p class="muted">If the kit has no address yet, wait for the wired network or continue offline. When available, you can set a static IP. Catalog installs and the first update need a network.</p>
+            <p class="muted">If your FES has no address yet, wait for the wired network or continue offline. When available, you can set a static IP. Catalog installs and the first update need a network.</p>
           </div>
         </li>
         <li>
           <div>
             <h3>First online update</h3>
-            <p class="muted">With a network, setup grows the data space to fill the card, then pulls the latest kit software, operating system, and installed cores. This is the pass that brings a freshly written card up to date.</p>
+            <p class="muted">With a network, setup grows the data space to fill the card, then pulls the latest FES software, operating system, and installed cores. This is the pass that brings a freshly written card up to date.</p>
           </div>
         </li>
         <li>
@@ -180,11 +180,11 @@ import Base from "../layouts/Base.astro";
     <section class="section" id="updating">
       <div class="section-head">
         <p class="kicker">Updating later</p>
-        <h2>Cores, kit software, and the OS update on their own</h2>
+        <h2>Cores, FES software, and the OS update on their own</h2>
         <p class="muted">
           You do not rewrite the card for ordinary updates. Open the
           catalog or the update menu on the TV, and FES fetches what is
-          newer for that kit.
+          newer for your board.
         </p>
       </div>
       <div class="grid-3">
@@ -199,10 +199,10 @@ import Base from "../layouts/Base.astro";
         </article>
         <article class="card">
           <div class="label">Living-room software</div>
-          <h3>Kit software</h3>
+          <h3>FES software</h3>
           <p>
-            Tenfoot, the library tools, and the kit services can update
-            without a new system image. The kit waits until play has
+            Tenfoot, the library tools, and the services behind them can update
+            without a new system image. Your FES waits until play has
             stopped, then switches to the new software.
           </p>
         </article>
@@ -228,8 +228,8 @@ import Base from "../layouts/Base.astro";
           <h3>Automatic fallback</h3>
           <p>
             If a new operating system does not start cleanly, FES goes
-            back to the last working version on its own. If new kit
-            software fails to come up, the kit can return to the previous
+            back to the last working version on its own. If new FES
+            software fails to come up, your FES can return to the previous
             working copy. A core that fails to install leaves the last
             working machine in place.
           </p>
@@ -241,7 +241,7 @@ import Base from "../layouts/Base.astro";
         <article class="card">
           <h3>When to re-flash a card</h3>
           <p>
-            Re-flash when the kit will not boot at all, even after that
+            Re-flash when your FES will not boot at all, even after that
             fallback: a blank screen, no Tenfoot, or a card that another
             computer cannot read. Writing a fresh image replaces the
             system on the card.
