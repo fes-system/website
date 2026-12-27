@@ -1182,7 +1182,7 @@
       "supply": "You supply your own cartridge images and the console boot files the game needs.",
       "media": "Nintendo 64 cartridge images.",
       "problems": [
-        "On DE25-Nano, the D-pad moves the stick. The analog stick, C Up, and C Right are not available."
+        "On DE25-Nano, games that use the N64 stick need a controller with an analog stick. The D-pad does not move the N64 stick."
       ],
       "boardNotes": [
         "DE25-Nano: 30 games have started on this board.",
