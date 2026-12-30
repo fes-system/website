@@ -572,12 +572,12 @@
       "slug": "colecovision",
       "name": "ColecoVision",
       "type": "console",
-      "summary": "Cartridge console",
+      "summary": "Cartridge console that also plays SG-1000 games",
       "cores": [
-        "fes.coleco"
+        "mister.colecovision"
       ],
-      "origin": "Dedicated FES core",
-      "intro": "Coleco released the ColecoVision in August 1982. It used a Z80A processor, a TMS9928A video chip, and an SN76489 sound chip, and it was known for arcade-style cartridge games.",
+      "origin": "MiSTer-compatible core",
+      "intro": "Coleco released the ColecoVision in August 1982. It used a Z80A processor, a TMS9928A video chip, and an SN76489 sound chip, and it was known for arcade-style cartridge games. This core also plays SG-1000 cartridges.",
       "sources": [
         {
           "label": "Wikipedia, ColecoVision",
@@ -586,16 +586,21 @@
       ],
       "models": [
         {
-          "core": "fes.coleco",
+          "core": "mister.colecovision",
           "name": "ColecoVision",
-          "detail": "Cartridge console."
+          "detail": "ColecoVision cartridges, and SG-1000 cartridges."
         }
       ],
-      "supply": "You supply a ColecoVision BIOS and your own cartridge images.",
-      "media": "Cartridge images.",
+      "supply": "You supply your own 8 KiB ColecoVision BIOS and cartridge images. SG-1000 cartridges need no BIOS. FES includes neither the BIOS nor the games. Many ColecoVision games ask for a skill level on the controller keypad at the start. A pad with sticks can press those keys.",
+      "media": "ColecoVision cartridges (.col, .bin, .rom) and SG-1000 cartridges (.sg).",
       "problems": [],
-      "hardware": [],
-      "familyId": "fes.coleco",
+      "hardware": [
+        {
+          "core": "mister.colecovision",
+          "board": "de25-nano"
+        }
+      ],
+      "familyId": "coleco",
       "familyLabel": "ColecoVision"
     },
     {
@@ -1444,7 +1449,7 @@
       "name": "Coleco",
       "type": "console",
       "families": [
-        "fes.coleco"
+        "coleco"
       ]
     },
     {

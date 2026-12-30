@@ -121,7 +121,7 @@ These copies are seed data. Move each one to the core home, drop
 | `fes-c64.toml` | `fes-system/fes` `sources/misteross/cores/fes-c64/fes/tested.toml` |
 | `fes-atari-st.toml` | `fes-system/fes` `sources/misteross/cores/fes-atari-st/fes/tested.toml` |
 | `fes-apple2.toml` | `fes-system/fes` `sources/misteross/cores/fes-apple2/fes/tested.toml` |
-| `fes-coleco.toml` | `fes-system/fes` `sources/misteross/cores/fes-coleco/fes/tested.toml` |
+| `ColecoVision_MiSTer.toml` | `fes-system/ColecoVision_MiSTer` `fes/tested.toml` |
 | `fes-pong.toml` | `fes-system/fes` `sources/misteross/cores/fes-pong/fes/tested.toml` |
 | `fes-pcxt.toml` | `fes-system/fes` `sources/misteross/cores/fes-pcxt/fes/tested.toml` |
 | `fes-pc286.toml` | `fes-system/fes` `sources/misteross/cores/fes-pc286/fes/tested.toml` |
