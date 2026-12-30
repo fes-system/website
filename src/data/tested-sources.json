@@ -349,6 +349,8 @@
         "fes.amiga-1200-030-fpu-ntsc",
         "fes.amiga-4000",
         "fes.amiga-4000-ntsc",
+        "fes.amiga-4000-fast",
+        "fes.amiga-4000-fast-ntsc",
         "fes.amiga-cd32",
         "fes.amiga-cd32-ntsc"
       ]
