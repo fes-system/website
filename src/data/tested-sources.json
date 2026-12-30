@@ -77,16 +77,13 @@
       ]
     },
     {
-      "id": "fes-coleco",
-      "kind": "in-tree-family",
-      "repo": "fes-system/fes",
-      "branch": "main",
-      "path": "sources/misteross/cores/fes-coleco/fes/tested.toml",
-      "familyRepo": "fes-system/fes-coleco",
-      "familyPath": "fes/tested.toml",
-      "assemblySafePath": "cores/fes-coleco/fes/tested.toml",
+      "id": "ColecoVision_MiSTer",
+      "kind": "mister-fork",
+      "repo": "fes-system/ColecoVision_MiSTer",
+      "branch": "fes",
+      "path": "fes/tested.toml",
       "cores": [
-        "fes.coleco"
+        "mister.colecovision"
       ]
     },
     {

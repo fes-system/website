@@ -1,0 +1,128 @@
+# SEED DATA for the FES website.
+# A tested.toml in the core's own repository overrides this file.
+# Move this file to: fes-system/ColecoVision_MiSTer fes/tested.toml
+version = 1
+seed = true
+source = "ColecoVision_MiSTer"
+cores = ["mister.colecovision"]
+
+[[tested]]
+title = "Donkey Kong"
+kind = "game"
+core_id = "mister.colecovision"
+board = "de25-nano"
+result = "playable"
+tested = "Showed its skill menu, started on a pad press, and ran the first level with sound. The pad answered in play."
+date = "2026-12-28"
+commit = "805009d0"
+package = "169acc2a"
+evidence = "https://github.com/fes-system/fes/pull/1492"
+
+[[tested]]
+title = "Frogger"
+kind = "game"
+core_id = "mister.colecovision"
+board = "de25-nano"
+result = "playable"
+tested = "Answered the pad in play."
+date = "2026-12-28"
+commit = "805009d0"
+package = "169acc2a"
+evidence = "https://github.com/fes-system/fes/pull/1492"
+
+[[tested]]
+title = "Pitfall II"
+kind = "game"
+core_id = "mister.colecovision"
+board = "de25-nano"
+result = "playable"
+tested = "Answered the pad in play."
+date = "2026-12-28"
+commit = "805009d0"
+package = "169acc2a"
+evidence = "https://github.com/fes-system/fes/pull/1492"
+
+[[tested]]
+title = "Smurf"
+kind = "game"
+core_id = "mister.colecovision"
+board = "de25-nano"
+result = "playable"
+tested = "Answered the pad in play."
+date = "2026-12-28"
+commit = "805009d0"
+package = "169acc2a"
+evidence = "https://github.com/fes-system/fes/pull/1492"
+
+[[tested]]
+title = "Boulder Dash"
+kind = "game"
+core_id = "mister.colecovision"
+board = "de25-nano"
+result = "playable"
+tested = "Answered the pad in play."
+known_issues = "On DE25-Nano, Boulder Dash took the # key only when it was held for about a second and a half. A short tap did not register."
+date = "2026-12-28"
+commit = "805009d0"
+package = "169acc2a"
+evidence = "https://github.com/fes-system/fes/pull/1492"
+
+[[tested]]
+title = "H.E.R.O."
+kind = "game"
+core_id = "mister.colecovision"
+board = "de25-nano"
+result = "playable"
+tested = "Answered the pad in play."
+date = "2026-12-28"
+commit = "805009d0"
+package = "169acc2a"
+evidence = "https://github.com/fes-system/fes/pull/1492"
+
+[[tested]]
+title = "Zaxxon"
+kind = "game"
+core_id = "mister.colecovision"
+board = "de25-nano"
+result = "starts"
+tested = "Ran a level. Moving was not tried."
+date = "2026-12-28"
+commit = "805009d0"
+package = "169acc2a"
+evidence = "https://github.com/fes-system/fes/pull/1492"
+
+[[tested]]
+title = "Lady Bug"
+kind = "game"
+core_id = "mister.colecovision"
+board = "de25-nano"
+result = "starts"
+tested = "Ran a level. Moving was not tried."
+date = "2026-12-28"
+commit = "805009d0"
+package = "169acc2a"
+evidence = "https://github.com/fes-system/fes/pull/1492"
+
+[[tested]]
+title = "Montezuma's Revenge"
+kind = "game"
+core_id = "mister.colecovision"
+board = "de25-nano"
+result = "starts"
+tested = "Ran a level. Moving was not tried."
+date = "2026-12-28"
+commit = "805009d0"
+package = "169acc2a"
+evidence = "https://github.com/fes-system/fes/pull/1492"
+
+[[tested]]
+title = "Spy Hunter"
+kind = "game"
+core_id = "mister.colecovision"
+board = "de25-nano"
+result = "starts"
+tested = "Ran a level. Moving was not tried."
+date = "2026-12-28"
+commit = "805009d0"
+package = "169acc2a"
+evidence = "https://github.com/fes-system/fes/pull/1492"
