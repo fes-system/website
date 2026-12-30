@@ -178,7 +178,7 @@
       "slug": "amiga",
       "name": "Amiga",
       "type": "home computer",
-      "summary": "A500, A500 Plus, A600, A1200 with an optional 68030 and FPU, and A4000",
+      "summary": "A500, A500 Plus, A600, A1200 with an optional 68030 and FPU, and A4000 with a 68030 or our own faster processor",
       "cores": [
         "fes.amiga",
         "fes.amiga-ntsc",
@@ -193,7 +193,9 @@
         "fes.amiga-1200-030-fpu",
         "fes.amiga-1200-030-fpu-ntsc",
         "fes.amiga-4000",
-        "fes.amiga-4000-ntsc"
+        "fes.amiga-4000-ntsc",
+        "fes.amiga-4000-fast",
+        "fes.amiga-4000-fast-ntsc"
       ],
       "origin": "Dedicated FES core",
       "intro": "Commodore released the Amiga 500 in 1987. It used a Motorola 68000 processor with custom chips for graphics and four-channel sound, and it became the best-selling Amiga. The Amiga 500 Plus followed in 1991, and the Amiga 600, the faster Amiga 1200 and the Amiga 4000 in 1992.",
@@ -281,6 +283,16 @@
           "core": "fes.amiga-4000-ntsc",
           "name": "Amiga 4000 with 68030 NTSC",
           "detail": "NTSC. The same machine."
+        },
+        {
+          "core": "fes.amiga-4000-fast",
+          "name": "Amiga 4000 with fast 680x0",
+          "detail": "PAL. The same machine with a processor of our own design at 170 MHz, which runs programs for a 68040 with its FPU. Kickstart 3.1 for the A4000. A hard disk should have Commodore's 68040.library."
+        },
+        {
+          "core": "fes.amiga-4000-fast-ntsc",
+          "name": "Amiga 4000 with fast 680x0 NTSC",
+          "detail": "NTSC. The same machine at 172 MHz."
         }
       ],
       "supply": "You supply the Kickstart ROM image and your own disk images.",
@@ -341,6 +353,14 @@
         },
         {
           "core": "fes.amiga-4000-ntsc",
+          "board": "de25-nano"
+        },
+        {
+          "core": "fes.amiga-4000-fast",
+          "board": "de25-nano"
+        },
+        {
+          "core": "fes.amiga-4000-fast-ntsc",
           "board": "de25-nano"
         }
       ],
