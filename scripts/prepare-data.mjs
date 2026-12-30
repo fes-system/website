@@ -7,13 +7,16 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { parseTestedToml, validateTestedFile } from "./tested-toml.mjs";
+import { buildSystems } from "../src/lib/site-data.mjs";
 
 const root = path.resolve(".");
 const offline = process.env.FES_OFFLINE === "1";
+const saveSnapshots = process.argv.includes("--save-snapshots");
 const catalogTimeoutMs = 15000;
 
 const catalogs = {
   stable: process.env.FES_CATALOG_STABLE || "https://catalog.fes-system.org/v2/stable/index.json",
+  experimental: process.env.FES_CATALOG_EXPERIMENTAL || "https://catalog.fes-system.org/v2/experimental-cores/index.json",
   nightly: process.env.FES_CATALOG_NIGHTLY || "https://catalog.fes-system.org/v2/nightly/index.json",
 };
 
@@ -29,6 +32,26 @@ async function main() {
   const sources = JSON.parse(await readFile(path.join(root, "src/data/tested-sources.json"), "utf8")).sources;
   const stable = await loadCatalog("stable");
   const nightly = await loadCatalog("nightly");
+  const experimental = await loadCatalog("experimental");
+  if (saveSnapshots) {
+    const loaded = { stable, nightly, experimental };
+    for (const [channel, catalog] of Object.entries(loaded)) {
+      if (catalog.origin !== "live") {
+        throw new Error("Cannot refresh snapshots: " + channel + " catalog was not fetched");
+      }
+    }
+    for (const [channel, catalog] of Object.entries(loaded)) {
+      const data = { ...catalog.data };
+      for (const key of ["kit_software", "os_images", "rooms", "themes"]) {
+        if (key in data) data[key] = [];
+      }
+      delete data.firmware;
+      delete data.starter_games;
+      await writeFile(path.join(root, "src/data/snapshots", channel + ".json"), JSON.stringify(data));
+    }
+    console.log("Saved the stable, nightly and experimental catalog snapshots.");
+    return;
+  }
   const tested = [];
 
   for (const source of sources) {
@@ -49,8 +72,9 @@ async function main() {
     catalogs: {
       stable: summarizeCatalog(stable),
       nightly: summarizeCatalog(nightly),
+      experimental: summarizeCatalog(experimental),
     },
-    cores: indexCores(stable.data, nightly.data),
+    cores: indexCores(stable.data, nightly.data, experimental.data),
     tested,
     report,
   };
@@ -70,8 +94,9 @@ async function main() {
   await writeSitemap(site);
 
   const problems = report.tested.filter((row) => row.origin !== "core-repo" && row.origin !== "seed");
-  console.log(`Catalog stable: ${report.catalogs.stable.origin} (${report.catalogs.stable.publishedAt})`);
-  console.log(`Catalog nightly: ${report.catalogs.nightly.origin} (${report.catalogs.nightly.publishedAt})`);
+  for (const channel of ["stable", "nightly", "experimental"]) {
+    console.log("Catalog " + channel + ": " + report.catalogs[channel].origin + " (" + report.catalogs[channel].publishedAt + ")");
+  }
   for (const row of report.tested) {
     console.log(`tested ${row.id}: ${row.origin} (${row.entries} entries)${row.detail ? " — " + row.detail : ""}`);
   }
@@ -85,8 +110,9 @@ async function main() {
 
 async function loadCatalog(channel) {
   const snapshotPath = path.join(root, "src/data/snapshots", `${channel}.json`);
-  const snapshot = JSON.parse(await readFile(snapshotPath, "utf8"));
+  const readSnapshot = async () => JSON.parse(await readFile(snapshotPath, "utf8"));
   if (offline) {
+    const snapshot = await readSnapshot();
     report.catalogs[channel] = {
       origin: "snapshot",
       publishedAt: snapshot.published_at,
@@ -104,6 +130,7 @@ async function loadCatalog(channel) {
     };
     return { data, origin: "live" };
   } catch (error) {
+    const snapshot = await readSnapshot();
     report.catalogs[channel] = {
       origin: "snapshot",
       publishedAt: snapshot.published_at,
@@ -117,6 +144,9 @@ async function loadCatalog(channel) {
 function validateCatalog(data, channel) {
   if (!data || !Array.isArray(data.cores) || !data.published_at) {
     throw new Error(`${channel} catalog is missing cores or published_at`);
+  }
+  if (data.channel && data.channel !== channel) {
+    throw new Error(channel + " catalog contains the " + data.channel + " channel");
   }
   for (const core of data.cores) {
     if (!core.core_id || !core.compatibility?.platform) {
@@ -133,12 +163,31 @@ function summarizeCatalog(loaded) {
   };
 }
 
-function indexCores(stable, nightly) {
+function indexCores(stable, nightly, experimental) {
   const map = new Map();
+  const platformBoards = { de25_nano: "de25-nano", de10_nano: "de10-nano" };
   const add = (catalog, channel) => {
     for (const core of catalog.cores) {
-      const board = core.compatibility.platform === "de25_nano" ? "de25-nano" : "de10-nano";
-      const key = `${core.core_id}::${board}`;
+      const board = platformBoards[core.compatibility.platform];
+      if (!board) {
+        console.warn("Skipping " + core.core_id + ": unknown platform " + core.compatibility.platform);
+        continue;
+      }
+      const key = core.core_id + "::" + board;
+      const entry = {
+        version: core.version,
+        standing: core.standing,
+        label: core.label,
+        description: core.description,
+        presentation: core.presentation || {},
+        media: core.media_profile || {},
+        releaseScope: core.release_scope || null,
+      };
+      // Experimental builds do not change what the stable or nightly build offers.
+      if (channel === "experimental" && map.has(key)) {
+        map.get(key).experimental = entry;
+        continue;
+      }
       const row = map.get(key) || {
         coreId: core.core_id,
         board,
@@ -152,14 +201,9 @@ function indexCores(stable, nightly) {
         media: core.media_profile || {},
         stable: null,
         nightly: null,
+        experimental: null,
       };
-      row[channel] = {
-        version: core.version,
-        standing: core.standing,
-        label: core.label,
-        description: core.description,
-        presentation: core.presentation || {},
-      };
+      row[channel] = entry;
       if (core.label) row.label = core.label;
       if (core.presentation && Object.keys(core.presentation).length) {
         row.presentation = { ...row.presentation, ...core.presentation };
@@ -169,6 +213,7 @@ function indexCores(stable, nightly) {
   };
   add(stable, "stable");
   add(nightly, "nightly");
+  add(experimental, "experimental");
   return [...map.values()];
 }
 
@@ -205,6 +250,16 @@ async function loadTested(source) {
         }
       }
       return { origin: "empty", detail: remote.detail, entries: [] };
+    }
+  }
+
+  if (offline) {
+    const snapshot = await readOptional(snapshotPath);
+    if (snapshot) {
+      const parsed = readValidated(snapshot, source, { allowSeed: false });
+      if (parsed.ok) {
+        return { origin: "snapshot", detail: "offline build; using committed snapshot", entries: parsed.entries };
+      }
     }
   }
 
@@ -323,12 +378,7 @@ async function fetchJson(url) {
 
 async function writeSitemap(site) {
   const editorial = JSON.parse(await readFile(path.join(root, "src/data/systems.json"), "utf8"));
-  const slugs = new Set(editorial.systems.map((system) => system.slug));
-  const known = new Set(editorial.systems.flatMap((system) => system.cores));
-  for (const core of site.cores) {
-    if (core.coreClass === "utility") continue;
-    if (!known.has(core.coreId)) slugs.add(core.coreId.replaceAll(".", "-"));
-  }
+  const slugs = new Set(buildSystems(site, editorial).map((system) => system.slug));
   const urls = [
     "/",
     "/hardware/",

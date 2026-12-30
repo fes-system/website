@@ -298,72 +298,7 @@
       "supply": "You supply the Kickstart ROM image and your own disk images.",
       "media": "ADF floppy images and hard disk images.",
       "problems": [],
-      "hardware": [
-        {
-          "core": "fes.amiga",
-          "board": "de25-nano"
-        },
-        {
-          "core": "fes.amiga-ntsc",
-          "board": "de25-nano"
-        },
-        {
-          "core": "fes.amiga-500plus",
-          "board": "de25-nano"
-        },
-        {
-          "core": "fes.amiga-500plus-ntsc",
-          "board": "de25-nano"
-        },
-        {
-          "core": "fes.amiga-600",
-          "board": "de25-nano"
-        },
-        {
-          "core": "fes.amiga-600-ntsc",
-          "board": "de25-nano"
-        },
-        {
-          "core": "fes.amiga-1200",
-          "board": "de25-nano"
-        },
-        {
-          "core": "fes.amiga-1200-ntsc",
-          "board": "de25-nano"
-        },
-        {
-          "core": "fes.amiga-1200-030",
-          "board": "de25-nano"
-        },
-        {
-          "core": "fes.amiga-1200-030-ntsc",
-          "board": "de25-nano"
-        },
-        {
-          "core": "fes.amiga-1200-030-fpu",
-          "board": "de25-nano"
-        },
-        {
-          "core": "fes.amiga-1200-030-fpu-ntsc",
-          "board": "de25-nano"
-        },
-        {
-          "core": "fes.amiga-4000",
-          "board": "de25-nano"
-        },
-        {
-          "core": "fes.amiga-4000-ntsc",
-          "board": "de25-nano"
-        },
-        {
-          "core": "fes.amiga-4000-fast",
-          "board": "de25-nano"
-        },
-        {
-          "core": "fes.amiga-4000-fast-ntsc",
-          "board": "de25-nano"
-        }
-      ],
+      "hardware": [],
       "familyId": "fes.amiga",
       "familyLabel": "Amiga"
     },
@@ -396,38 +331,6 @@
       "hardware": [],
       "familyId": "fes.atari-st",
       "familyLabel": "Atari ST"
-    },
-    {
-      "slug": "apple-ii",
-      "name": "Apple II",
-      "type": "home computer",
-      "summary": "Disk-based Apple II",
-      "cores": [
-        "fes.apple2"
-      ],
-      "origin": "Dedicated FES core",
-      "intro": "Apple released the Apple II in 1977. It used a MOS 6502 processor and became one of the early mass-market home computers, with colour graphics and a large software library.",
-      "sources": [
-        {
-          "label": "Wikipedia, Apple II",
-          "href": "https://en.wikipedia.org/wiki/Apple_II_(original)"
-        }
-      ],
-      "models": [
-        {
-          "core": "fes.apple2",
-          "name": "Apple II",
-          "detail": "Apple II+ class machine with a Disk II drive."
-        }
-      ],
-      "supply": "The catalog package links a firmware image. You supply your own disk images. Disk writes are not supported.",
-      "media": "Disk images.",
-      "problems": [
-        "Disk writes are not supported."
-      ],
-      "hardware": [],
-      "familyId": "fes.apple2",
-      "familyLabel": "Apple II"
     },
     {
       "slug": "pc-xt",
@@ -513,7 +416,7 @@
         {
           "core": "fes.pc386",
           "name": "PC 386",
-          "detail": "386-class AT with VGA, sound, and a hard disk. DE25 packages include 486SX and 486DX builds."
+          "detail": "386-class AT with VGA, sound, and a hard disk. The DE25-Nano stable and nightly versions run as a 486SX."
         }
       ],
       "supply": "You supply your own hard-disk images, DOS or Windows, and game files.",
@@ -579,12 +482,7 @@
       "supply": "You supply your own cartridge images.",
       "media": "NES cartridge images.",
       "problems": [],
-      "hardware": [
-        {
-          "core": "mister.nes",
-          "board": "de10-nano"
-        }
-      ],
+      "hardware": [],
       "familyId": "nes",
       "familyLabel": "Nintendo Entertainment System"
     },
@@ -614,12 +512,7 @@
       "supply": "You supply your own 8 KiB ColecoVision BIOS and cartridge images. SG-1000 cartridges need no BIOS. FES includes neither the BIOS nor the games. Many ColecoVision games ask for a skill level on the controller keypad at the start. A pad with sticks can press those keys.",
       "media": "ColecoVision cartridges (.col, .bin, .rom) and SG-1000 cartridges (.sg).",
       "problems": [],
-      "hardware": [
-        {
-          "core": "mister.colecovision",
-          "board": "de25-nano"
-        }
-      ],
+      "hardware": [],
       "familyId": "coleco",
       "familyLabel": "ColecoVision"
     },
@@ -679,12 +572,7 @@
       "supply": "You supply your own cartridge images.",
       "media": "SNES cartridge images.",
       "problems": [],
-      "hardware": [
-        {
-          "core": "mister.snes",
-          "board": "de10-nano"
-        }
-      ],
+      "hardware": [],
       "familyId": "snes",
       "familyLabel": "Super Nintendo Entertainment System"
     },
@@ -804,12 +692,7 @@
       "supply": "You supply the MRA file and your own ROM set.",
       "media": "Arcade ROM sets.",
       "problems": [],
-      "hardware": [
-        {
-          "core": "mister.pacman",
-          "board": "de25-nano"
-        }
-      ],
+      "hardware": [],
       "familyId": "arcade",
       "familyLabel": "Arcade"
     },
@@ -899,13 +782,8 @@
       "supply": "You supply your own cartridge images.",
       "media": "Game Boy and Game Boy Color cartridge images.",
       "problems": [],
-      "hardware": [
-        {
-          "core": "mister.gameboy",
-          "board": "de25-nano"
-        }
-      ],
-      "familyId": "mister.gameboy",
+      "hardware": [],
+      "familyId": "gb",
       "familyLabel": "Game Boy"
     },
     {
@@ -934,13 +812,8 @@
       "supply": "You supply your own cartridge images.",
       "media": "GBA cartridge images.",
       "problems": [],
-      "hardware": [
-        {
-          "core": "mister.gba",
-          "board": "de25-nano"
-        }
-      ],
-      "familyId": "mister.gba",
+      "hardware": [],
+      "familyId": "gba",
       "familyLabel": "Game Boy Advance"
     },
     {
@@ -969,49 +842,9 @@
       "supply": "You supply your own PlayStation BIOS and disc images.",
       "media": "Disc images.",
       "problems": [],
-      "hardware": [
-        {
-          "core": "mister.psx",
-          "board": "de25-nano"
-        }
-      ],
-      "familyId": "mister.psx",
+      "hardware": [],
+      "familyId": "psx",
       "familyLabel": "PlayStation"
-    },
-    {
-      "slug": "dreamcast",
-      "name": "Dreamcast",
-      "type": "console",
-      "summary": "Sega disc console",
-      "cores": [
-        "fes.dreamcast"
-      ],
-      "origin": "Dedicated FES core",
-      "intro": "Sega released the Dreamcast in Japan on 27 November 1998 and worldwide in 1999. It used a Hitachi SH-4 processor and was Sega's last home console, known for arcade-style games and built-in online play.",
-      "sources": [
-        {
-          "label": "Wikipedia, Dreamcast",
-          "href": "https://en.wikipedia.org/wiki/Dreamcast"
-        }
-      ],
-      "models": [
-        {
-          "core": "fes.dreamcast",
-          "name": "Dreamcast",
-          "detail": "DE25 disc games."
-        }
-      ],
-      "supply": "You supply your own disc images.",
-      "media": "Disc images.",
-      "problems": [],
-      "hardware": [
-        {
-          "core": "fes.dreamcast",
-          "board": "de25-nano"
-        }
-      ],
-      "familyId": "fes.dreamcast",
-      "familyLabel": "Dreamcast"
     },
     {
       "slug": "amiga-cd32",
@@ -1045,17 +878,8 @@
       "supply": "You supply the Kickstart 3.1 and extended ROM images and your own disc images.",
       "media": "CD32 disc images.",
       "problems": [],
-      "hardware": [
-        {
-          "core": "fes.amiga-cd32",
-          "board": "de25-nano"
-        },
-        {
-          "core": "fes.amiga-cd32-ntsc",
-          "board": "de25-nano"
-        }
-      ],
-      "familyId": "fes.amiga-cd32",
+      "hardware": [],
+      "familyId": "fes.amiga",
       "familyLabel": "Amiga CD32"
     },
     {
@@ -1084,25 +908,20 @@
       "supply": "You supply your own cartridge images.",
       "media": "Cartridge images.",
       "problems": [],
-      "hardware": [
-        {
-          "core": "mister.megadrive",
-          "board": "de10-nano"
-        }
-      ],
-      "familyId": "mister.megadrive",
+      "hardware": [],
+      "familyId": "megadrive",
       "familyLabel": "Mega Drive"
     },
     {
       "slug": "mega-cd",
       "name": "Mega CD",
       "type": "console",
-      "summary": "Mega Drive CD add-on",
+      "summary": "Mega Drive CD add-on, with optional 32X",
       "cores": [
         "mister.megacd"
       ],
       "origin": "MiSTer-compatible core",
-      "intro": "Sega released the Mega-CD in Japan on 12 December 1991 as a CD add-on for the Mega Drive. It added a second 68000, more memory, and CD games.",
+      "intro": "Sega released the Mega-CD in Japan on 12 December 1991 as a CD add-on for the Mega Drive. It added a second 68000, more memory, and CD games. This core also supports the 32X add-on.",
       "sources": [
         {
           "label": "Wikipedia, Sega CD",
@@ -1112,112 +931,27 @@
       "models": [
         {
           "core": "mister.megacd",
-          "name": "Mega CD",
-          "detail": "CD games."
+          "name": "Mega-CD / Sega CD",
+          "detail": "Mega Drive with Sega CD and optional 32X."
         }
       ],
-      "supply": "You supply your own disc images.",
-      "media": "Disc images.",
+      "supply": "For discs, you supply a BIN/CUE or CHD image and your own CD BIOS. For 32X cartridges, you supply a .32x file and your own 32X firmware.",
+      "media": "BIN/CUE and CHD disc images, and 32X cartridges (.32x).",
       "problems": [],
-      "hardware": [
-        {
-          "core": "mister.megacd",
-          "board": "de10-nano"
-        }
-      ],
-      "familyId": "mister.megacd",
-      "familyLabel": "Mega CD"
-    },
-    {
-      "slug": "master-system",
-      "name": "Sega Master System",
-      "type": "console",
-      "summary": "8-bit Sega console",
-      "cores": [
-        "fes.sms",
-        "mister.sms"
-      ],
-      "origin": "Dedicated FES core and MiSTer-compatible core",
-      "intro": "Sega released the Mark III in Japan on 20 October 1985 and the Master System in North America in 1986. It used a Z80A and was Sega's 8-bit home console.",
-      "sources": [
-        {
-          "label": "Wikipedia, Master System",
-          "href": "https://en.wikipedia.org/wiki/Sega_Master_System"
-        }
-      ],
-      "models": [
-        {
-          "core": "fes.sms",
-          "name": "Master System, FES core",
-          "detail": "Dedicated FES core."
-        },
-        {
-          "core": "mister.sms",
-          "name": "Master System, MiSTer core",
-          "detail": "MiSTer-compatible core."
-        }
-      ],
-      "supply": "You supply your own cartridge images.",
-      "media": "Cartridge images.",
-      "problems": [],
-      "hardware": [
-        {
-          "core": "fes.sms",
-          "board": "de10-nano"
-        },
-        {
-          "core": "mister.sms",
-          "board": "de10-nano"
-        }
-      ],
-      "familyId": "fes.sms",
-      "familyLabel": "Master System"
-    },
-    {
-      "slug": "sg-1000",
-      "name": "Sega SG-1000",
-      "type": "console",
-      "summary": "Sega's first home console",
-      "cores": [
-        "fes.sg1000"
-      ],
-      "origin": "Dedicated FES core",
-      "intro": "Sega released the SG-1000 in Japan on 15 July 1983, the same day Nintendo released the Famicom. It used a Z80A, a TMS9918A video chip, and an SN76489 sound chip.",
-      "sources": [
-        {
-          "label": "Wikipedia, SG-1000",
-          "href": "https://en.wikipedia.org/wiki/SG-1000"
-        }
-      ],
-      "models": [
-        {
-          "core": "fes.sg1000",
-          "name": "SG-1000",
-          "detail": "Cartridge games."
-        }
-      ],
-      "supply": "You supply your own cartridge images.",
-      "media": "Cartridge images.",
-      "problems": [],
-      "hardware": [
-        {
-          "core": "fes.sg1000",
-          "board": "de10-nano"
-        }
-      ],
-      "familyId": "fes.sg1000",
-      "familyLabel": "SG-1000"
+      "hardware": [],
+      "familyId": "segacd",
+      "familyLabel": "Sega CD"
     },
     {
       "slug": "pc-engine",
       "name": "PC Engine",
       "type": "console",
-      "summary": "NEC and Hudson cartridge console",
+      "summary": "PC Engine, TurboGrafx-16, SuperGrafx and PC Engine CD",
       "cores": [
-        "mister.pce"
+        "mister.fes-pce"
       ],
       "origin": "MiSTer-compatible core",
-      "intro": "NEC and Hudson released the PC Engine in Japan on 30 October 1987. It used a HuC6280 processor and small HuCard games, and it was sold in North America as the TurboGrafx-16.",
+      "intro": "NEC and Hudson released the PC Engine in Japan on 30 October 1987. It used a HuC6280 processor and small HuCard games, and it was sold in North America as the TurboGrafx-16. This core also plays TurboGrafx-16 and SuperGrafx cartridges and PC Engine CD discs.",
       "sources": [
         {
           "label": "Wikipedia, TurboGrafx-16",
@@ -1226,21 +960,16 @@
       ],
       "models": [
         {
-          "core": "mister.pce",
+          "core": "mister.fes-pce",
           "name": "PC Engine",
-          "detail": "HuCard games."
+          "detail": "PC Engine, TurboGrafx-16 and SuperGrafx HuCards, and PC Engine CD discs."
         }
       ],
-      "supply": "You supply your own cartridge images.",
-      "media": "HuCard images.",
+      "supply": "You supply your own cartridge and disc images. PC Engine CD needs a disc library and your own System Card.",
+      "media": "PC Engine and TurboGrafx-16 cartridges (.pce), SuperGrafx cartridges (.sgx), and PC Engine CD discs.",
       "problems": [],
-      "hardware": [
-        {
-          "core": "mister.pce",
-          "board": "de10-nano"
-        }
-      ],
-      "familyId": "mister.pce",
+      "hardware": [],
+      "familyId": "pce",
       "familyLabel": "PC Engine"
     },
     {
@@ -1251,7 +980,7 @@
       "cores": [
         "mister.n64"
       ],
-      "familyId": "mister.n64",
+      "familyId": "n64",
       "familyLabel": "Nintendo 64",
       "origin": "MiSTer-compatible core",
       "intro": "Nintendo released the Nintendo 64 in Japan on 23 June 1996, and in North America on 29 September 1996. It used a 64-bit processor and a thumbstick controller, and it played cartridge games.",
@@ -1273,26 +1002,17 @@
       "problems": [
         "On DE25-Nano, games that use the N64 stick need a controller with an analog stick. The D-pad does not move the N64 stick."
       ],
-      "boardNotes": [
-        "DE25-Nano: 30 games have started on this board.",
-        "DE10-Nano: no hardware run is recorded."
-      ],
-      "hardware": [
-        {
-          "core": "mister.n64",
-          "board": "de25-nano"
-        }
-      ]
+      "hardware": []
     },
     {
       "slug": "svi-328",
       "name": "Spectravideo SVI-328",
       "type": "home computer",
-      "summary": "Spectravideo home computer",
+      "summary": "SVI-318 and SVI-328 home computers",
       "cores": [
         "mister.svi328"
       ],
-      "familyId": "mister.svi328",
+      "familyId": "svi328",
       "familyLabel": "Spectravideo",
       "origin": "MiSTer-compatible core",
       "intro": "Spectravideo introduced the SV-328 in June 1983. It used a Z80A processor, 64K of RAM, and a full keyboard, and it is closely related to the later MSX computers.",
@@ -1305,23 +1025,14 @@
       "models": [
         {
           "core": "mister.svi328",
-          "name": "SVI-328",
-          "detail": "Cartridge, cassette, and disk."
+          "name": "SVI-318 and SVI-328",
+          "detail": "Cartridge, cassette, and disk, with the SV-806 80-column card."
         }
       ],
       "supply": "You supply the machine ROM and your own game files.",
       "media": "Cartridge, cassette, and disk images.",
       "problems": [],
-      "boardNotes": [
-        "DE25-Nano: the machine has been launched on the board.",
-        "DE10-Nano: no hardware run is recorded."
-      ],
-      "hardware": [
-        {
-          "core": "mister.svi328",
-          "board": "de25-nano"
-        }
-      ]
+      "hardware": []
     },
     {
       "slug": "taito-sj",
@@ -1382,19 +1093,11 @@
       ]
     },
     {
-      "id": "apple",
-      "name": "Apple",
-      "type": "home computer",
-      "families": [
-        "fes.apple2"
-      ]
-    },
-    {
       "id": "spectravideo",
       "name": "Spectravideo",
       "type": "home computer",
       "families": [
-        "mister.svi328"
+        "svi328"
       ]
     },
     {
@@ -1415,9 +1118,9 @@
       "families": [
         "nes",
         "snes",
-        "mister.gameboy",
-        "mister.gba",
-        "mister.n64"
+        "gb",
+        "gba",
+        "n64"
       ]
     },
     {
@@ -1425,11 +1128,8 @@
       "name": "Sega",
       "type": "console",
       "families": [
-        "mister.megadrive",
-        "mister.megacd",
-        "fes.sms",
-        "fes.sg1000",
-        "fes.dreamcast"
+        "megadrive",
+        "segacd"
       ]
     },
     {
@@ -1437,7 +1137,7 @@
       "name": "Commodore",
       "type": "console",
       "families": [
-        "fes.amiga-cd32"
+        "fes.amiga"
       ]
     },
     {
@@ -1445,7 +1145,7 @@
       "name": "Sony",
       "type": "console",
       "families": [
-        "mister.psx"
+        "psx"
       ]
     },
     {
@@ -1461,7 +1161,7 @@
       "name": "NEC",
       "type": "console",
       "families": [
-        "mister.pce"
+        "pce"
       ]
     },
     {

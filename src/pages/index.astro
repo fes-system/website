@@ -4,6 +4,27 @@ import SystemCard from "../components/SystemCard.astro";
 import { buildSystems, catalogNote } from "../lib/site-data.mjs";
 
 const systems = buildSystems();
+function joinNames(names: string[]) {
+  if (names.length < 2) return names.join("");
+  return names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+}
+const dedicated = systems.filter((system) => !system.misterOnly);
+const dedicatedTypes = [
+  ["home computer", "home computers"],
+  ["PC", "x86 PCs"],
+  ["console", "consoles"],
+  ["arcade", "arcade games"],
+].filter(([type]) => dedicated.some((system) => system.type === type)).map(([, label]) => label);
+const de25Mister = systems.filter((system) => system.boards.some((board) =>
+  board.board === "de25-nano" && board.core.startsWith("mister.")));
+const misterSelected = ["nes", "snes", "mega-drive", "colecovision", "neo-geo"]
+  .flatMap((slug) => de25Mister.filter((system) => system.slug === slug).map((system) => system.name));
+if (!misterSelected.length) misterSelected.push(...de25Mister.slice(0, 5).map((system) => system.name));
+if (de25Mister.some((system) => system.type === "arcade")) misterSelected.push("arcade");
+const misterNames = joinNames(misterSelected);
+const dedicatedStatement = dedicatedTypes.length
+  ? "Dedicated FES cores cover " + joinNames(dedicatedTypes) + "."
+  : "";
 const inCatalog = systems.filter((system) => system.statuses.includes("Stable"));
 const later = systems.filter((system) => !system.statuses.includes("Stable"));
 const groups = [
@@ -72,8 +93,7 @@ const groups = [
             run MiSTer cores.
           </p>
           <p class="muted">
-            Dedicated FES cores cover the home computers, x86 PCs,
-            Master System, and SG-1000. MiSTer compatibility
+            {dedicatedStatement} MiSTer compatibility
             brings the wider MiSTer library onto FES hardware.
           </p>
           <p><a href="/cores/">How the two core sources work →</a></p>
@@ -88,8 +108,7 @@ const groups = [
             <p>
               FES includes a source-level MiSTer compatibility layer. It
               recreates the MiSTer framework so cores can be rebuilt for
-              DE25. That is where the NES, SNES, Mega Drive, ColecoVision,
-              Neo Geo, and arcade cores come from.
+              DE25. That is where the {misterNames} cores come from.
             </p>
           </article>
         </div>

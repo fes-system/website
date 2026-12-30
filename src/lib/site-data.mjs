@@ -19,7 +19,7 @@ export const BOARDS = [
 export const STATUS_HELP = {
   Stable: "In the stable catalog for that board.",
   Nightly: "In the nightly catalog, and not in the stable catalog, for that board.",
-  Experimental: "Seen running on real hardware, and in neither catalog for that board.",
+  Experimental: "Only in the optional Experimental cores catalog for that board. These early builds may not work. Turn on Experimental cores under Settings › Updates to try them.",
 };
 
 export function boardLabel(board) {
@@ -82,38 +82,165 @@ export function statusFor(site, editorialSystem, coreId, board) {
   const row = coreRows(site, coreId).find((item) => item.board === board);
   if (row?.stable) return { status: "Stable", row };
   if (row?.nightly) return { status: "Nightly", row };
-  const seen = (editorialSystem?.hardware || []).some((item) => item.core === coreId && item.board === board);
-  if (seen) return { status: "Experimental", row: row || null };
+  if (row?.experimental) return { status: "Experimental", row };
   return null;
 }
 
-export function buildSystems(site = loadSite(), editorial = loadEditorial()) {
-  const systems = editorial.systems.map((system) => decorate(site, system));
-  const known = new Set(editorial.systems.flatMap((system) => system.cores));
-  const extras = [];
-  for (const row of site.cores) {
-    if (row.coreClass === "utility" || known.has(row.coreId)) continue;
-    if (extras.some((item) => item.cores.includes(row.coreId))) continue;
-    extras.push(decorate(site, {
-      slug: row.coreId.replaceAll(".", "-"),
-      name: row.label || row.coreId,
-      type: row.coreClass === "arcade" ? "arcade" : row.coreClass === "console" ? "console" : "home computer",
-      summary: row.description || "Listed from the catalog.",
-      cores: [row.coreId],
-      origin: originFor([row.coreId]),
-      intro: "This system is in the catalog. A longer description has not been written yet.",
-      sources: [],
-      models: [{ core: row.coreId, name: row.label || row.coreId, detail: row.description || "" }],
-      supply: "Check the catalog entry for the files this system needs.",
-      media: row.presentation?.media || "See the catalog.",
-      problems: [],
-      hardware: [],
-      familyId: row.familyId || "",
-      familyLabel: row.presentation?.family_label || "",
-      generated: true,
-    }));
+function sentence(value) {
+  const text = String(value || "").trim();
+  return text && !/[.!?]$/.test(text) ? text + "." : text;
+}
+
+function preferred(row) {
+  return row.stable || row.nightly || row.experimental || row;
+}
+
+function typeFor(row) {
+  if (row.coreClass === "arcade") return "arcade";
+  if (row.coreClass === "console" || row.coreClass === "handheld") return "console";
+  return "home computer";
+}
+
+function orderedRows(site, coreId) {
+  const rows = coreRows(site, coreId);
+  const rank = (row) => row.stable ? 0 : row.nightly ? 1 : 2;
+  return [...rows].sort((a, b) => rank(a) - rank(b) ||
+    BOARDS.findIndex((board) => board.id === a.board) - BOARDS.findIndex((board) => board.id === b.board));
+}
+
+function generatedModel(site, coreId) {
+  const row = orderedRows(site, coreId)[0] || {};
+  const entry = preferred(row);
+  return {
+    core: coreId,
+    name: entry.label || row.label || coreId,
+    detail: generatedDetail(entry, row),
+  };
+}
+
+function generatedDetail(entry, row) {
+  const description = entry.description || "";
+  // Catalog descriptions sometimes include internal build details.
+  if (/\b(development only|bring-up|fes_[a-z0-9_]+|quartus)\b/i.test(description)) {
+    const facts = (entry.presentation?.facts || [])
+      .filter((fact) => ["Memory", "Processor", "Sound", "Drives", "Chips"].includes(fact.label))
+      .map((fact) => fact.label + ": " + sentence(fact.value));
+    return facts.join(" ") || sentence(entry.presentation?.media || row.label || "");
   }
-  return [...systems, ...extras].filter((system) => system.boards.length > 0);
+  return sentence(description);
+}
+
+function generatedSystem(site, rows, slug) {
+  const row = rows[0];
+  const entry = preferred(row);
+  const cores = [...new Set(rows.map((item) => item.coreId))];
+  const name = entry.label || row.label || row.coreId;
+  const description = generatedDetail(entry, row);
+  const media = entry.media || row.media || {};
+  const requirements = description.split(/(?<=[.!?])\s+/).filter((part) =>
+    /\b(requires?|needs?|supply|your own)\b/i.test(part));
+  const files = [];
+  if (media.firmware_file) files.push("System file: " + sentence(media.firmware_file));
+  files.push(...requirements);
+  const extensions = media.extensions || [];
+  const mediaText = entry.presentation?.media || (extensions.length ? extensions.join(", ") : "");
+  return {
+    slug,
+    name,
+    type: typeFor(row),
+    summary: description,
+    cores,
+    origin: originFor(cores),
+    intro: description,
+    sources: [],
+    models: cores.map((coreId) => generatedModel(site, coreId)),
+    supply: files.join(" ") || "Check this system in the FES catalog for the files it needs.",
+    media: mediaText || (media.requires_media ? "Game or program files." : "No separate media listed."),
+    problems: [],
+    hardware: [],
+    familyId: row.familyId || "",
+    familyLabel: row.presentation?.family_label || "",
+    generated: true,
+  };
+}
+
+export function buildSystems(site = loadSite(), editorial = loadEditorial()) {
+  const systems = editorial.systems.map((system) => ({
+    ...system,
+    cores: [...system.cores],
+    models: [...(system.models || [])],
+  }));
+  const known = new Set(systems.flatMap((system) => system.cores));
+  const unknown = [...new Set(site.cores
+    .filter((row) => row.coreClass !== "utility" && !known.has(row.coreId))
+    .map((row) => row.coreId))];
+  const groups = new Map();
+
+  for (const coreId of unknown) {
+    const row = orderedRows(site, coreId)[0];
+    const candidates = row.familyId ? systems.filter((system) =>
+      system.cores.some((id) => coreRows(site, id).some((item) => item.familyId === row.familyId)) &&
+      system.type === (system.type === "PC" && row.coreClass === "computer" ? "PC" : typeFor(row))
+    ) : [];
+    // A new model joins an existing machine family only when the match is unambiguous.
+    if (candidates.length === 1 && row.coreClass !== "arcade") {
+      candidates[0].cores.push(coreId);
+      candidates[0].models.push(generatedModel(site, coreId));
+      continue;
+    }
+    const groupKey = row.familyId && row.coreClass !== "arcade"
+      ? typeFor(row) + "::" + row.familyId + "::" + (isMisterCore(coreId) ? "mister" : "fes")
+      : coreId;
+    if (!groups.has(groupKey)) groups.set(groupKey, []);
+    groups.get(groupKey).push(row);
+  }
+
+  for (const system of systems) {
+    for (const coreId of system.cores) {
+      if (!system.models.some((model) => model.core === coreId) && coreRows(site, coreId).length) {
+        system.models.push(generatedModel(site, coreId));
+      }
+    }
+  }
+
+  const used = new Set(["recent", ...systems.map((system) => system.slug)]);
+  const extras = [];
+  for (const rows of groups.values()) {
+    const baseSlug = rows[0].coreId.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    let slug = baseSlug;
+    for (let suffix = 2; used.has(slug); suffix++) slug = baseSlug + "-" + suffix;
+    used.add(slug);
+    extras.push(generatedSystem(site, rows, slug));
+  }
+  return [...systems, ...extras].map((system) => decorate(site, system))
+    .filter((system) => system.boards.length > 0);
+}
+
+function combinedModelNotes(site, system) {
+  const groups = new Map();
+  for (const coreId of system.cores) {
+    for (const row of coreRows(site, coreId)) {
+      let previous = null;
+      for (const [channel, label] of [["stable", "Stable"], ["nightly", "Nightly"], ["experimental", "Experimental"]]) {
+        const entry = row[channel];
+        if (!entry) continue;
+        const fact = (entry.presentation?.facts || []).find((item) => item.label === "Models");
+        if (!fact?.value || fact.value === previous) continue;
+        previous = fact.value;
+        const name = entry.label || coreId;
+        const models = fact.value.replace(/,\s*set for each game\.?$/, "");
+        const note = /set for each game/.test(fact.value)
+          ? name + " lets you choose the model for each game: " + sentence(models)
+          : name + " includes these models: " + sentence(models);
+        const key = label + "::" + note;
+        if (!groups.has(key)) groups.set(key, { label, note, boards: [] });
+        const board = boardLabel(row.board);
+        if (!groups.get(key).boards.includes(board)) groups.get(key).boards.push(board);
+      }
+    }
+  }
+  return [...groups.values()].map(({ label, note, boards }) =>
+    label + " (" + boards.join(" and ") + "): " + note);
 }
 
 function decorate(site, system) {
@@ -122,31 +249,51 @@ function decorate(site, system) {
     for (const board of BOARDS) {
       const found = statusFor(site, system, model.core, board.id);
       if (!found) continue;
-      const row = found.row || coreRows(site, model.core)[0] || {};
+      const row = found.row;
+      const entry = preferred(row);
       boards.push({
         core: model.core,
         model: model.name,
         board: board.id,
         boardLabel: board.label,
         status: found.status,
-        standing: found.row?.stable?.standing || found.row?.nightly?.standing || row.standing || null,
-        version: found.row?.stable?.version || found.row?.nightly?.version || null,
+        standing: found.status === "Experimental" ? "experimental" : entry.standing || null,
+        version: entry.version || null,
+        releaseScope: entry.releaseScope || null,
       });
     }
   }
-  const tested = site.tested.filter((entry) => system.cores.includes(entry.core_id));
+  const available = new Set(boards.map((item) => item.core));
+  const cores = system.cores.filter((coreId) => available.has(coreId));
+  const models = system.models.filter((model) => available.has(model.core));
+  const tested = site.tested.filter((entry) => boards.some((item) =>
+    item.core === entry.core_id && item.board === entry.board));
   const statuses = [...new Set(boards.map((item) => item.status))];
   const boardIds = [...new Set(boards.map((item) => item.board))];
-  const family = catalogFamily(site, system);
+  const active = { ...system, cores, models };
+  const family = catalogFamily(site, active);
+  const maker = cores.map((id) => coreRows(site, id).find((row) => row.presentation?.maker)?.presentation.maker)
+    .find(Boolean) || "";
+  const notes = [...(system.boardNotes || []), ...combinedModelNotes(site, active)];
+  if (boards.length && boards.every((item) => item.releaseScope === "held-back")) {
+    notes.push("In the catalog on your FES, look under Show all cores to find this system.");
+  } else if (boards.some((item) => item.releaseScope === "held-back")) {
+    const hidden = [...new Set(boards.filter((item) => item.releaseScope === "held-back")
+      .map((item) => item.model + " on " + item.boardLabel))];
+    notes.push("Look under Show all cores in the catalog on your FES for: " + hidden.join(", ") + ".");
+  }
   return {
-    ...system,
+    ...active,
     ...family,
+    maker,
+    editorialFamilyId: system.familyId || "",
     boards,
+    boardNotes: notes,
     tested,
     statuses,
     boardIds,
-    origin: originFor(system.cores),
-    misterOnly: misterOnly(system.cores),
+    origin: originFor(cores),
+    misterOnly: misterOnly(cores),
     knownIssues: knownIssuesFor(tested, system.problems),
   };
 }
@@ -223,40 +370,36 @@ export function sharedModelStatus(rows) {
 }
 
 export function buildBrowse(systems = buildSystems(), editorial = loadEditorial()) {
-  const lines = editorial.lines || [];
   const groups = [];
   for (const group of TYPE_GROUPS) {
     const typeSystems = systems.filter((system) => system.type === group.type);
     if (!typeSystems.length) continue;
-    const used = new Set();
-    const lineBlocks = [];
-    for (const line of lines.filter((item) => item.type === group.type)) {
-      const members = [];
-      for (const familyId of line.families) {
-        for (const system of typeSystems.filter((item) => item.familyId === familyId)) {
-          if (used.has(system.slug)) continue;
-          used.add(system.slug);
-          members.push(system);
-        }
-      }
-      if (!members.length) continue;
-      lineBlocks.push({
-        id: line.id,
-        name: line.name,
-        anchor: `line-${line.id}`,
-        systems: members,
-      });
+    const blocks = new Map();
+    const typeLines = (editorial.lines || []).filter((item) => item.type === group.type);
+    for (const line of typeLines) {
+      blocks.set(line.id, { id: line.id, name: line.name, anchor: "line-" + line.id, systems: [] });
     }
-    const leftover = typeSystems.filter((system) => !used.has(system.slug));
-    if (leftover.length) {
-      lineBlocks.push({
-        id: `other-${group.type.replaceAll(" ", "-")}`,
+    for (const system of typeSystems) {
+      const line = lineFor(system, editorial) || {
+        id: "other-" + group.type.replaceAll(" ", "-"),
         name: "Other",
-        anchor: `line-other-${group.type.replaceAll(" ", "-")}`,
-        systems: leftover,
-      });
+      };
+      if (!blocks.has(line.id)) {
+        blocks.set(line.id, { id: line.id, name: line.name, anchor: "line-" + line.id, systems: [] });
+      }
+      blocks.get(line.id).systems.push(system);
     }
-    groups.push({ ...group, anchor: `type-${group.type.replaceAll(" ", "-")}`, lines: lineBlocks });
+    for (const line of typeLines) {
+      const rank = (system) => {
+        const index = line.families.indexOf(system.familyId);
+        return index < 0 ? line.families.length : index;
+      };
+      blocks.get(line.id).systems.sort((a, b) => rank(a) - rank(b));
+    }
+    const other = "other-" + group.type.replaceAll(" ", "-");
+    const lineBlocks = [...blocks.values()].filter((block) => block.systems.length);
+    lineBlocks.sort((a, b) => Number(a.id === other) - Number(b.id === other));
+    groups.push({ ...group, anchor: "type-" + group.type.replaceAll(" ", "-"), lines: lineBlocks });
   }
   return groups;
 }
@@ -264,11 +407,33 @@ export function buildBrowse(systems = buildSystems(), editorial = loadEditorial(
 export function familySiblings(system, systems = buildSystems(), editorial = loadEditorial()) {
   const line = lineFor(system, editorial);
   if (!line) return [];
-  return systems.filter((item) => item.slug !== system.slug && line.families.includes(item.familyId) && item.type === system.type);
+  return systems.filter((item) => item.slug !== system.slug && lineFor(item, editorial)?.id === line.id);
 }
 
 export function lineFor(system, editorial = loadEditorial()) {
-  return (editorial.lines || []).find((line) => line.type === system.type && line.families.includes(system.familyId)) || null;
+  const lines = editorial.lines || [];
+  const exact = lines.find((line) => line.type === system.type && line.families.includes(system.familyId));
+  if (exact) return exact;
+  if (system.editorialFamilyId) {
+    const original = lines.find((line) => line.type === system.type && line.families.includes(system.editorialFamilyId));
+    if (original) return original;
+  }
+  if (system.type === "arcade") {
+    const arcade = lines.find((line) => line.type === "arcade" && line.id === "arcade");
+    if (arcade) return arcade;
+  }
+  if (system.maker) {
+    const maker = lines.find((line) => line.type === system.type && line.name.toLowerCase() === system.maker.toLowerCase());
+    if (maker) return maker;
+    const id = system.maker.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return {
+      id: "maker-" + system.type.replaceAll(" ", "-") + "-" + id,
+      name: system.maker,
+      type: system.type,
+      families: [system.familyId],
+    };
+  }
+  return null;
 }
 
 export function recentChanges(site = loadSite()) {
@@ -287,6 +452,9 @@ export function recentChanges(site = loadSite()) {
     if (row.stable && row.nightly && row.stable.version !== row.nightly.version) {
       changes.push({ name, mister, text: `on ${board} has a different build in the nightly catalog than in the stable catalog.` });
     }
+    if (row.experimental && !row.stable && !row.nightly) {
+      changes.push({ name, mister, text: "is available as an early build in the optional Experimental cores catalog for " + board + "." });
+    }
   }
   return changes;
 }
@@ -298,5 +466,11 @@ export function catalogNote(site = loadSite()) {
   const nightlyDate = nightly.publishedAt.slice(0, 10);
   const stableHow = stable.origin === "live" ? "live catalog" : "saved catalog copy";
   const nightlyHow = nightly.origin === "live" ? "live catalog" : "saved catalog copy";
-  return `Stable catalog date ${stableDate} (${stableHow}). Nightly catalog date ${nightlyDate} (${nightlyHow}).`;
+  const experimental = site.catalogs.experimental;
+  const experimentalNote = experimental
+    ? " Experimental catalog date " + experimental.publishedAt.slice(0, 10) + " (" +
+      (experimental.origin === "live" ? "live catalog" : "saved catalog copy") + ")."
+    : "";
+  return "Stable catalog date " + stableDate + " (" + stableHow + "). Nightly catalog date " +
+    nightlyDate + " (" + nightlyHow + ")." + experimentalNote;
 }

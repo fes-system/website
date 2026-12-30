@@ -4,7 +4,7 @@
  */
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { isMisterCore, misterOnly, originFor } from "../src/lib/site-data.mjs";
+import { buildSystems, isMisterCore, misterOnly, originFor } from "../src/lib/site-data.mjs";
 
 const root = path.resolve(".");
 const badge = "MiSTer core";
@@ -26,7 +26,6 @@ if (originFor(["fes.sms", "mister.sms"]) !== "Dedicated FES core and MiSTer-comp
 const browse = await readFile(path.join(root, "dist/cores/index.html"), "utf8");
 const nes = await readFile(path.join(root, "dist/cores/nes/index.html"), "utf8");
 const spectrum = await readFile(path.join(root, "dist/cores/zx-spectrum/index.html"), "utf8");
-const master = await readFile(path.join(root, "dist/cores/master-system/index.html"), "utf8");
 
 function card(html, slug) {
   const marker = `href="/cores/${slug}/"`;
@@ -39,32 +38,39 @@ function card(html, slug) {
 
 const nesCard = card(browse, "nes");
 const spectrumCard = card(browse, "zx-spectrum");
-const masterCard = card(browse, "master-system");
 
 const nesTitle = nesCard.slice(nesCard.indexOf("<h4"), nesCard.indexOf("</h4>"));
 const nesHeading = nes.slice(nes.indexOf("<h1"), nes.indexOf("</h1>"));
 if (!nesTitle.includes(badge) || !nesHeading.includes(badge)) fail("NES is missing the MiSTer core badge.");
 if (spectrumCard.includes(badge) || spectrum.includes(badge)) fail("ZX Spectrum should not show a MiSTer core badge.");
-if (!nesCard.includes("mister") || !masterCard.includes("mister")) fail("Search text does not include mister for marked systems.");
+if (!nesCard.includes("mister")) fail("Search text does not include mister for marked systems.");
 if (spectrumCard.includes(" mister")) fail("ZX Spectrum search text includes mister.");
 
-const masterTitle = masterCard.slice(0, masterCard.indexOf("</h4>"));
-if (masterTitle.includes(badge)) fail("Master System card badges the whole system.");
-if (!masterCard.includes("Master System, MiSTer core") || !masterCard.includes(badge)) {
-  fail("Master System card does not mark the MiSTer model.");
+for (const system of buildSystems()) {
+  const page = await readFile(path.join(root, "dist/cores", system.slug, "index.html"), "utf8");
+  const systemCard = card(browse, system.slug);
+  const title = systemCard.slice(systemCard.indexOf("<h4"), systemCard.indexOf("</h4>"));
+  const heading = page.slice(page.indexOf("<h1"), page.indexOf("</h1>"));
+  const allMister = misterOnly(system.cores);
+  if (title.includes(badge) !== allMister || heading.includes(badge) !== allMister) {
+    fail(system.name + " has an incorrect MiSTer core heading badge.");
+  }
+  if (!systemCard.includes(" mister") && system.cores.some(isMisterCore)) {
+    fail(system.name + " search text does not include mister.");
+  }
+  if (!page.includes(originFor(system.cores))) {
+    fail(system.name + " origin does not match its available cores.");
+  }
+  if (!allMister && system.cores.some(isMisterCore)) {
+    for (const row of system.boards.filter((item) => isMisterCore(item.core))) {
+      if (!systemCard.includes(badge) || !page.includes(badge)) {
+        fail(system.name + " does not mark its MiSTer model " + row.model + ".");
+      }
+    }
+  }
 }
-if (!masterCard.includes("Master System, FES core")) fail("Master System card does not name the FES core.");
 
-const masterHeading = master.slice(master.indexOf("<h1"), master.indexOf("</h1>"));
-if (masterHeading.includes(badge)) fail("Master System page badges the whole system.");
-if (!master.includes("Master System, MiSTer core") || !master.includes(badge)) {
-  fail("Master System page does not mark the MiSTer core.");
-}
-if (!master.includes("Master System, FES core")) fail("Master System page does not name the FES core.");
-if (!master.includes("Dedicated FES core and MiSTer-compatible core")) {
-  fail("Master System origin does not say both cores.");
-}
 if (!nes.includes("MiSTer-compatible core")) fail("NES origin does not match the MiSTer core rule.");
 if (!spectrum.includes("Dedicated FES core")) fail("ZX Spectrum origin does not match the FES core rule.");
 
-console.log("MiSTer core badges follow mister.* core ids, including the mixed Master System.");
+console.log("MiSTer core badges follow mister.* core ids on every system page.");
