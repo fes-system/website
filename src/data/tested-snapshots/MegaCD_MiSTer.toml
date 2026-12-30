@@ -1,0 +1,38 @@
+version = 1
+source = "MegaCD_MiSTer"
+cores = ["mister.megacd"]
+
+[[tested]]
+title = "Lunar: The Silver Star"
+kind = "game"
+core_id = "mister.megacd"
+board = "de10-nano"
+result = "playable"
+date = "2026-12-02"
+evidence = "https://github.com/fes-system/fes/blob/main/docs/validation/mister-megacd-kit-a-2026-12-02/README.md"
+
+[[tested]]
+title = "Lunar: The Silver Star"
+release = "USA"
+kind = "game"
+core_id = "mister.megacd"
+board = "de25-nano"
+result = "starts"
+date = "2026-12-28"
+tested = "Launched the BIN/CUE disc from the library. Two checks showed a moving picture and audio from the FPGA."
+commit = "4c42f9b018a4edfb7ca48b474e80e46da011d87a"
+package = "9be8cfaf6153660503d11e31a0fd3b0897ce34a7edad32b900915cf2f4b7d0a3"
+evidence = "https://github.com/fes-system/fes/pull/1509#issuecomment-8139031193"
+
+[[tested]]
+title = "After Burner Complete"
+release = "MK-84507-00"
+kind = "game"
+core_id = "mister.megacd"
+board = "de25-nano"
+result = "starts"
+date = "2026-12-28"
+tested = "Launched the 32X cartridge twice. Sent Start on the second launch and checked picture changes and sound from the FPGA."
+commit = "4c42f9b018a4edfb7ca48b474e80e46da011d87a"
+package = "9be8cfaf6153660503d11e31a0fd3b0897ce34a7edad32b900915cf2f4b7d0a3"
+evidence = "https://github.com/fes-system/fes/pull/1509#issuecomment-8139031193"

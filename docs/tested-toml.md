@@ -120,15 +120,12 @@ These copies are seed data. Move each one to the core home, drop
 | `fes-zx81.toml` | `fes-system/fes` `sources/misteross/cores/fes-zx81/fes/tested.toml` |
 | `fes-c64.toml` | `fes-system/fes` `sources/misteross/cores/fes-c64/fes/tested.toml` |
 | `fes-atari-st.toml` | `fes-system/fes` `sources/misteross/cores/fes-atari-st/fes/tested.toml` |
-| `fes-apple2.toml` | `fes-system/fes` `sources/misteross/cores/fes-apple2/fes/tested.toml` |
 | `ColecoVision_MiSTer.toml` | `fes-system/ColecoVision_MiSTer` `fes/tested.toml` |
 | `fes-pong.toml` | `fes-system/fes` `sources/misteross/cores/fes-pong/fes/tested.toml` |
 | `fes-pcxt.toml` | `fes-system/fes` `sources/misteross/cores/fes-pcxt/fes/tested.toml` |
 | `fes-pc286.toml` | `fes-system/fes` `sources/misteross/cores/fes-pc286/fes/tested.toml` |
 | `fes-pc386.toml` | `fes-system/fes` `sources/misteross/cores/fes-pc386/fes/tested.toml` |
 | `fes-pcp5.toml` | `fes-system/fes` `sources/misteross/cores/fes-pcp5/fes/tested.toml` |
-| `fes-sms.toml` | `fes-system/fes` `sources/misteross/cores/fes-sms/fes/tested.toml` |
-| `fes-sg1000.toml` | `fes-system/fes` `sources/misteross/cores/fes-sg1000/fes/tested.toml` |
 | `NES_MiSTer.toml` | `fes-system/NES_MiSTer` `fes/tested.toml` |
 | `SNES_MiSTer.toml` | `fes-system/SNES_MiSTer` `fes/tested.toml` |
 | `GBA_MiSTer.toml` | `fes-system/GBA_MiSTer` `fes/tested.toml` |
@@ -145,9 +142,21 @@ These copies are seed data. Move each one to the core home, drop
 | `SVI328_MiSTer.toml` | `fes-system/SVI328_MiSTer` `fes/tested.toml` |
 | `MegaDrive_MiSTer.toml` | `fes-system/MegaDrive_MiSTer` `fes/tested.toml` |
 | `fes-amiga.toml` | `fes-system/fes-amiga` `fes/tested.toml` |
-| `fes-dreamcast.toml` | stays here until Dreamcast has a core repository or an in-tree family folder |
-| `fes-megacd.toml` | stays here until Mega CD has a core repository |
-| `fes-pce.toml` | stays here until PC Engine has a core repository |
+
+These sources read their records directly from the core repository and have no seed file:
+
+| Source | Reads |
+| --- | --- |
+| `fes-pce` | `fes-system/fes-pce` `fes/tested.toml` (main) |
+| `MegaCD_MiSTer` | `fes-system/MegaCD_MiSTer` `fes/tested.toml` (fes) |
+| `jtcores` | `fes-system/jtcores` `fes/tested.toml` (fes) |
+| `Arcade-Sprint1_MiSTer` | `fes-system/Arcade-Sprint1_MiSTer` `fes/tested.toml` (fes) |
+| `Arcade-Sprint2_MiSTer` | `fes-system/Arcade-Sprint2_MiSTer` `fes/tested.toml` (fes) |
+| `Arcade-SuperBreakout_MiSTer` | `fes-system/Arcade-SuperBreakout_MiSTer` `fes/tested.toml` (fes) |
+| `Arcade-Ultratank_MiSTer` | `fes-system/Arcade-Ultratank_MiSTer` `fes/tested.toml` (fes) |
+| `Arcade-RushnAttack_MiSTer` | `fes-system/Arcade-RushnAttack_MiSTer` `fes/tested.toml` (fes) |
+| `Arcade-SolomonsKey_MiSTer` | `fes-system/Arcade-SolomonsKey_MiSTer` `fes/tested.toml` (fes) |
+
 
 A missing or invalid remote file does not fail the build. The website uses
 the last committed snapshot, then the seed, and prints what it used.

@@ -64,19 +64,6 @@
       ]
     },
     {
-      "id": "fes-apple2",
-      "kind": "in-tree-family",
-      "repo": "fes-system/fes",
-      "branch": "main",
-      "path": "sources/misteross/cores/fes-apple2/fes/tested.toml",
-      "familyRepo": "fes-system/fes-apple2",
-      "familyPath": "fes/tested.toml",
-      "assemblySafePath": "cores/fes-apple2/fes/tested.toml",
-      "cores": [
-        "fes.apple2"
-      ]
-    },
-    {
       "id": "ColecoVision_MiSTer",
       "kind": "mister-fork",
       "repo": "fes-system/ColecoVision_MiSTer",
@@ -149,32 +136,6 @@
       "assemblySafePath": "cores/fes-pcp5/fes/tested.toml",
       "cores": [
         "fes.pcp5"
-      ]
-    },
-    {
-      "id": "fes-sms",
-      "kind": "in-tree-family",
-      "repo": "fes-system/fes",
-      "branch": "main",
-      "path": "sources/misteross/cores/fes-sms/fes/tested.toml",
-      "familyRepo": "fes-system/fes-sms",
-      "familyPath": "fes/tested.toml",
-      "assemblySafePath": "cores/fes-sms/fes/tested.toml",
-      "cores": [
-        "fes.sms"
-      ]
-    },
-    {
-      "id": "fes-sg1000",
-      "kind": "in-tree-family",
-      "repo": "fes-system/fes",
-      "branch": "main",
-      "path": "sources/misteross/cores/fes-sg1000/fes/tested.toml",
-      "familyRepo": "fes-system/fes-sg1000",
-      "familyPath": "fes/tested.toml",
-      "assemblySafePath": "cores/fes-sg1000/fes/tested.toml",
-      "cores": [
-        "fes.sg1000"
       ]
     },
     {
@@ -356,28 +317,97 @@
       ]
     },
     {
-      "id": "fes-dreamcast",
-      "kind": "website-seed",
+      "id": "fes-pce",
+      "kind": "mister-fork",
+      "repo": "fes-system/fes-pce",
+      "branch": "main",
+      "path": "fes/tested.toml",
       "cores": [
-        "fes.dreamcast"
-      ],
-      "note": "No fes-system Dreamcast repository and no sources/misteross/cores/fes-dreamcast folder yet. Seed stays on the website until a core home exists."
+        "mister.fes-pce"
+      ]
     },
     {
-      "id": "fes-megacd",
-      "kind": "website-seed",
+      "id": "MegaCD_MiSTer",
+      "kind": "mister-fork",
+      "repo": "fes-system/MegaCD_MiSTer",
+      "branch": "fes",
+      "path": "fes/tested.toml",
       "cores": [
         "mister.megacd"
-      ],
-      "note": "No fes-system Mega CD repository. Seed stays on the website until a core home exists."
+      ]
     },
     {
-      "id": "fes-pce",
-      "kind": "website-seed",
+      "id": "jtcores",
+      "kind": "mister-fork",
+      "repo": "fes-system/jtcores",
+      "branch": "fes",
+      "path": "fes/tested.toml",
       "cores": [
-        "mister.pce"
-      ],
-      "note": "No fes-system PC Engine repository. Seed stays on the website until a core home exists."
+        "mister.jtcps1",
+        "mister.jtcps15",
+        "mister.jtcps2",
+        "mister.jts16b"
+      ]
+    },
+    {
+      "id": "Arcade-Sprint1_MiSTer",
+      "kind": "mister-fork",
+      "repo": "fes-system/Arcade-Sprint1_MiSTer",
+      "branch": "fes",
+      "path": "fes/tested.toml",
+      "cores": [
+        "mister.sprint1"
+      ]
+    },
+    {
+      "id": "Arcade-Sprint2_MiSTer",
+      "kind": "mister-fork",
+      "repo": "fes-system/Arcade-Sprint2_MiSTer",
+      "branch": "fes",
+      "path": "fes/tested.toml",
+      "cores": [
+        "mister.sprint2"
+      ]
+    },
+    {
+      "id": "Arcade-SuperBreakout_MiSTer",
+      "kind": "mister-fork",
+      "repo": "fes-system/Arcade-SuperBreakout_MiSTer",
+      "branch": "fes",
+      "path": "fes/tested.toml",
+      "cores": [
+        "mister.superbreakout"
+      ]
+    },
+    {
+      "id": "Arcade-Ultratank_MiSTer",
+      "kind": "mister-fork",
+      "repo": "fes-system/Arcade-Ultratank_MiSTer",
+      "branch": "fes",
+      "path": "fes/tested.toml",
+      "cores": [
+        "mister.ultratank"
+      ]
+    },
+    {
+      "id": "Arcade-RushnAttack_MiSTer",
+      "kind": "mister-fork",
+      "repo": "fes-system/Arcade-RushnAttack_MiSTer",
+      "branch": "fes",
+      "path": "fes/tested.toml",
+      "cores": [
+        "mister.rshnatk"
+      ]
+    },
+    {
+      "id": "Arcade-SolomonsKey_MiSTer",
+      "kind": "mister-fork",
+      "repo": "fes-system/Arcade-SolomonsKey_MiSTer",
+      "branch": "fes",
+      "path": "fes/tested.toml",
+      "cores": [
+        "mister.solomonskey"
+      ]
     }
   ]
 }
