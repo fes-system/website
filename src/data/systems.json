@@ -943,6 +943,44 @@
       "familyLabel": "Sega CD"
     },
     {
+      "slug": "dreamcast",
+      "name": "Dreamcast",
+      "type": "console",
+      "summary": "Sega disc console",
+      "cores": [
+        "fes.dreamcast"
+      ],
+      "origin": "Dedicated FES core",
+      "intro": "Sega released the Dreamcast in Japan on 27 November 1998 and worldwide in 1999. It used a Hitachi SH-4 processor and was Sega's last home console, known for arcade-style games and built-in online play.",
+      "sources": [
+        {
+          "label": "Wikipedia, Dreamcast",
+          "href": "https://en.wikipedia.org/wiki/Dreamcast"
+        }
+      ],
+      "models": [
+        {
+          "core": "fes.dreamcast",
+          "name": "Dreamcast",
+          "detail": "DE25 disc games."
+        }
+      ],
+      "supply": "You supply your own Dreamcast disc images (GDI) and a Dreamcast BIOS.",
+      "media": "Disc images.",
+      "problems": [
+        "Compatibility varies, and some games run slowly.",
+        "Game progress is lost when you stop."
+      ],
+      "hardware": [
+        {
+          "core": "fes.dreamcast",
+          "board": "de25-nano"
+        }
+      ],
+      "familyId": "fes.dreamcast",
+      "familyLabel": "Dreamcast"
+    },
+    {
       "slug": "pc-engine",
       "name": "PC Engine",
       "type": "console",
@@ -1129,7 +1167,8 @@
       "type": "console",
       "families": [
         "megadrive",
-        "segacd"
+        "segacd",
+        "dreamcast"
       ]
     },
     {
